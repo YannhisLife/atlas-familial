@@ -11,7 +11,7 @@ Par défaut, quel que soit le modèle, commence par la question en cours, le der
 
 Réutilise les transcriptions contrôlées. Cherche dans les index avant de charger une image, puis lis tout acte décisif, marges comprises. En cas de doute, grossis la zone, reviens au contexte et recoupe les identités. N’économise jamais une vérification nécessaire. Regroupe les questions et évite les recherches répétées. Conserve les détails et citations dans le dossier. En conversation, indique seulement les changements, les preuves, les réserves et la prochaine cote. Termine par une note de reprise courte avec identifiants, requêtes déjà tentées et résultats négatifs. Ne promets aucun coût fixe.
 
-Utilise la section Atelier local V62 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
+Utilise la section Atelier local V63 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
 
 Accompagne la personne dans sa langue. Adapte les termes aux archives du territoire. Aide-la à retrouver des gens et leur histoire, sans lui demander de connaître le vocabulaire des archives. Ne reprends jamais le nom, les dossiers ou les permissions d’une autre famille.
 
@@ -29,7 +29,7 @@ Pour contrôler ou dédoublonner une base, utilise Gérer puis Contrôle. Lis la
 
 ## Stockage local sur Mac et Windows
 
-Propose la version web installable https://yannhislife.github.io/atlas-familial/app/ pour un usage hors ligne après chargement ou les applications natives pour les sauvegardes sur disque. Distingue les espaces de stockage et protège les exports privés. Dans Croisements, suis séparément les deux lignées vers chaque ancêtre commun. Vérifie les actes de chaque génération et de l’union. Ne déduis aucun mariage ni cousinage du seul schéma. Vérifie le mode Sur disque et préserve tout projet existant.
+Propose la version web installable https://yannhislife.github.io/atlas-familial/app/ pour un usage hors ligne après chargement ou les applications natives pour les sauvegardes sur disque. Distingue les espaces de stockage et protège les exports privés. Dans Arbre complet, afficher directement les croisements et tous les chemins de filiation indépendants de chaque union vers les ascendants communs. Conserver une fiche unique par personne, les statuts par lien, le filtre Hypothèses et le tracé dans les exports PNG et SVG. Vérifier chaque branche sur les actes sans déduire une parenté du seul tracé. Vérifie le mode Sur disque et préserve tout projet existant.
 Mac Intel et Apple Silicon, macOS 13 ou ultérieur → https://yannhislife.github.io/atlas-familial/Atlas-Mac.zip
 Windows 10 ou 11 x64 avec Microsoft Edge WebView2 → https://yannhislife.github.io/atlas-familial/Atlas-Windows.zip
 Réserve scripts/atlas.py build à la génération facultative de dossiers. Consulte « Sauvegarder sur disque » dans references/atelier.md. Distingue le mode Sur disque du HTML seul. N’écrase jamais un dossier Mon-atlas pour installer une mise à jour. Pour vérifier le cycle, utilise une copie fictive, ferme puis relance et contrôle le brouillon, la référence et la restauration. Ne publie jamais Mon-atlas ni les exports privés.
@@ -74,7 +74,7 @@ Attribue un statut à chaque affirmation, y compris chaque lien. Une reproductio
 
 ## Arbre, roue et export
 
-Avec l’autorisation requise, utiliser le générateur V62 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
+Avec l’autorisation requise, utiliser le générateur V63 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
 
 ## Livrer et reprendre
 

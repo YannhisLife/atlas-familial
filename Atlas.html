@@ -171,6 +171,15 @@ header [data-edit]{flex-shrink:0}
 #syncDialog [type=checkbox]{accent-color:#426955}
 #syncDialog summary{line-height:1.55}
 @media(max-width:1100px){header nav small,header nav .ico{display:none}header{gap:4px}header button{padding-inline:7px}}
+#unions63:not([hidden]){display:flex;align-items:flex-start;gap:12px;overflow:auto;flex:none;max-height:clamp(96px,21vh,180px);padding:6px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+#unions63>div{flex:1 0 min(460px,95%);min-width:0}
+#unions63 button{display:flex;justify-content:flex-start;padding:2px 6px;min-height:26px;font-size:12px;gap:8px;max-width:100%;overflow-wrap:anywhere}
+#unions63 b{padding:3px 6px;border-radius:4px;color:white}
+#unions63 small,#unions63 em{white-space:nowrap;font-size:11px;color:var(--muted)}
+#unions63 .path63{font-size:11.5px;line-height:1.55;align-items:baseline;color:var(--muted)}
+#unions63 strong{color:var(--ink)}#unions63 em{font-style:normal;border-left:3px solid;padding-left:6px}
+#unions63 button:hover{border-color:var(--line)}
+@media(max-width:900px){#unions63:not([hidden]){display:block}#unions63 button{flex-wrap:wrap;gap:5px}#unions63 button span{flex:1;min-width:130px}}
 </style></head>
 <body>
 <header><button id="brand" data-act="home" title="Accueil de la famille"><svg viewBox="0 0 42 46" width="38" height="42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 39V13m0 12L9 16m12 16 13-11M11 40q10-6 20 0M16 42l5-4 5 4"/><path fill="currentColor" d="M21 15Q13 8 21 2q8 6 0 13ZM13 19Q3 19 3 10q8-1 10 9ZM29 25q1-10 10-10 0 9-10 10ZM17 32Q8 34 5 25q10-2 12 7ZM26 17q-1-8 7-10 1 7-7 10Z"/></g></svg><span><b id="nom"></b><small>Atlas familial</small></span></button>
@@ -511,7 +520,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V62',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V63',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -1870,27 +1879,59 @@ for(const f of F)for(const g of F)if(f.parents.some(k=>g.parents.includes(k))){
 icons.map='M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16'
 icons.wheel='M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 2v6m0 8v6M2 12h6m8 0h6M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8';const sections={tree:'Arbre',wheel:'Roue',map:'Carte',overview:'Synthèse',people:'Personnes',docs:'Sources',stories:'Récits',journal:'Journal'}
 // Ne jamais emprunter une union ni une fratrie déduite pour remonter une ascendance.
-function climb62(id,hyp){
- const seen=new Map([[id,[{id}]]])
- for(const [k,path] of seen)for(const r of rel[k]){
-  if(r.l!=='Parent'||!['orig','cor','fam','hyp'].includes(r.s)||(!hyp&&r.s==='hyp')||seen.has(r.id))continue
-  seen.set(r.id,path.concat(r))
+// Deux remontées indépendantes jusqu'à leur première rencontre.
+// Avancer le sommet le plus bas dans l'ordre topologique évite les permutations.
+const asc63=new Map()
+function ancestry63(hyp){
+ if(asc63.has(hyp))return asc63.get(hyp)
+ const up=new Map(),incoming=new Map(ids.map(i=>[i,0]))
+ for(const i of ids){
+  const ps=new Map()
+  for(const r of rel[i])if(r.l==='Parent'&&['orig','cor','fam','hyp'].includes(r.s)&&(hyp||r.s!=='hyp')){
+   if(!ps.has(r.id)||rank.indexOf(r.s)<rank.indexOf(ps.get(r.id).s))ps.set(r.id,r)
+  }
+  up.set(i,[...ps.values()])
+  for(const p of ps.keys())incoming.set(p,incoming.get(p)+1)
  }
- return seen
+ const queue=ids.filter(i=>!incoming.get(i)),order=new Map()
+ for(const i of queue){
+  order.set(i,order.size)
+  for(const r of up.get(i)){
+   const n=incoming.get(r.id)-1;incoming.set(r.id,n);if(!n)queue.push(r.id)
+  }
+ }
+ const value={order,up};asc63.set(hyp,value);return value
 }
 function compare62(a,b,hyp){
  if(a===b)return []
- const x=climb62(a,hyp),y=climb62(b,hyp),out=[]
+ const {order,up}=ancestry63(hyp),out=[]
  const u=rel[a].find(r=>r.id===b&&r.l==='Union'&&['orig','cor','fam','hyp'].includes(r.s)&&(hyp||r.s!=='hyp'))
- for(const [i,left] of x){
-  const right=y.get(i)
-  if(!right||left.length<2||right.length<2||right.slice(0,-1).some(r=>left.some(k=>k.id===r.id)))continue
+ const memo=new Map()
+ function steps(l,r){
+  const key=l+'|'+r
+  if(memo.has(key))return memo.get(key)
+  const choices=[];memo.set(key,choices)
+  if(!order.has(l)||!order.has(r))return choices
+  const side=order.get(l)<order.get(r)
+  for(const p of up.get(side?l:r)){
+   const x=side?p.id:l,y=side?r:p.id
+   if(x===y?x!==a&&x!==b:steps(x,y).length)choices.push({side,p})
+  }
+  return choices
+ }
+ function walk(left,right){
+  const i=left.at(-1).id,j=right.at(-1).id
+  if(i!==j){
+   for(const {side,p} of steps(i,j))side?walk(left.concat(p),right):walk(left,right.concat(p))
+   return
+  }
   const m=left.length-1,n=right.length-1
   const title=m===2&&n===2?'Cousinage germain possible':m===1&&n===1?'Parent commun':'Ancêtre commun'
   const proof=rank[Math.max(...[...left,...right,u].filter(r=>r?.s).map(r=>rank.indexOf(r.s)))]
   out.push({left,right,u,i,title,proof,m,n})
  }
- return out.sort((a,b)=>a.m+a.n-b.m-b.n)
+ walk([{id:a}],[{id:b}])
+ return out.sort((x,y)=>x.m+x.n-y.m-y.n)
 }
 const cache62=new Map()
 function pairs62(hyp){
@@ -1902,6 +1943,138 @@ function pairs62(hyp){
  }
  cache62.set(hyp,list);return list
 }
+// Une couleur par union. Le trait central garde le statut de la source.
+const paints63=['#097c79','#b35936','#6755a0','#3077aa','#aa446d','#6b7c31']
+const routes63=new Map()
+function marks63(){
+ if(mode!=='all')return []
+ if(routes63.has(uncertain))return routes63.get(uncertain)
+ const list=pairs62(uncertain).map(({a,b,paths},j)=>{
+  const people=new Set(),legs=new Set(),roots=new Set()
+  for(const q of paths){
+   roots.add(q.i)
+   for(const side of [q.left,q.right])side.forEach(({id},n)=>{
+    people.add(id);if(n)legs.add(id+'|'+side[n-1].id)
+   })
+  }
+  const count=paths.length+' chemin'+(paths.length>1?'s':'')
+  const title=P[a].name+' × '+P[b].name,via=[...roots].map(i=>P[i].name).join(' · ')
+  const pos=pairs62(true).findIndex(q=>q.a===a&&q.b===b);const color=paints63[pos%paints63.length],code='C'+(pos+1)
+  const summary=paths.some(p=>p.proof==='hyp')?' · hypothèse incluse':''
+  return {a,b,people,legs,roots,paths,title,via,color,code,count,summary}
+ })
+ routes63.set(uncertain,list);return list
+}
+function walk63(p){
+ return p.left.concat(p.right.slice(0,-1).reverse())
+}
+function caption63(p){
+ const names=side=>side.slice(0,-1).map(r=>P[r.id].name)
+ return names(p.left).join(' ↑ ')+' ↑ '+P[p.i].name+' ↓ '+names(p.right).reverse().join(' ↓ ')
+}
+function rail63(){
+ let bar=el('unions63')
+ if(!bar){bar=document.createElement('div');bar.id='unions63';el('bar').after(bar)}
+ const list=marks63()
+ bar.hidden=!list.length
+ bar.innerHTML=list.map((t,j)=>{
+  let heading='<button data-act="zoom63:'+j+'" title="Cadrer ces branches sans quitter l’arbre"><b style="background:'+t.color+'">'+t.code+'</b><span>'+esc(t.title)+'</span><small>'+t.count+'</small></button>'
+  let lines=t.paths.map((p,n)=>{
+   let names=side=>side.slice(0,-1).map(r=>esc(P[r.id].name.split(' (')[0])).join(' ↑ ')
+   let path=names(p.left)+' ↑ <strong>'+esc(P[p.i].name)+'</strong> ↓ '+p.right.slice(0,-1).reverse().map(r=>esc(P[r.id].name.split(' (')[0])).join(' ↓ ')
+   return '<button class="path63" data-act="zoom63:'+j+'.'+n+'" title="'+esc(caption63(p))+'"><small>'+t.code+'.'+(n+1)+'</small><span>'+path+'</span><em style="border-color:'+colors[p.proof]+'">'+esc(label[p.proof])+'</em></button>'
+  }).join('')
+  return '<div>'+heading+lines+'</div>'
+ }).join('')
+}
+function zoom63(key){
+ const [n,k]=key.split('.'),t=marks63()[n];if(!t)return
+ const members=k===undefined?[...t.people]:walk63(t.paths[k]).map(r=>r.id)
+ const pts=members.map(id=>layout[id])
+ const x=Math.min(...pts.map(p=>p.x)),y=Math.min(...pts.map(p=>p.y))
+ const w=Math.max(...pts.map(p=>p.x+W))-x,h=Math.max(...pts.map(p=>p.y+p.height))-y
+ zoom=Math.max(.001,Math.min(1.3,(stage.clientWidth-64)/(w+70),(stage.clientHeight-58)/(h+70)))
+ tx=stage.clientWidth/2-(x+w/2)*zoom;ty=stage.clientHeight/2-(y+h/2)*zoom;transform()
+}
+function ribbon63(){
+ const list=marks63();if(!list.length)return ''
+ const segments=new Map()
+ function add(t,d){
+  if(!segments.has(d))segments.set(d,new Set())
+  segments.get(d).add(t)
+ }
+ const chains=new Map()
+ if(continuous){
+  const {via,points,edges}=continuous,prev=new Map()
+  for(const e of edges)for(const k of e.kids)prev.set(k.id,[e,k])
+  for(const id of shown){
+   let child=id,line='',pair
+   while((pair=prev.get(child))){
+    const [e,k]=pair,{ps,x,y,cop}=e
+    const a=points.get(ps[0]),p=points.get(child)
+    let start=cop?a.base+36:ps.length===2?a.y+59:a.y+a.height
+    line='M'+x+' '+start+'V'+y+'H'+k.x+'V'+(p.y+(via.has(child)?p.height:0))+line
+    if(via.has(ps[0])){child=ps[0];continue}
+    for(const i of ps){
+     const u=points.get(i)
+     const stem=ps.length===1?'':cop?'M'+u.c+' '+(u.y+u.height)+'V'+start+'H'+x:'M'+(u.c<x?u.x+W:u.x)+' '+start+'H'+x
+     chains.set(i+'|'+id,stem+line)
+    }
+    break
+   }
+  }
+ }else for(const t of connectors){
+  const {ps,x,row,level}=t,a=layout[ps[0]],start=ps.length===2?a.y+59:a.y+a.height
+  const y=branchRows[row].base+level*branchRows[row].air/120
+  t.kids.forEach((id,j)=>{
+   for(const i of ps){
+    const u=layout[i],stem=ps.length===1?'':'M'+(u.c<x?u.x+W:u.x)+' '+start+'H'+x
+    chains.set(i+'|'+id,stem+'M'+x+' '+start+'V'+y+'H'+t.pins[j]+'V'+branchRows[row+1].y)
+   }
+  })
+ }
+ for(const t of list){
+  for(const key of t.legs)if(chains.has(key))add(t,chains.get(key))
+  const e=(continuous?continuous.bridges:sides).find(e=>!e.sib&&e.kind!=='Fratrie'&&((e.a===t.a&&e.b===t.b)||(e.a===t.b&&e.b===t.a)))
+  if(e){
+   const l=e.l||layout[e.i],r=e.r||layout[e.j],arc=e.arc
+   add(t,arc?'M'+(l.c+62)+' '+(arc<0?l.y:l.y+l.height)+'V'+(arc<0?l.y-44:l.base+44)+'H'+(r.c-62)+'V'+(arc<0?r.y:r.y+r.height):'M'+(l.x+W)+' '+(l.y+59)+'H'+r.x)
+  }
+ }
+ let html=''
+ for(const [d,ts] of segments){
+  const groups=[...ts]
+  groups.forEach((t,j)=>{html+='<path data-band63="'+t.code+'" d="'+d+'" stroke="'+t.color+'" stroke-width="'+(12+4*(groups.length-1-j))+'" style="stroke-width:calc(var(--ribbon63, 12px) + '+(4*(groups.length-1-j))+'px)"/>'})
+ }
+ return '<g pointer-events="none" fill="none" stroke-linejoin="round" opacity=".8">'+html+'</g>'
+}
+function frames63(){
+ const active=marks63();if(!active.length)return ''
+ let result=''
+ for(const i of shown){
+  const sets=active.filter(t=>t.people.has(i))
+  sets.forEach((t,j)=>{
+   const p=layout[i],h=cardHeight33(i),role=t.roots.has(i)?'Ascendant commun':i===t.a||i===t.b?'Union':'Filiation'
+   const inset=Math.min(5,2*j),w=W-2*inset
+   result+='<g pointer-events="none" data-loop63="'+t.code+'" data-id63="'+i+'" transform="translate('+p.x+' '+p.y+')"><title>'+esc(t.code+' · '+role+' · '+t.title)+'</title><rect x="'+inset+'" y="'+inset+'" width="'+w+'" height="'+(h-2*inset)+'" fill="none" stroke="'+t.color+'" rx="6" stroke-width="4" style="stroke-width:var(--frame63,4)"/><rect x="'+(j*W/sets.length)+'" width="'+(W/sets.length)+'" height="6" rx="2" fill="'+t.color+'"/></g>'
+  })
+ }
+ return result
+}
+function foot63(){
+ const list=marks63()
+ let html='',y=worldH+36
+ for(const t of list){
+  for(const line of [t.code+' · '+t.title+' · '+t.count+t.summary,...t.paths.map((p,k)=>t.code+'.'+(k+1)+'   '+caption63(p)+'   ·   '+label[p.proof])]){
+   for(const part of fitText(line,Math.max(850,worldW-20),16,true,100)){
+    html+=txt(4,y,part,16,t.color,true);y+=24
+   }
+  }
+  y+=12
+ }
+ return {html,h:list.length?y-worldH:0}
+}
+
 let choices62=[]
 function section62(list){
  choices62=[]
@@ -2065,6 +2238,7 @@ function visible(){
  return [...set]
 }
 function toolbar(){
+ rail63()
  el('bar').innerHTML=btn('back','','back','','Précédent',past.length?'':'disabled')+btn('forward','','next','','Suivant',future.length?'':'disabled')+
  btn('me','Repère','home','',P[ref].name)+'<span class="barline"></span><select id="mode" aria-label="Étendue de l’arbre">'+Object.entries(modes).filter(([k])=>k!=='route'||mode==='route').map(([k,v])=>opt(k,v,mode)).join('')+'</select>'+
  `<span class="grow muted hideN">${shown.length} fiche${shown.length>1?'s':''} · ${esc(P[root].name.split(' (')[0])}</span>`+
@@ -2725,7 +2899,8 @@ function links(){
 function returnLabels(id){
  let a=layout[id]
  return portals[id].map(({n,target,s,kind},j)=>{
-  let text='↗ '+n+' · '+kind+' · '+P[target].name+(s==='hyp'?' *':'')
+  const tags=marks63().filter(t=>t.legs.has(id+'|'+target)||t.legs.has(target+'|'+id)||[t.a,t.b].includes(id)&&[t.a,t.b].includes(target)).map(t=>t.code+' ').join('')
+  let text=tags+'↗ '+n+' · '+kind+' · '+P[target].name+(s==='hyp'?' *':'')
   return '<g data-jump="'+target+'" data-ref="'+n+'" role="button" tabindex="0" aria-label="'+esc(text)+'" transform="translate('+a.x+' '+(a.y+cardHeight33(id)+26*j)+')" style="cursor:pointer"><title>'+esc(text+' · '+label[s])+'</title><rect width="'+W+'" height="25" rx="4" fill="#f3efe6"/>'+txt(9,17,fitText(text,W-18,12,true)[0],12,colors[s],true)+'</g>'
  }).join('')
 }
@@ -2826,7 +3001,7 @@ function card(id){
 }
 function renderTree(fit=true){
  arrange();toolbar();renderPanel()
- el('world').innerHTML=links()+shown.map(card).join('')+shown.map(returnLabels).join('')
+ el('world').innerHTML=ribbon63()+links()+shown.map(card).join('')+shown.map(returnLabels).join('')+frames63()
  const m=el('mini');m.hidden=shown.length<12
  const s=Math.min(164/worldW,82/worldH);m.dataset.s=s
  $('#mini svg').innerHTML=`<g transform="translate(${(174-worldW*s)/2} ${(92-worldH*s)/2}) scale(${s})">${shown.map(i=>`<rect x="${layout[i].x}" y="${layout[i].y}" width="${W}" height="${layout[i].height}" fill="${i===selected?'#a64b32':'#b9b3a5'}"/>`).join('')}<rect id="viewport" stroke="#a64b32" fill="#a64b3212" stroke-width="${1/s}"/></g>`
@@ -2836,6 +3011,8 @@ function renderTree(fit=true){
 function transform(){
  simplifiedView()
  if(el('tone57'))el('tone57').style.display=zoom<.27?'inline-flex':'none'
+ el('world').style.setProperty('--ribbon63',Math.min(38,Math.max(12,4/zoom))+'px')
+ el('world').style.setProperty('--frame63',Math.min(22,Math.max(4,2.4/zoom)))
  el('world').style.setProperty('--twig',Math.min(13,Math.max(2.6,1.15/zoom)))
  const sw=stage.clientWidth,sh=stage.clientHeight
  tx=Math.max(55-worldW*zoom,Math.min(sw-55,tx));ty=Math.max(45-worldH*zoom,Math.min(sh-45,ty))
@@ -3207,8 +3384,8 @@ async function largeTreePNG(im,w,h){
 }
 
 async function treeFile(asPng){
- const width=Math.ceil(worldW+60),height=Math.ceil(worldH+135),name='Atlas-familial-'+A.version+'-'+mode
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(returns57.length?'      ↗ Même numéro = même lien':''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?8:3}">${treeMarkup()}</g></svg>`
+ const footer=foot63(),width=Math.max(910,Math.ceil(worldW+60)),height=Math.ceil(worldH+135+footer.h),name='Atlas-familial-'+A.version+'-'+mode
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(returns57.length?'      ↗ Même numéro = même lien':''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?8:3};--ribbon63:${width>10000?24:12}px;--frame63:${width>10000?9:4}">${treeMarkup()}${footer.html}</g></svg>`
  return renderFile(svg,width,height,name,asPng)
 }
 async function renderFile(svg,width,height,name,asPng){
@@ -3293,6 +3470,7 @@ document.addEventListener('click',e=>{
  case 'minus':zoomAt(zoom/1.22);break
  case 'plus':zoomAt(zoom*1.22);break
  case 'one':zoomAt(1);break
+ case 'zoom63':zoom63(k);break
  case 'cross62':show62(k);break
  case 'toggle62':uncertain=!uncertain;renderTree();show62(b.dataset.person62);break
  case 'meet62':{
@@ -3508,6 +3686,7 @@ function exportWheel(png){
  return renderFile(new XMLSerializer().serializeToString(clone),w,w,'Ascendance-'+pivot,png)
 }
 
+if(pairs62(true).length){mode='all';drawer=false}
 navbar();renderTree()
 
 

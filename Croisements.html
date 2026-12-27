@@ -518,7 +518,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V64',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V65',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -2038,7 +2038,7 @@ function zoom63(key){
  tx=stage.clientWidth/2-(x+w/2)*zoom;ty=stage.clientHeight/2-(y+h/2)*zoom;transform()
 }
 function ribbon63(){
- if(sheet64)return '<g fill="none" stroke-linejoin="round" opacity=".8" pointer-events="none">'+sheet64.rays.map(({t,d})=>'<path data-band63="'+t.code+'" d="'+d+'" stroke="'+t.color+'" stroke-width="12" style="stroke-width:var(--ribbon63,12px)"/>').join('')+'</g>'
+ if(sheet64)return '<g fill="none" stroke-linejoin="round" opacity=".8" pointer-events="none">'+sheet64.rays.filter(visible65).map(({t,d})=>'<path data-band63="'+t.code+'" d="'+d+'" stroke="'+t.color+'" stroke-width="12" style="stroke-width:var(--ribbon63,12px)"/>').join('')+'</g>'
  const list=marks63();if(!list.length)return ''
  const segments=new Map()
  function add(t,d){
@@ -2282,12 +2282,12 @@ function visible(){
 function toolbar(){
  rail63()
  el('bar').innerHTML=btn('back','','back','','Précédent',past.length?'':'disabled')+btn('forward','','next','','Suivant',future.length?'':'disabled')+
- btn('me','Repère','home','',P[ref].name)+'<span class="barline"></span><select id="mode" aria-label="Étendue de l’arbre">'+Object.entries(modes).filter(([k])=>k!=='route'||mode==='route').map(([k,v])=>opt(k,v,mode)).join('')+'</select>'+
+ controls65()+btn('me','Repère','home','',P[ref].name)+'<span class="barline"></span><select id="mode" aria-label="Étendue de l’arbre">'+Object.entries(modes).filter(([k])=>k!=='route'||mode==='route').map(([k,v])=>opt(k,v,mode)).join('')+'</select>'+
  `<span class="grow muted hideN">${shown.length} fiche${shown.length>1?'s':''} · ${sheet64?sheet64.relations.length+' liens':esc(P[root].name.split(' (')[0])}</span>`+
  btn('tales','<span class="hideN">Récits</span>','stories',showTales?'selected':'','Encarts d’histoire sur les fiches',`aria-pressed="${showTales}"`)+btn('kin','Parenté','kin','','Chercher un chemin entre deux personnes')+btn('cross62','Croisements · '+pairs62(uncertain).length,'tree','','Unions avec une ascendance commune')+btn('photo','<span class="hideN">Photos</span>','photo',showPhoto?'selected':'','Afficher ou masquer les portraits')+
  (mode==='route'?btn('routeinfo','Étapes','tree'):btn('hyp','Hypothèses','',uncertain?'selected':'','Afficher ou masquer les liens hypothétiques',`aria-pressed="${uncertain}"`))+
  btn('panel','','panel',drawer?'selected':'','Fiche individuelle')
- el('legend').innerHTML='<a href="https://www.linkedin.com/in/yannmichiels/" target="_blank" rel="noopener noreferrer" style="color:#99402c;text-underline-offset:3px">Yannick Michiels · LinkedIn ↗</a>'+['orig','cor','fam','hyp'].map(k=>`<span><i style="border-color:${colors[k]};border-top-style:${k==='hyp'||k==='cor'?'dashed':k==='fam'?'dotted':'solid'}"></i>${label[k]}</span>`).join('')+`<span>∗ À confirmer</span><span id="tone57" hidden>Teintes des cartes · Groupes de proches</span>${sheet64?'<span>Rangées par branche · Même fiche = une seule personne</span>':''}<span class="grow"></span><span>${ico('tree')}${A.version} · ${ids.length} personnes · ${A.docs.length} sources</span>`
+ el('legend').innerHTML='<a href="https://www.linkedin.com/in/yannmichiels/" target="_blank" rel="noopener noreferrer" style="color:#99402c;text-underline-offset:3px">Yannick Michiels · LinkedIn ↗</a>'+['orig','cor','fam','hyp'].map(k=>`<span><i style="border-color:${colors[k]};border-top-style:${k==='hyp'||k==='cor'?'dashed':k==='fam'?'dotted':'solid'}"></i>${label[k]}</span>`).join('')+`<span>∗ À confirmer</span><span id="tone57" hidden>Teintes des cartes · Groupes de proches</span>${sheet64?'<span>'+caption65()+'</span>':''}<span class="grow"></span><span>${ico('tree')}${A.version} · ${ids.length} personnes · ${A.docs.length} sources</span>`
 }
 const W=248
 let H=184,showTales=true,storyPress=''
@@ -2773,19 +2773,118 @@ function sheetPlan64(){
   }
  }
  sheet64={spots,lines,byId,rays,relations}
+ if(spots.length!==shown.length||byId.size!==shown.length)unique65()
  returns57=[];portals={};continuous=null;sides=[];connectors=[];branchRows=[]
 }
+// Deux demi-plans par calque. Deux intervalles alternés doivent changer de côté.
+function unique65(){
+ const {relations}=sheet64,adj=new Map(shown.map(id=>[id,[]]))
+ for(const e of relations){adj.get(e.a).push(e);adj.get(e.b).push(e)}
+ let seed=65,random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ function solve(ids,es){
+  let best
+  const trials=es.length>500?1:Math.min(600,Math.floor(1600000/(es.length+1)**2))
+  for(let n=0;n<Math.max(1,trials);n++){
+   let order=[],seen=new Set(),stack=[ids[n?Math.floor(random()*ids.length):0]]
+   while(stack.length){
+    const i=stack.pop()
+    if(seen.has(i))continue
+    seen.add(i);order.push(i)
+    const ns=adj.get(i).map(e=>i===e.a?e.b:e.a)
+    if(n)for(let k=ns.length-1;k>0;k--){const j=Math.floor(random()*(k+1));[ns[j],ns[k]]=[ns[k],ns[j]]}
+    stack.push(...ns)
+   }
+   const index=new Map(order.map((i,j)=>[i,j]))
+   const arcs=es.map((e,j)=>{
+    let a=index.get(e.a),b=index.get(e.b)
+    return {e,j,l:Math.min(a,b),r:Math.max(a,b),span:Math.abs(a-b)}
+   }).sort((a,b)=>b.span-a.span||a.j-b.j)
+   const pages=[[],[]]
+   for(const a of arcs){
+    let p=0
+    while(pages[p]?.some(b=>b.l<a.l&&a.l<b.r&&b.r<a.r||a.l<b.l&&b.l<a.r&&a.r<b.r))p++
+    if(p===0&&pages[1].length<pages[0].length&&!pages[1].some(b=>b.l<a.l&&a.l<b.r&&b.r<a.r||a.l<b.l&&b.l<a.r&&a.r<b.r))p=1
+    ;(pages[p]??=[]).push(a);a.page=p
+   }
+   const score=pages.length*1e9+arcs.reduce((s,a)=>s+(a.page>=2?1e6:0)+a.span*a.span,0)
+   if(!best||score<best.score)best={score,order,pages}
+   if(n>=48&&best.pages.length===2)break
+  }
+  return best
+ }
+ const spots=[],lines=[],rays=[],byId=new Map(),bands=marks63()
+ let layers=1,used=new Set()
+ worldW=worldH=0;layout={}
+ for(const root of shown){
+  if(used.has(root))continue
+  const ids=[root],es=new Set()
+  used.add(root)
+  for(const id of ids)for(const e of adj.get(id)){
+   es.add(e)
+   const next=e.a===id?e.b:e.a
+   if(!used.has(next)){ids.push(next);used.add(next)}
+  }
+  const {order,pages}=solve(ids,[...es])
+  layers=Math.max(layers,Math.ceil(pages.length/2))
+  let top=0,bottom=0
+  for(const [i,page] of pages.entries()){
+   const pins=new Map(),ends=[]
+   for(const a of page.slice().reverse()){
+    let level=0
+    while(ends[level]?.some(b=>b.r>a.l&&a.r>b.l))level++
+    ;(ends[level]??=[]).push(a);a.level=level
+    for(const j of [a.l,a.r]){
+     if(!pins.has(j))pins.set(j,[])
+     pins.get(j).push({a,target:j===a.l?a.r:a.l})
+    }
+   }
+   for(const [j,list] of pins){
+    list.sort((a,b)=>Number(a.target>j)-Number(b.target>j)||b.target-a.target||(a.target>j?1:-1)*(a.a.j-b.a.j))
+    list.forEach(({a},k)=>a[j===a.l?'left':'right']=(k-(list.length-1)/2)*Math.min(38,210/list.length))
+   }
+   if(i%2)bottom=Math.max(bottom,ends.length)
+   else top=Math.max(top,ends.length)
+  }
+  const y=worldH+80+top*54
+  order.forEach((id,j)=>{
+   const x=44+j*316,p={id,x,c:x+W/2,y,height:cardHeight33(id),tone:Math.abs(P[id].g||0)%6,n:spots.length}
+   layout[id]=p;byId.set(id,[p]);spots.push(p)
+  })
+  worldH=y+H+80+bottom*54;worldW=Math.max(worldW,order.length*316+20)
+  for(const [i,page] of pages.entries())for(const a of page){
+   const {e}=a,l=layout[order[a.l]],r=layout[order[a.r]],layer=1+(i>>1)
+   const x=l.c+a.left,z=r.c+a.right,h=y+(i%2?H+60+a.level*54:-60-a.level*54)
+   const d='M'+x+' '+(y+(i%2?l.height:0))+'V'+h+'H'+z+'V'+(y+(i%2?r.height:0))
+   const title=P[e.a].name+' · '+e.title+' · '+P[e.b].name
+   const tag=e.k==='parent'?(l.id===e.a?'Enfant →':'← Enfant'):e.k==='sib'?'Fratrie':'Union'
+   const text=txt((x+z)/2,h-10,tag,13,colors[e.s],true,true)
+   lines.push({d,s:e.s,title,text,edges:[e],layer})
+   for(const t of bands)if(e.k==='parent'?t.legs.has(e.a+'|'+e.b):e.k==='union'&&[t.a,t.b].includes(e.a)&&[t.a,t.b].includes(e.b))rays.push({d,t,layer})
+  }
+ }
+ sheet64={spots,lines,byId,rays,relations,layers,active:1}
+}
+function visible65(e){return !sheet64.active||!e.layer||e.layer===sheet64.active}
+function caption65(){
+ if(!(sheet64?.layers>1))return 'Une carte par personne'
+ const s=sheet64
+ return s.active?'Calque '+s.active+'/'+s.layers+' · '+s.lines.filter(visible65).length+' sur '+s.lines.length+' liens':'Tous les liens · croisements possibles'
+}
+function controls65(){
+ if(!(sheet64?.layers>1))return ''
+ return btn('layer65:next',caption65()+' ›','','border','Parcourir les calques sans déplacer les personnes')+btn('layer65:toggle',sheet64.active?'Tout superposer':'Séparer les liens','','border','La superposition peut créer des croisements')
+}
 function lines64(paint){
- return sheet64.lines.map(({d,s,title,text,edges})=>{
+ return sheet64.lines.filter(visible65).map(({d,s,title,text,edges})=>{
   const path=s?paint(d,s,title):'<path d="'+d+'" stroke="#8c8780" stroke-width="2.4" fill="none"/>'
   return '<g data-links64="'+esc(edges?.map(e=>e.key).join(' ')||'')+'">'+path+text+'</g>'
  }).join('')
 }
 function copies64(){
  return sheet64.spots.map(p=>{
-  const repeated=sheet64.byId.get(p.id).length>1
-  const legend=(repeated?'Même fiche   ·   ':'')+gen(P[p.id].g)
-  return card(p.id,p)+'<g pointer-events="none" transform="translate('+p.x+' '+(p.y+p.height)+')"><rect x="4" y="0" rx="4" width="240" height="26" fill="#f3efe6"/>'+txt(W/2,20,legend,12,repeated?'#9b482e':'#746f65',repeated,true)+'</g>'
+  if(sheet64.layers)return card(p.id,p)
+  const legend=gen(P[p.id].g)
+  return card(p.id,p)+'<g pointer-events="none" transform="translate('+p.x+' '+(p.y+p.height)+')"><rect x="4" y="0" rx="4" width="240" height="26" fill="#f3efe6"/>'+txt(W/2,20,legend,12,'#746f65',false,true)+'</g>'
  }).join('')
 }
 
@@ -3601,7 +3700,7 @@ async function largeTreePNG(im,w,h){
 
 async function treeFile(asPng){
  const footer=foot63(),width=Math.max(910,Math.ceil(worldW+60)),height=Math.ceil(worldH+135+footer.h),name='Atlas-familial-'+A.version+'-'+mode
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(sheet64?'    Même fiche = une seule personne':''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?8:3};--ribbon63:${width>10000?24:12}px;--frame63:${width>10000?9:4}">${treeMarkup()}${footer.html}</g></svg>`
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(sheet64?'    '+caption65():''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?8:3};--ribbon63:${width>10000?24:12}px;--frame63:${width>10000?9:4}">${treeMarkup()}${footer.html}</g></svg>`
  return renderFile(svg,width,height,name,asPng)
 }
 async function renderFile(svg,width,height,name,asPng){
@@ -3686,6 +3785,7 @@ document.addEventListener('click',e=>{
  case 'minus':zoomAt(zoom/1.22);break
  case 'plus':zoomAt(zoom*1.22);break
  case 'one':zoomAt(1);break
+ case 'layer65':if(sheet64?.layers>1){let s=sheet64;s.active=k==='next'?s.active%s.layers+1:s.active?0:1;renderTree(false)}break
  case 'pager64':{
   const [j,d]=k.split('.'),q=marks63()[j]?.paths
   if(q?.group){loadPaths64(q,q.group.offset+(d==='next'?32n:-32n));rail63();el('unions63').scrollTop=0}

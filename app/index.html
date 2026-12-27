@@ -136,8 +136,6 @@ html[data-theme=dark]{color-scheme:dark;background:#171b1e;color:#f5efe5;--ink:#
 #welcome{margin:auto;padding:22px;max-width:530px;line-height:1.6}
 header [data-edit]{flex-shrink:0}
 @media(max-width:550px){header [data-edit]{padding:6px}header{gap:4px}header #brand{min-width:0}}
-#world [data-jump]:hover rect,#world [data-jump]:focus rect{stroke:var(--terra);stroke-width:2px}
-[data-theme=dark] #world [data-jump] rect{fill:#393735}
 [data-theme=dark] #world .edge path:first-of-type{stroke:#181c1e}
 #syncButton.pending{background:#985033;color:#fff}
 #syncDialog{width:min(920px,94vw);max-height:88vh;overflow:auto;padding:0;border:1px solid var(--line);border-radius:14px}
@@ -193,7 +191,7 @@ addEventListener('load',async()=>{
  for(let n=0;n<150&&!document.querySelector('#welcome,#world .node');n++)await new Promise(r=>setTimeout(r,25))
  const welcome=document.querySelector('#welcome')
  const area=document.createElement('section');area.id='pwa62'
- area.innerHTML='<strong>Atlas familial · V63</strong><p id="offline62" role="status">Préparation du mode hors ligne…</p><div class="wrap"><button hidden class="primary" id="install62">Installer Atlas familial</button><button class="border" id="keep62">Demander un stockage persistant</button></div><p id="kept62"></p><details><summary>Installation et sauvegardes</summary><p>Sur Mac avec Safari 17 ou plus récent, choisissez Fichier puis Ajouter au Dock. Sur Windows, utilisez Installer dans Edge ou Chrome. Installez avant de saisir votre arbre, car le navigateur et l’application peuvent avoir des espaces séparés.</p><p>Les données restent dans le stockage du navigateur. Même persistant, celui-ci peut être effacé. Conservez une copie JSON sur un autre disque via Gérer puis Sauvegardes.</p><a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></details>'
+ area.innerHTML='<strong>Atlas familial · V64</strong><p id="offline62" role="status">Préparation du mode hors ligne…</p><div class="wrap"><button hidden class="primary" id="install62">Installer Atlas familial</button><button class="border" id="keep62">Demander un stockage persistant</button></div><p id="kept62"></p><details><summary>Installation et sauvegardes</summary><p>Sur Mac avec Safari 17 ou plus récent, choisissez Fichier puis Ajouter au Dock. Sur Windows, utilisez Installer dans Edge ou Chrome. Installez avant de saisir votre arbre, car le navigateur et l’application peuvent avoir des espaces séparés.</p><p>Les données restent dans le stockage du navigateur. Même persistant, celui-ci peut être effacé. Conservez une copie JSON sur un autre disque via Gérer puis Sauvegardes.</p><a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></details>'
  if(welcome)welcome.append(area)
  else{
   const dialog=document.createElement('dialog'),close=document.createElement('button');close.textContent='Fermer';close.onclick=()=>dialog.close();dialog.style.maxWidth='min(460px,92vw)';dialog.append(area,close);document.body.append(dialog)
@@ -557,7 +555,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V63',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V64',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -1943,39 +1941,75 @@ function compare62(a,b,hyp){
  if(a===b)return []
  const {order,up}=ancestry63(hyp),out=[]
  const u=rel[a].find(r=>r.id===b&&r.l==='Union'&&['orig','cor','fam','hyp'].includes(r.s)&&(hyp||r.s!=='hyp'))
- const memo=new Map()
- function steps(l,r){
+ // Les deux lignées avancent dans l'ordre des générations. Mémoriser les
+ // carrefours, pas chaque permutation de leurs chemins communs.
+ const states=new Map(),layers=[]
+ function node(l,r){
   const key=l+'|'+r
-  if(memo.has(key))return memo.get(key)
-  const choices=[];memo.set(key,choices)
-  if(!order.has(l)||!order.has(r))return choices
+  if(!states.has(key)){
+   const v={l,r,options:[],count:0n}
+   states.set(key,v);layers.push(v)
+  }
+  return states.get(key)
+ }
+ const start=node(a,b)
+ for(const v of layers){
+  const {l,r}=v
+  if(l===r){v.count=l===a||l===b?0n:1n;continue}
+  if(!order.has(l)||!order.has(r))continue
   const side=order.get(l)<order.get(r)
-  for(const p of up.get(side?l:r)){
-   const x=side?p.id:l,y=side?r:p.id
-   if(x===y?x!==a&&x!==b:steps(x,y).length)choices.push({side,p})
-  }
-  return choices
+  for(const p of up.get(side?l:r))v.options.push({p,side,next:node(side?p.id:l,side?r:p.id)})
  }
- function walk(left,right){
-  const i=left.at(-1).id,j=right.at(-1).id
-  if(i!==j){
-   for(const {side,p} of steps(i,j))side?walk(left.concat(p),right):walk(left,right.concat(p))
-   return
+ const depth=v=>order.get(v.l)+order.get(v.r)
+ const people=new Set(),legs=new Set(),roots=new Set()
+ let hypo=u?.s==='hyp'
+ for(const v of layers.sort((x,y)=>depth(y)-depth(x))){
+  for(const {p,side,next} of v.options)if(next.count){
+   v.count+=next.count
+   legs.add(p.id+'|'+(side?v.l:v.r))
+   if(p.s==='hyp')hypo=true
   }
-  const m=left.length-1,n=right.length-1
+  if(v.count){people.add(v.l);people.add(v.r);if(v.l===v.r)roots.add(v.l)}
+ }
+ function readPath(k){
+  let v=start,left=[{id:a}],right=[{id:b}]
+  while(v.l!==v.r){
+   let choice
+   for(const c of v.options){
+    if(k<c.next.count){choice=c;break}
+    k-=c.next.count
+   }
+   if(!choice)throw Error('Parcours absent')
+   ;(choice.side?left:right).push(choice.p)
+   v=choice.next
+  }
+  const i=v.l,m=left.length-1,n=right.length-1
   const title=m===2&&n===2?'Cousinage germain possible':m===1&&n===1?'Parent commun':'Ancêtre commun'
-  const proof=rank[Math.max(...[...left,...right,u].filter(r=>r?.s).map(r=>rank.indexOf(r.s)))]
-  out.push({left,right,u,i,title,proof,m,n})
+  let worst=0
+  for(const r of [...left,...right,u])if(r?.s)worst=Math.max(worst,rank.indexOf(r.s))
+  return {left,right,u,i,title,proof:rank[worst],m,n}
  }
- walk([{id:a}],[{id:b}])
+ if(!start.count)return out
+ if(start.count>256n){
+  out.group={people,legs,roots,hypo,total:start.count,offset:0n,readPath}
+  loadPaths64(out,0n)
+  return out
+ }
+ for(let k=0n;k<start.count;k++)out.push(readPath(k))
  return out.sort((x,y)=>x.m+x.n-y.m-y.n)
+}
+function loadPaths64(paths,offset){
+ const g=paths.group
+ if(!g||offset<0n||offset>=g.total)return
+ paths.length=0;g.offset=offset
+ for(let k=offset;k<g.total&&k<offset+32n;k++)paths.push(g.readPath(k))
 }
 const cache62=new Map()
 function pairs62(hyp){
  if(cache62.has(hyp))return cache62.get(hyp)
  let list=[]
- for(let a of ids)for(let r of rel[a])if(r.l==='Union'&&a<r.id){
-  const paths=compare62(a,r.id,hyp).filter(x=>x.u)
+ for(let a of ids)for(let r of rel[a])if(r.l==='Union'&&a<r.id&&['orig','cor','fam','hyp'].includes(r.s)&&(hyp||r.s!=='hyp')){
+  const paths=compare62(a,r.id,hyp)
   if(paths.length)list.push({a,b:r.id,paths})
  }
  cache62.set(hyp,list);return list
@@ -1994,10 +2028,15 @@ function marks63(){
     people.add(id);if(n)legs.add(id+'|'+side[n-1].id)
    })
   }
-  const count=paths.length+' chemin'+(paths.length>1?'s':'')
+  if(paths.group){
+   for(const i of paths.group.people)people.add(i)
+   for(const i of paths.group.legs)legs.add(i)
+   for(const i of paths.group.roots)roots.add(i)
+  }
+  const count=(paths.group?.total??paths.length)+' chemin'+(paths.length>1?'s':'')
   const title=P[a].name+' × '+P[b].name,via=[...roots].map(i=>P[i].name).join(' · ')
   const pos=pairs62(true).findIndex(q=>q.a===a&&q.b===b);const color=paints63[pos%paints63.length],code='C'+(pos+1)
-  const summary=paths.some(p=>p.proof==='hyp')?' · hypothèse incluse':''
+  const summary=(paths.group?.hypo||paths.some(p=>p.proof==='hyp'))?' · hypothèse incluse':''
   return {a,b,people,legs,roots,paths,title,via,color,code,count,summary}
  })
  routes63.set(uncertain,list);return list
@@ -2016,10 +2055,12 @@ function rail63(){
  bar.hidden=!list.length
  bar.innerHTML=list.map((t,j)=>{
   let heading='<button data-act="zoom63:'+j+'" title="Cadrer ces branches sans quitter l’arbre"><b style="background:'+t.color+'">'+t.code+'</b><span>'+esc(t.title)+'</span><small>'+t.count+'</small></button>'
+  const g=t.paths.group
+  if(g)heading+='<div class="wrap">'+btn('pager64:'+j+'.back','Précédents','','border','',g.offset===0n?'disabled':'')+'<small>'+String(g.offset+1n)+' à '+String(g.offset+BigInt(t.paths.length))+' sur '+String(g.total)+'</small>'+btn('pager64:'+j+'.next','Suivants','','border','',g.offset+32n>=g.total?'disabled':'')+'</div>'
   let lines=t.paths.map((p,n)=>{
    let names=side=>side.slice(0,-1).map(r=>esc(P[r.id].name.split(' (')[0])).join(' ↑ ')
    let path=names(p.left)+' ↑ <strong>'+esc(P[p.i].name)+'</strong> ↓ '+p.right.slice(0,-1).reverse().map(r=>esc(P[r.id].name.split(' (')[0])).join(' ↓ ')
-   return '<button class="path63" data-act="zoom63:'+j+'.'+n+'" title="'+esc(caption63(p))+'"><small>'+t.code+'.'+(n+1)+'</small><span>'+path+'</span><em style="border-color:'+colors[p.proof]+'">'+esc(label[p.proof])+'</em></button>'
+   return '<button class="path63" data-act="zoom63:'+j+'.'+n+'" title="'+esc(caption63(p))+'"><small>'+t.code+'.'+String((g?.offset||0n)+BigInt(n+1))+'</small><span>'+path+'</span><em style="border-color:'+colors[p.proof]+'">'+esc(label[p.proof])+'</em></button>'
   }).join('')
   return '<div>'+heading+lines+'</div>'
  }).join('')
@@ -2027,13 +2068,14 @@ function rail63(){
 function zoom63(key){
  const [n,k]=key.split('.'),t=marks63()[n];if(!t)return
  const members=k===undefined?[...t.people]:walk63(t.paths[k]).map(r=>r.id)
- const pts=members.map(id=>layout[id])
+ const pts=members.flatMap(id=>sheet64?.byId.get(id)||[layout[id]])
  const x=Math.min(...pts.map(p=>p.x)),y=Math.min(...pts.map(p=>p.y))
  const w=Math.max(...pts.map(p=>p.x+W))-x,h=Math.max(...pts.map(p=>p.y+p.height))-y
- zoom=Math.max(.001,Math.min(1.3,(stage.clientWidth-64)/(w+70),(stage.clientHeight-58)/(h+70)))
+ zoom=Math.max(.000001,Math.min(1.3,(stage.clientWidth-64)/(w+70),(stage.clientHeight-58)/(h+70)))
  tx=stage.clientWidth/2-(x+w/2)*zoom;ty=stage.clientHeight/2-(y+h/2)*zoom;transform()
 }
 function ribbon63(){
+ if(sheet64)return '<g fill="none" stroke-linejoin="round" opacity=".8" pointer-events="none">'+sheet64.rays.map(({t,d})=>'<path data-band63="'+t.code+'" d="'+d+'" stroke="'+t.color+'" stroke-width="12" style="stroke-width:var(--ribbon63,12px)"/>').join('')+'</g>'
  const list=marks63();if(!list.length)return ''
  const segments=new Map()
  function add(t,d){
@@ -2088,10 +2130,10 @@ function ribbon63(){
 function frames63(){
  const active=marks63();if(!active.length)return ''
  let result=''
- for(const i of shown){
-  const sets=active.filter(t=>t.people.has(i))
+ for(const p of sheet64?.spots||shown.map(id=>({...layout[id],id}))){
+  const i=p.id,sets=active.filter(t=>t.people.has(i))
   sets.forEach((t,j)=>{
-   const p=layout[i],h=cardHeight33(i),role=t.roots.has(i)?'Ascendant commun':i===t.a||i===t.b?'Union':'Filiation'
+   const h=cardHeight33(i),role=t.roots.has(i)?'Ascendant commun':i===t.a||i===t.b?'Union':'Filiation'
    const inset=Math.min(5,2*j),w=W-2*inset
    result+='<g pointer-events="none" data-loop63="'+t.code+'" data-id63="'+i+'" transform="translate('+p.x+' '+p.y+')"><title>'+esc(t.code+' · '+role+' · '+t.title)+'</title><rect x="'+inset+'" y="'+inset+'" width="'+w+'" height="'+(h-2*inset)+'" fill="none" stroke="'+t.color+'" rx="6" stroke-width="4" style="stroke-width:var(--frame63,4)"/><rect x="'+(j*W/sets.length)+'" width="'+(W/sets.length)+'" height="6" rx="2" fill="'+t.color+'"/></g>'
   })
@@ -2102,7 +2144,7 @@ function foot63(){
  const list=marks63()
  let html='',y=worldH+36
  for(const t of list){
-  for(const line of [t.code+' · '+t.title+' · '+t.count+t.summary,...t.paths.map((p,k)=>t.code+'.'+(k+1)+'   '+caption63(p)+'   ·   '+label[p.proof])]){
+  for(const line of [t.code+' · '+t.title+' · '+t.count+t.summary,...(t.paths.group?['Tous les liens sont dessinés. Détail des parcours par pages dans l’application.', 'Ascendants communs · '+t.via]:t.paths.map((p,k)=>t.code+'.'+(k+1)+'   '+caption63(p)+'   ·   '+label[p.proof]))]){
    for(const part of fitText(line,Math.max(850,worldW-20),16,true,100)){
     html+=txt(4,y,part,16,t.color,true);y+=24
    }
@@ -2115,13 +2157,13 @@ function foot63(){
 let choices62=[]
 function section62(list){
  choices62=[]
- return list.map(({a,b,paths})=>'<section class="stack" style="border-top:1px solid var(--line);padding:16px 0"><h3>'+esc(P[a].name)+' &amp; '+esc(P[b].name)+'</h3>'+paths.map(x=>{
+ return list.map(({a,b,paths})=>'<section class="stack" style="border-top:1px solid var(--line);padding:16px 0"><h3>'+esc(P[a].name)+' &amp; '+esc(P[b].name)+'</h3>'+(paths.group?'<small>Extrait de '+String(paths.group.total)+' parcours. Toutes les branches de l’union restent visibles dans Arbre complet.</small>':'')+paths.map(x=>{
  const k=choices62.push(x)-1
  return '<div class="stack"><strong>'+x.title+' · '+x.m+' et '+x.n+' génération(s)</strong><div>'+badge(x.proof)+' <small>Statut le plus fragile</small></div>'+btn('meet62:'+k,'Remonter à '+esc(P[x.i].name),'tree','border')+'</div>'
  }).join('')+'</section>').join('')
 }
 function show62(id){
- const list=pairs62(uncertain).filter(t=>!id||t.paths.some(x=>x.left.concat(x.right).some(r=>r.id===id)))
+ const list=pairs62(uncertain).filter(t=>!id||(t.paths.group?.people.has(id)||t.paths.some(x=>x.left.concat(x.right).some(r=>r.id===id))))
  showModal('Croisements de branches','<div class="pad stack"><p>Les deux branches remontent par les filiations saisies. Une union ne prouve ni le mariage ni le cousinage. Chaque bouton ouvre les deux chemins vers une même personne.</p>'+btn('toggle62',uncertain?'Masquer les hypothèses':'Inclure les hypothèses','', 'border','', 'data-person62="'+esc(id||'')+'"')+(section62(list)||empty('Aucun ancêtre commun repéré pour ces unions. Des filiations peuvent manquer.'))+'</div>')
 }
 function detail62(x){
@@ -2278,11 +2320,11 @@ function toolbar(){
  rail63()
  el('bar').innerHTML=btn('back','','back','','Précédent',past.length?'':'disabled')+btn('forward','','next','','Suivant',future.length?'':'disabled')+
  btn('me','Repère','home','',P[ref].name)+'<span class="barline"></span><select id="mode" aria-label="Étendue de l’arbre">'+Object.entries(modes).filter(([k])=>k!=='route'||mode==='route').map(([k,v])=>opt(k,v,mode)).join('')+'</select>'+
- `<span class="grow muted hideN">${shown.length} fiche${shown.length>1?'s':''} · ${esc(P[root].name.split(' (')[0])}</span>`+
+ `<span class="grow muted hideN">${shown.length} fiche${shown.length>1?'s':''} · ${sheet64?sheet64.relations.length+' liens':esc(P[root].name.split(' (')[0])}</span>`+
  btn('tales','<span class="hideN">Récits</span>','stories',showTales?'selected':'','Encarts d’histoire sur les fiches',`aria-pressed="${showTales}"`)+btn('kin','Parenté','kin','','Chercher un chemin entre deux personnes')+btn('cross62','Croisements · '+pairs62(uncertain).length,'tree','','Unions avec une ascendance commune')+btn('photo','<span class="hideN">Photos</span>','photo',showPhoto?'selected':'','Afficher ou masquer les portraits')+
  (mode==='route'?btn('routeinfo','Étapes','tree'):btn('hyp','Hypothèses','',uncertain?'selected':'','Afficher ou masquer les liens hypothétiques',`aria-pressed="${uncertain}"`))+
  btn('panel','','panel',drawer?'selected':'','Fiche individuelle')
- el('legend').innerHTML='<a href="https://www.linkedin.com/in/yannmichiels/" target="_blank" rel="noopener noreferrer" style="color:#99402c;text-underline-offset:3px">Yannick Michiels · LinkedIn ↗</a>'+['orig','cor','fam','hyp'].map(k=>`<span><i style="border-color:${colors[k]};border-top-style:${k==='hyp'||k==='cor'?'dashed':k==='fam'?'dotted':'solid'}"></i>${label[k]}</span>`).join('')+`<span>∗ À confirmer</span><span id="tone57" hidden>Teintes des cartes · Groupes de proches</span>${returns57.length?'<span>↗ Même numéro · Aller au proche</span>':''}<span class="grow"></span><span>${ico('tree')}${A.version} · ${ids.length} personnes · ${A.docs.length} sources</span>`
+ el('legend').innerHTML='<a href="https://www.linkedin.com/in/yannmichiels/" target="_blank" rel="noopener noreferrer" style="color:#99402c;text-underline-offset:3px">Yannick Michiels · LinkedIn ↗</a>'+['orig','cor','fam','hyp'].map(k=>`<span><i style="border-color:${colors[k]};border-top-style:${k==='hyp'||k==='cor'?'dashed':k==='fam'?'dotted':'solid'}"></i>${label[k]}</span>`).join('')+`<span>∗ À confirmer</span><span id="tone57" hidden>Teintes des cartes · Groupes de proches</span>${sheet64?'<span>Rangées par branche · Même fiche = une seule personne</span>':''}<span class="grow"></span><span>${ico('tree')}${A.version} · ${ids.length} personnes · ${A.docs.length} sources</span>`
 }
 const W=248
 let H=184,showTales=true,storyPress=''
@@ -2346,17 +2388,18 @@ function planarOrder(rows,pairs,arcs){
 }
 // Ne retenir le candidat que si ses segments restent hors des cartes
 // et si chaque rencontre est une jonction, jamais un croisement.
-function checkedPlacement(){
+function checkedPlacement(ordinary=false){
  const old=layout,w=worldW,h=worldH
  layout=Object.fromEntries(shown.map(i=>[i,{...old[i]}]))
  let accepted=false
  try{
-  continuous=unfold()
-  if(!continuous)return null
+  if(!ordinary){continuous=unfold();if(!continuous)return null}
   let paths=[],rects=Object.values(layout).map(p=>[p.x,p.y,p.x+W,p.y+p.height])
   const overlaps=([a,b,c,d],[x,y,u,v])=>a<u&&x<c&&b<v&&y<d
   if(rects.some((r,i)=>!r.every(Number.isFinite)||rects.slice(i+1).some(b=>overlaps(r,b))))return null
-  drawContinuous(d=>{paths.push(d);return ''})
+  if(ordinary){
+   for(const hit of links().matchAll(/<path d="([^"]+)" stroke="#f5f3ee"/g))paths.push(hit[1])
+  }else drawContinuous(d=>{paths.push(d);return ''})
   let lines=[]
   for(let d of paths){
    if(/NaN|undefined|Infinity/.test(d))return null
@@ -2373,7 +2416,7 @@ function checkedPlacement(){
    }
   }
   accepted=true
-  return continuous
+  return ordinary||continuous
  }catch(e){console.warn('Tracé alternatif indisponible',e.name);return null}
  finally{if(!accepted){layout=old;worldW=w;worldH=h;continuous=null}}
 }
@@ -2605,12 +2648,193 @@ function drawContinuous(paint){
  return result
 }
 
+// Plan de secours. Une occurrence est une position, jamais une nouvelle personne.
+let sheet64=null,chosen64=null
+function relations64(visibleIds){
+ const order=new Map(visibleIds.map((id,i)=>[id,i])),seen=new Map()
+ function add(k,a,b,s,title){
+  if(a===b||!order.has(a)||!order.has(b)||(!uncertain&&s==='hyp'))return
+  if(mode==='route'&&Math.abs(order.get(a)-order.get(b))!==1)return
+  const key=k+'|'+(k==='parent'?[a,b]:[a,b].sort()).join('|')
+  if(!seen.has(key))seen.set(key,{k,a,b,s,title,key})
+ }
+ for(const f of F){
+  const [a,b]=f.parents
+  if(b&&!f.skipUnion)add('union',a,b,f.union,f.label||'Union')
+  for(const p of f.parents)for(const c of f.children)add('parent',p,c,f.proof,'Filiation')
+ }
+ for(const g of G.siblings)for(let [n,a] of g.ids.entries())for(let b of g.ids.slice(n+1))add('sib',a,b,g.status||D[g.source]?.status||'hyp','Fratrie')
+ // Une fratrie déduite ne demande pas de trait supplémentaire si son parent est visible.
+ const pp=new Map(visibleIds.map(i=>[i,new Set()]))
+ for(const e of seen.values())if(e.k==='parent')pp.get(e.b).add(e.a)
+ for(const i of visibleIds)for(const r of rel[i]){
+  if(r.l==='Fratrie'&&r.info==='Parent commun dans l’arbre'&&pp.has(r.id)&&![...pp.get(i)].some(p=>pp.get(r.id).has(p)))add('sib',i,r.id,r.s,'Fratrie')
+ }
+ return [...seen.values()]
+}
+function sheetPlan64(){
+ shown=visible()
+ const relations=relations64(shown),pairs=relations.filter(e=>e.k==='union')
+ const child=new Map(shown.map(i=>[i,new Set()]))
+ for(const e of relations)if(e.k==='parent')child.get(e.a).add(e.b)
+ for(const e of pairs)e.weight=[...child.get(e.a)].filter(i=>child.get(e.b).has(i)).length
+ const owner=new Map(),used=new Set(),units=[]
+ function unit(ids,union=null){
+  const group={ids,union,adj:[],children:[],depth:0}
+  for(const id of ids)owner.set(id,group)
+  units.push(group)
+ }
+ for(const e of pairs.sort((a,b)=>b.weight-a.weight||rank.indexOf(a.s)-rank.indexOf(b.s))){
+  if(owner.has(e.a)||owner.has(e.b))continue
+  unit([e.a,e.b],e);used.add(e)
+ }
+ for(const id of shown)if(!owner.has(id))unit([id])
+ for(const e of relations)if(!used.has(e)){
+  owner.get(e.a).adj.push(e)
+  if(owner.get(e.a)!==owner.get(e.b))owner.get(e.b).adj.push(e)
+ }
+ // Commencer par les générations anciennes, puis étendre chaque composante.
+ const generation=u=>Math.min(...u.ids.map(i=>P[i].g||0))
+ units.sort((a,b)=>generation(a)-generation(b)||b.adj.length-a.adj.length)
+ const visited=new Set(),roots=[],nodes=[],byId=new Map(),spots=[],lines=[],rays=[]
+ let tint=0
+ for(const seed of units){
+  if(visited.has(seed))continue
+  seed.tone=tint++%7;roots.push(seed);visited.add(seed)
+  const queue=[seed]
+  for(const u of queue){
+   nodes.push(u)
+   const priority=e=>e.k==='parent'?(owner.get(e.a)===u?0:1):e.k==='union'?2:3
+   const joint=new Map()
+   for(const e of u.adj)if(e.k==='parent'&&owner.get(e.a)===u){
+    if(!joint.has(e.b))joint.set(e.b,[])
+    joint.get(e.b).push(e)
+   }
+   for(const e of u.adj.sort((a,b)=>priority(a)-priority(b))){
+    if(used.has(e))continue
+    const down=owner.get(e.a)===u,from=down?e.a:e.b,to=down?e.b:e.a
+    const same=e.k==='parent'&&down?joint.get(to):null
+    const edges=same?.length===2&&same[0].s===same[1].s&&same.every(t=>!used.has(t))?same:[e]
+    for(const edge of edges)used.add(edge)
+    let target=owner.get(to)
+    if(visited.has(target))target={ids:[to],children:[],adj:[],copy:true}
+    else visited.add(target)
+    target.depth=u.depth+1;target.tone=u.children.length?tint++%7:u.tone
+    const source=edges.length===2?0:u.ids.length===1?0:u.ids[0]===from?-1:1
+    const tag=e.k==='parent'?(down?'Enfant':'Parent'):e.k==='union'?'Union':'Fratrie'
+    u.children.push({target,source,edges,tag,to})
+    queue.push(target)
+   }
+   u.children.sort((a,b)=>a.source-b.source)
+  }
+ }
+ // Chaque sous-arbre dispose d'un intervalle exclusif. Les groupes extérieurs
+ // tournent avant le groupe central, dont la barre passe sous les deux départs.
+ const offset=(u,id)=>u.ids.length===1?0:u.ids[0]===id?-188:188
+ let step=(showTales&&shown.some(i=>P[i].encart)?184:118)+174
+ H=step-174
+ for(let n=nodes.length-1;n>=0;n--){
+  const u=nodes[n],half=u.ids.length===1?W/2:188+W/2
+  let cursor=0,last
+  const group=new Map()
+  for(const c of u.children){
+   if(last!==undefined)cursor+=last===c.source?72:182
+   last=c.source;c.left=cursor
+   c.pin=cursor+c.target.mid+offset(c.target,c.to)
+   if(!group.has(c.source))group.set(c.source,[])
+   group.get(c.source).push(c)
+   cursor+=c.target.width
+  }
+  u.group=group
+  const mid=list=>(list[0].pin+list.at(-1).pin)/2
+  let cx=half
+  if(group.has(0))cx=mid(group.get(0))
+  else if(group.size===2)cx=(group.get(-1).at(-1).pin+group.get(1)[0].pin)/2
+  else if(group.size===1)cx=mid(u.children)-188*last
+  u.pad=Math.max(0,half-cx);u.mid=cx+u.pad;u.width=Math.max(cursor+u.pad,u.mid+half)
+ }
+ // Les composantes dépourvues de parenté entre elles restent séparées.
+ const limit=Math.max(2200,Math.sqrt(nodes.length)*560)
+ let x0=0,y0=0,base=0
+ worldW=0;worldH=0
+ for(const r of roots){
+  if(x0&&x0+r.width>limit){x0=0;y0=base+180}
+  r.x=x0;r.y=y0+40
+  const queue=[r]
+  for(const u of queue){
+   for(const id of u.ids){
+    const c=u.x+u.mid+offset(u,id),p={id,c,x:c-W/2,y:u.y,height:cardHeight33(id),tone:u.tone,copy:!!u.copy,n:spots.length}
+    spots.push(p)
+    if(!byId.has(id))byId.set(id,[])
+    byId.get(id).push(p)
+   }
+   base=Math.max(base,u.y+H+40)
+   for(const c of u.children){
+    c.target.x=u.x+u.pad+c.left;c.target.y=u.y+step;queue.push(c.target)
+   }
+  }
+  worldW=Math.max(worldW,x0+r.width);x0+=r.width+240
+ }
+ worldH=base
+ layout=Object.fromEntries([...byId].map(([id,ps])=>[id,ps.find(p=>!p.copy)||ps[0]]))
+ const bands=marks63()
+ function shade(e,d){
+  if(!bands.length)return
+  for(const t of bands)if(e.k==='parent'?t.legs.has(e.a+'|'+e.b):e.k==='union'&&[t.a,t.b].includes(e.a)&&[t.a,t.b].includes(e.b))rays.push({d,t})
+ }
+ for(const u of nodes){
+  const cx=u.x+u.mid,Y=u.y
+  if(u.union){
+   const e=u.union,d='M'+(cx-64)+' '+(Y+59)+'H'+(cx+64)
+   lines.push({d,s:e.s,title:e.title,edges:[e],text:txt(cx,Y+46,fitText(e.title,119,12)[0],12,colors[e.s],true,true)})
+   shade(e,d)
+  }
+  for(const [side,kids] of u.group){
+   const x=cx+side*188,y=Y+H+(side===0?94:49)
+   const id=u.ids[side===1?1:0],pair=u.union&&side===0
+   const start=Y+(pair?59:cardHeight33(id)+26),stem='M'+x+' '+start+'V'+y
+   const left=u.x+u.pad+kids[0].pin,right=u.x+u.pad+kids.at(-1).pin
+   const status=kids[0].edges[0].s,ss=kids.every(c=>c.edges[0].s===status)?status:null
+   const track=stem+'M'+Math.min(x,left)+' '+y+'H'+Math.max(x,right)
+   lines.push({d:track,s:ss,title:'Liens familiaux',text:kids.length>1?'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#80796d"/>':''})
+   for(const c of kids){
+    const pin=u.x+u.pad+c.pin,bottom=c.target.y,s=c.edges[0].s,d='M'+pin+' '+y+'V'+bottom
+    const title=c.edges.map(e=>P[e.a].name+' · '+e.title+' · '+P[e.b].name).join(' / ')
+    const text=txt(pin+14,bottom-39,c.tag,12,colors[s],true)+txt(pin+14,bottom-21,label[s],11,colors[s])
+    lines.push({d,s,title,text,edges:c.edges})
+    for(const e of c.edges){
+     const stub=pair?'M'+(cx+(u.ids[0]===e.a?-64:64))+' '+start+'H'+cx:''
+     shade(e,stub+stem+'H'+pin+'V'+bottom)
+    }
+   }
+  }
+ }
+ sheet64={spots,lines,byId,rays,relations}
+ returns57=[];portals={};continuous=null;sides=[];connectors=[];branchRows=[]
+}
+function lines64(paint){
+ return sheet64.lines.map(({d,s,title,text,edges})=>{
+  const path=s?paint(d,s,title):'<path d="'+d+'" stroke="#8c8780" stroke-width="2.4" fill="none"/>'
+  return '<g data-links64="'+esc(edges?.map(e=>e.key).join(' ')||'')+'">'+path+text+'</g>'
+ }).join('')
+}
+function copies64(){
+ return sheet64.spots.map(p=>{
+  const repeated=sheet64.byId.get(p.id).length>1
+  const legend=(repeated?'Même fiche   ·   ':'')+gen(P[p.id].g)
+  return card(p.id,p)+'<g pointer-events="none" transform="translate('+p.x+' '+(p.y+p.height)+')"><rect x="4" y="0" rx="4" width="240" height="26" fill="#f3efe6"/>'+txt(W/2,20,legend,12,repeated?'#9b482e':'#746f65',repeated,true)+'</g>'
+ }).join('')
+}
+
 let lastBranchKey=''
 function arrange(){
- if(mode==='route'&&route.cross62)return layout62(route.cross62)
- if(mode==='siblings')return familyLayout59()
+ if(mode==='route'&&route.cross62){sheet64=null;return layout62(route.cross62)}
+ if(mode==='siblings'){sheet64=null;return familyLayout59()}
  const key=JSON.stringify([mode,root,uncertain,showTales,visible()])
  if(lastBranchKey===key)return
+ sheet64=null
+ try{
+ if(visible().length>650){sheetPlan64();lastBranchKey=key;return}
  let best=null,lowest=Infinity
  for(let variant of [8,0,6]){
   placeFamilies(variant)
@@ -2620,8 +2844,12 @@ function arrange(){
   if(!returns57.length||shown.length>650)break
  }
  ;({layout,worldW,worldH,branchRows,connectors,returns57,portals,sides}=best)
- continuous=mode==='all'&&returns57.length&&shown.length<650?checkedPlacement():null
+ continuous=null
+ const rejected=returns57.length||!checkedPlacement(true)
+ if(rejected&&mode!=='route')continuous=checkedPlacement(false)
+ if(rejected&&!continuous)sheetPlan64()
  if(continuous){returns57=[];portals=Object.fromEntries(shown.map(i=>[i,[]]))}
+ }catch(err){console.warn('Disposition par branches',err.name);sheetPlan64()}
  lastBranchKey=key
 }
 function placeFamilies(variant){
@@ -2909,6 +3137,7 @@ function links(){
   let dash=({cor:'18 6',hyp:'9 7',fam:'3 6'})[s]||'none'
   return '<g class="edge" fill="none" stroke-linejoin="round" stroke-linecap="butt"><title>'+esc(title+' · '+A.statuts[s])+'</title><path d="'+d+'" stroke="#f5f3ee" stroke-width="5"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-width="2.2" style="stroke-width:var(--twig,2.2)" stroke-dasharray="'+dash+'"/></g>'
  }
+ if(sheet64)return lines64(paint)
  if(mode==='route'&&route.cross62)return edges62(route.cross62,paint)
  if(mode==='siblings')return familyLinks59(paint)
  if(continuous)return drawContinuous(paint)
@@ -2933,19 +3162,6 @@ function links(){
  }
  return result
 }
-function returnLabels(id){
- let a=layout[id]
- return portals[id].map(({n,target,s,kind},j)=>{
-  const tags=marks63().filter(t=>t.legs.has(id+'|'+target)||t.legs.has(target+'|'+id)||[t.a,t.b].includes(id)&&[t.a,t.b].includes(target)).map(t=>t.code+' ').join('')
-  let text=tags+'↗ '+n+' · '+kind+' · '+P[target].name+(s==='hyp'?' *':'')
-  return '<g data-jump="'+target+'" data-ref="'+n+'" role="button" tabindex="0" aria-label="'+esc(text)+'" transform="translate('+a.x+' '+(a.y+cardHeight33(id)+26*j)+')" style="cursor:pointer"><title>'+esc(text+' · '+label[s])+'</title><rect width="'+W+'" height="25" rx="4" fill="#f3efe6"/>'+txt(9,17,fitText(text,W-18,12,true)[0],12,colors[s],true)+'</g>'
- }).join('')
-}
-function jumpToBranch(id){
- remember();selected=id;drawer=true;tab='family';renderTree(false);zoom=Math.max(zoom,.9);center(id)
-}
-
-// Repères visuels à petite échelle. Ces couleurs ne codent aucune filiation.
 function assignTones(edges){
  const parent=new Map(),sequence=[],sizes=new Map()
  for(let id of [root,...shown])if(edges.has(id)&&!parent.has(id)){
@@ -3003,8 +3219,8 @@ function fitText(text,width,size,bold=false,max=1){
  return lines.map(t=>{if(pen.measureText(t).width<=width)return t;while(t&&pen.measureText(t+'…').width>width)t=t.slice(0,-1);return t+'…'})
 }
 const txt=(x,y,s,size=12,color='#25241f',bold=false,center=false)=>`<text x="${x}" y="${y}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${bold?600:400}" fill="${color}" text-anchor="${center?'middle':'start'}">${esc(s)}</text>`
-function card(id){
- const p=P[id],l=layout[id],photo=showPhoto&&X.portraits[id],x=photo?89:14,w=W-x-12,sel=id===selected
+function card(id,spot){
+ const p=P[id],l=sheet64?spot:layout[id],photo=showPhoto&&X.portraits[id],x=photo?89:14,w=W-x-12,sel=id===selected
  const name=p.name.replace(/ \(«.*»\)/,'')
  const title=fitText(name,w,16,true,2)
  let y=title.length>1?24:31
@@ -3029,7 +3245,7 @@ function card(id){
  ${fitText(p.encart,W-29,12,false,2).map((t,j)=>txt(14,152+16*j,t,12,'#293c30')).join('')}</g>`:''
 
  const n=p.docs.length
- return `<g data-person="${id}" class="node" role="button" tabindex="0" aria-label="${esc(p.name)}" transform="translate(${l.x} ${l.y})"><title>${esc([p.name,p.dates,p.job,p.place,p.highlight].filter(Boolean).join(' · '))}</title>
+ return `<g data-person="${id}" data-spot="${l.n??''}" class="node" role="button" tabindex="0" aria-label="${esc(p.name)}" transform="translate(${l.x} ${l.y})"><title>${esc([p.name,p.dates,p.job,p.place,p.highlight].filter(Boolean).join(' · '))}</title>
  <rect class="face" width="${W}" height="${hh}" rx="5" fill="${sel?'#fffaf5':branchPalette[l.tone]+'55'}" stroke="${sel?'#a64b32':'#c6c0b5'}" stroke-width="${sel?2:1.2}"/>
  <rect x="1" y="1" width="246" height="6" rx="3" fill="${branchPalette[l.tone]}"/>
  ${photo?`<rect x="11" y="12" width="66" height="94" fill="#f3f0e9" rx="2"/><image href="${photo}" x="11" y="12" width="66" height="94" preserveAspectRatio="xMidYMid meet"/>`:''}
@@ -3038,11 +3254,11 @@ function card(id){
 }
 function renderTree(fit=true){
  arrange();toolbar();renderPanel()
- el('world').innerHTML=ribbon63()+links()+shown.map(card).join('')+shown.map(returnLabels).join('')+frames63()
- const m=el('mini');m.hidden=shown.length<12
+ el('world').innerHTML=ribbon63()+links()+(sheet64?copies64():shown.map(card).join(''))+frames63()
+ const m=el('mini');m.hidden=(sheet64?.spots||shown).length<12
  const s=Math.min(164/worldW,82/worldH);m.dataset.s=s
- $('#mini svg').innerHTML=`<g transform="translate(${(174-worldW*s)/2} ${(92-worldH*s)/2}) scale(${s})">${shown.map(i=>`<rect x="${layout[i].x}" y="${layout[i].y}" width="${W}" height="${layout[i].height}" fill="${i===selected?'#a64b32':'#b9b3a5'}"/>`).join('')}<rect id="viewport" stroke="#a64b32" fill="#a64b3212" stroke-width="${1/s}"/></g>`
- el('gens').innerHTML=mode==='route'&&route.cross62?'':uniq(shown.map(i=>P[i].g)).map(g=>`<span title="${gen(g)}" data-y="${layout[shown.find(i=>P[i].g===g)].y}">${g===0?'G0':g>0?'G−'+g:'G+'+-g}</span>`).join('')
+ $('#mini svg').innerHTML=`<g transform="translate(${(174-worldW*s)/2} ${(92-worldH*s)/2}) scale(${s})">${(sheet64?.spots||shown.map(id=>({...layout[id],id}))).map(p=>`<rect x="${p.x}" y="${p.y}" width="${W}" height="${p.height}" fill="${p.id===selected?'#a64b32':'#b9b3a5'}"/>`).join('')}<rect id="viewport" stroke="#a64b32" fill="#a64b3212" stroke-width="${1/s}"/></g>`
+ el('gens').innerHTML=sheet64||mode==='route'&&route.cross62?'':uniq(shown.map(i=>P[i].g)).map(g=>`<span title="${gen(g)}" data-y="${layout[shown.find(i=>P[i].g===g)].y}">${g===0?'G0':g>0?'G−'+g:'G+'+-g}</span>`).join('')
  if(fit)fitView();else transform()
 }
 function transform(){
@@ -3059,22 +3275,23 @@ function transform(){
  if(el('viewport'))Object.entries({x:-tx/zoom,y:-ty/zoom,width:sw/zoom,height:sh/zoom}).forEach(([k,v])=>el('viewport').setAttribute(k,v))
 }
 function fitView(force=false){
- zoom=Math.min(1.25,Math.max(.001,(stage.clientWidth-78)/worldW),Math.max(.001,(stage.clientHeight-85)/worldH))
+ zoom=Math.min(1.25,Math.max(.000001,(stage.clientWidth-78)/worldW),Math.max(.000001,(stage.clientHeight-85)/worldH))
  if(!force&&mobile()&&mode==='close'&&zoom<.61){zoom=.65;center(selected);return}
  tx=(stage.clientWidth-worldW*zoom)/2+9;ty=(stage.clientHeight-worldH*zoom)/2-12;transform()
 }
 function zoomAt(z,x=stage.clientWidth/2,y=stage.clientHeight/2){
- z=Math.min(3,Math.max(.001,z));tx=x-(x-tx)*z/zoom;ty=y-(y-ty)*z/zoom;zoom=z;transform()
+ z=Math.min(3,Math.max(.000001,z));tx=x-(x-tx)*z/zoom;ty=y-(y-ty)*z/zoom;zoom=z;transform()
 }
-function center(id){let p=layout[id];if(!p)return;tx=stage.clientWidth/2-p.c*zoom;ty=stage.clientHeight/2-(p.y+H/2)*zoom;transform()}
-function choose(id){
+function center(id){let p=chosen64?.id===id&&sheet64?.spots[chosen64.n]===chosen64?chosen64:layout[id];if(!p)return;tx=stage.clientWidth/2-p.c*zoom;ty=stage.clientHeight/2-(p.y+H/2)*zoom;transform()}
+function choose(id,spot){
+ chosen64=sheet64?.spots[spot]
  if(!layout[id])return focusPerson(id)
- if(selected===id&&drawer&&zoom>=.55){focusPerson(id,'close');return}
+ if(!sheet64&&selected===id&&drawer&&zoom>=.55){focusPerson(id,'close');return}
  remember();const oldWidth=stage.clientWidth;selected=id;drawer=true;tab='bio';renderTree(false)
  if(stage.clientWidth!==oldWidth&&['close','siblings'].includes(mode))fitView()
- else if(zoom<.53||tx+layout[id].x*zoom<30||tx+(layout[id].x+W)*zoom>stage.clientWidth-12||ty+layout[id].y*zoom<0||ty+(layout[id].y+H)*zoom>stage.clientHeight-38){zoom=Math.max(zoom,.9);center(id)}
+ else if(chosen64||zoom<.53||tx+layout[id].x*zoom<30||tx+(layout[id].x+W)*zoom>stage.clientWidth-12||ty+layout[id].y*zoom<0||ty+(layout[id].y+H)*zoom>stage.clientHeight-38){zoom=Math.max(zoom,.9);center(id)}
 }
-const pointers=new Map();let moved=false,startP=null,startJump=null
+const pointers=new Map();let moved=false,startP=null,startSpot64=null
 function coord(e){const r=stage.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 function tracking(){
  const [a,b]=[...pointers.values()]
@@ -3082,7 +3299,7 @@ function tracking(){
 }
 stage.onpointerdown=e=>{
  if(e.button||e.target.closest('.zoom,#mini'))return
- if(!pointers.size){moved=false;startJump=e.target.closest("[data-jump]")?.dataset.jump;storyPress=zoom>=.27&&e.target.closest("[data-story]")?.dataset.story;startP=e.target.closest('[data-person]')?.dataset.person}
+ if(!pointers.size){moved=false;startSpot64=e.target.closest('[data-person]')?.dataset.spot;storyPress=zoom>=.27&&e.target.closest("[data-story]")?.dataset.story;startP=e.target.closest('[data-person]')?.dataset.person}
  pointers.set(e.pointerId,coord(e));stage.setPointerCapture(e.pointerId)
 }
 stage.onpointermove=e=>{
@@ -3095,8 +3312,7 @@ stage.onpointermove=e=>{
 }
 stage.onpointerup=e=>{
  if(!pointers.delete(e.pointerId))return
- if(!pointers.size&&!moved&&startJump){jumpToBranch(startJump);return}
- if(!pointers.size&&!moved&&startP){if(storyPress)openDoc(storyPress);else choose(startP)}
+ if(!pointers.size&&!moved&&startP){if(storyPress)openDoc(storyPress);else choose(startP,startSpot64)}
 }
 stage.onpointercancel=e=>{moved=true;pointers.delete(e.pointerId)}
 stage.addEventListener('wheel',e=>{
@@ -3185,7 +3401,7 @@ function renderPanel(){
  panel.hidden=!drawer;if(!drawer)return
  const p=P[selected],id=selected
  const bio=[
- pairs62(uncertain).some(t=>t.paths.some(x=>x.left.concat(x.right).some(r=>r.id===id)))?btn('cross62:'+id,'Voir les branches communes','tree','border'):'',
+ pairs62(uncertain).some(t=>(t.paths.group?.people.has(id)||t.paths.some(x=>x.left.concat(x.right).some(r=>r.id===id))))?btn('cross62:'+id,'Voir les branches communes','tree','border'):'',
  '<div class="wrap">'+manageBtn('personnes:'+id,'Modifier')+manageBtn('liens::'+id,'Relier')+manageBtn('faits::'+id,'Événement')+manageBtn('sources::'+id,'Document')+btn('pivot:'+id,'Roue','wheel','border')+pathButton34(id)+(savedList34?btn('revisit34','Retour aux cartes','back','border'):'')+'</div>',
  
  geoNames.includes(id)?btn('geoPerson:'+id,'Voir les lieux sur la carte','map','border'):'',
@@ -3422,7 +3638,7 @@ async function largeTreePNG(im,w,h){
 
 async function treeFile(asPng){
  const footer=foot63(),width=Math.max(910,Math.ceil(worldW+60)),height=Math.ceil(worldH+135+footer.h),name='Atlas-familial-'+A.version+'-'+mode
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(returns57.length?'      ↗ Même numéro = même lien':''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?8:3};--ribbon63:${width>10000?24:12}px;--frame63:${width>10000?9:4}">${treeMarkup()}${footer.html}</g></svg>`
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(sheet64?'    Même fiche = une seule personne':''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?8:3};--ribbon63:${width>10000?24:12}px;--frame63:${width>10000?9:4}">${treeMarkup()}${footer.html}</g></svg>`
  return renderFile(svg,width,height,name,asPng)
 }
 async function renderFile(svg,width,height,name,asPng){
@@ -3507,6 +3723,11 @@ document.addEventListener('click',e=>{
  case 'minus':zoomAt(zoom/1.22);break
  case 'plus':zoomAt(zoom*1.22);break
  case 'one':zoomAt(1);break
+ case 'pager64':{
+  const [j,d]=k.split('.'),q=marks63()[j]?.paths
+  if(q?.group){loadPaths64(q,q.group.offset+(d==='next'?32n:-32n));rail63();el('unions63').scrollTop=0}
+  break
+ }
  case 'zoom63':zoom63(k);break
  case 'cross62':show62(k);break
  case 'toggle62':uncertain=!uncertain;renderTree();show62(b.dataset.person62);break
@@ -3542,12 +3763,10 @@ document.addEventListener('keydown',e=>{
  if(e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey)return
  if(e.key==='/'){e.preventDefault();quick();return}
  if(section!=='tree')return
- const jumpTarget=e.target.closest('[data-jump]')
- if(jumpTarget&&['Enter',' '].includes(e.key)){e.preventDefault();jumpToBranch(jumpTarget.dataset.jump);return}
  const storyTarget=e.target.closest('[data-story]')
  if(storyTarget&&['Enter',' '].includes(e.key)){e.preventDefault();openDoc(storyTarget.dataset.story);return}
  const target=e.target.closest('[data-person]')
- if(target&&['Enter',' '].includes(e.key)){e.preventDefault();choose(target.dataset.person);return}
+ if(target&&['Enter',' '].includes(e.key)){e.preventDefault();choose(target.dataset.person,target.dataset.spot);return}
  if(e.key==='Escape'&&drawer){$('[data-act="panel"]').click();return}
  if(['+','=','-','0'].includes(e.key)){e.preventDefault();if(e.key==='0')fitView();else zoomAt(zoom*(e.key==='-'?.8:1.25));return}
  if(e.key.startsWith('Arrow')){e.preventDefault();tx+=({ArrowLeft:60,ArrowRight:-60}[e.key]||0);ty+=({ArrowUp:60,ArrowDown:-60}[e.key]||0);transform()}
@@ -3723,7 +3942,7 @@ function exportWheel(png){
  return renderFile(new XMLSerializer().serializeToString(clone),w,w,'Ascendance-'+pivot,png)
 }
 
-if(pairs62(true).length){mode='all';drawer=false}
+if(pairs62(true).length||init.key==='fictif-branches-64'){mode='all';drawer=false}
 navbar();renderTree()
 
 

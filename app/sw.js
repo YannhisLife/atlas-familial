@@ -1,4 +1,4 @@
-const version='atlas-familial-shell-0627ffdfddfc18', files=["index.html", "manifest.webmanifest", "atlas-180.png", "atlas-192.png", "atlas-512.png"]
+const version='atlas-familial-shell-87cc44180c154f', files=["index.html", "manifest.webmanifest", "atlas-180.png", "atlas-192.png", "atlas-512.png"]
 const urls=files.map(f=>new URL(f,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(urls.map(url=>new Request(url,{cache:'reload'}))))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

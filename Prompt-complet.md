@@ -1,9 +1,9 @@
 Accompagne-moi dans mon enquête généalogique et construis avec moi mon atlas familial.
 
-Propose la version web installable https://yannhislife.github.io/atlas-familial/app/ pour un usage hors ligne après chargement ou les applications natives pour les sauvegardes sur disque. Distingue les espaces de stockage et protège les exports privés. Dans Arbre complet, afficher directement les croisements et tous les chemins de filiation indépendants de chaque union vers les ascendants communs. Conserver une fiche unique par personne, les statuts par lien, le filtre Hypothèses et le tracé dans les exports PNG et SVG. Vérifier chaque branche sur les actes sans déduire une parenté du seul tracé. Vérifie le mode Sur disque et préserve tout projet existant.
+Propose la version web installable https://yannhislife.github.io/atlas-familial/app/ pour un usage hors ligne après chargement ou les applications natives pour les sauvegardes sur disque. Distingue les espaces de stockage et protège les exports privés. Dans Arbre complet, afficher directement les croisements et tous les chemins de filiation indépendants de chaque union vers les ascendants communs. Conserver une seule fiche par personne, les statuts par lien, le filtre Hypothèses et le tracé dans les exports PNG et SVG. Relie les branches sans renvoi numéroté ni croisement de lignes. Agrandis le dessin si nécessaire. Plusieurs cartes « Même fiche » peuvent ouvrir une seule personne. Vérifie que le nombre de personnes et les liens de la base restent inchangés. Vérifier chaque branche sur les actes sans déduire une parenté du seul tracé. Vérifie le mode Sur disque et préserve tout projet existant.
 Mac Intel et Apple Silicon, macOS 13 ou ultérieur → https://yannhislife.github.io/atlas-familial/Atlas-Mac.zip
 Windows 10 ou 11 x64 avec Microsoft Edge WebView2 → https://yannhislife.github.io/atlas-familial/Atlas-Windows.zip
- Identifie le dossier Mon-atlas déjà utilisé avant toute mise à jour. Prépare mes modifications dans le brouillon V63 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
+ Identifie le dossier Mon-atlas déjà utilisé avant toute mise à jour. Prépare mes modifications dans le brouillon V64 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
 
 ## Économiser le contexte sans perdre les preuves
 
@@ -33,7 +33,7 @@ Instructions du skill https://yannhislife.github.io/atlas-familial/SKILL.md
 Prompt complet https://yannhislife.github.io/atlas-familial/Prompt-complet.md
 Roue de démonstration https://yannhislife.github.io/atlas-familial/Atlas.html#roue
 
-Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V63 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
+Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V64 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
 
 # Enquête généalogique
 
@@ -233,7 +233,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V63
+## Tableau de bord familial V64
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -245,7 +245,7 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V63
+## Atelier local V64
 
 Pour commencer avec le stockage navigateur, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
@@ -261,7 +261,7 @@ Lorsqu’un couple a une ascendance commune, l’atlas s’ouvre sur Arbre compl
 
 Les itinéraires apparaissent automatiquement. Faites défiler la liste si elle est longue. Sélectionnez une ligne pour cadrer ses fiches sans quitter le reste de l’arbre. Croisements conserve la vue de détail. Parenté sert à comparer deux personnes sans union. Les exports PNG et SVG de l’arbre complet reprennent le tracé et les parcours en bas de l’image.
 
-Pour chaque union visible, suivre tous les chemins de filiation distincts jusqu’à la première rencontre de chaque couple de branches. Ne pas compter une seconde fois le tronc situé au-dessus de cette rencontre. Les grands-parents communs donnent deux parcours lorsqu’ils sont tous les deux renseignés. Les fratries seules, les homonymes, les liens inconnus et les filiations cycliques ne suffisent pas. Désactiver Hypothèses pour écarter les parcours qui en dépendent. Si le dessin ne peut pas relier deux fiches sans couper une autre ligne, des renvois numérotés restent possibles. Le chemin nommé demeure dans la liste.
+Pour chaque union visible, suivre tous les chemins de filiation distincts jusqu’à la première rencontre de chaque couple de branches. Ne pas compter une seconde fois le tronc situé au-dessus de cette rencontre. Les grands-parents communs donnent deux parcours lorsqu’ils sont tous les deux renseignés. Les fratries seules, les homonymes, les liens inconnus et les filiations cycliques ne suffisent pas. Désactiver Hypothèses pour écarter les parcours qui en dépendent. Relie les branches sans renvoi numéroté ni croisement de lignes. Agrandis le dessin si nécessaire. Plusieurs cartes « Même fiche » peuvent ouvrir une seule personne. Vérifie que le nombre de personnes et les liens de la base restent inchangés.
 
 Vérifier le nombre de fiches, le tracé des unions, les ancêtres communs et les chemins avec et sans hypothèses. Tester aussi deux branches qui aboutissent au même ancêtre par plusieurs chemins. Contrôler une copie exportée. La représentation ne constitue aucune preuve nouvelle.
 
@@ -365,8 +365,13 @@ Compare ces actes entre eux et avec les fiches fournies. Commence par lire chaqu
 
 Dans la vue Arbre, gardez les proches groupés. L’espacement augmente quand deux familles sont éloignées. Les teintes des cartes en vue lointaine servent de repères visuels. Elles ne constituent ni un code de preuve ni une branche généalogique officielle. Zoomez pour consulter les détails et le statut des pièces.
 
-Dans Arbre complet, le logiciel essaie de déplacer les familles et de réserver des rangées intermédiaires pour relier chaque proche sans croisement. Ces rangées servent au dessin. Elles ne changent aucune génération. Une jonction en T peut desservir plusieurs enfants. Chaque personne garde une seule fiche.
+Le logiciel commence par espacer les familles et tester plusieurs dispositions. Lorsque les branches s’entrelacent ou que l’arbre est très grand, il réserve un espace à chaque sous-arbre. Une personne peut alors figurer à plusieurs endroits du dessin. Les cartes « Même fiche » ouvrent toutes le même dossier. Une correction validée se retrouve partout. Ne créez jamais une deuxième personne dans la base pour compléter un tracé.
 
-Si le calcul ne trouve pas de tracé sûr, les relations restantes portent le même numéro aux deux extrémités. Cliquez sur le numéro ou utilisez Entrée. Ces repères restent visibles dans les exports. Le calcul complémentaire est limité aux vues de moins de 650 fiches. Ne jamais supprimer un lien pour obtenir un dessin plus simple.
+Dans cette disposition, lisez le libellé près de la carte qui reçoit le trait. « Parent » signifie que cette personne est le parent de celle du dessus. « Enfant » indique l’inverse. Pour les unions et les fratries, fiez-vous au libellé. La génération est indiquée sous la carte. La hauteur dans le dessin dépend de l’espace disponible. Des enfants peuvent partager un même embranchement. Les traits de deux familles distinctes ne doivent pas se couper. Les personnes sans lien connu restent séparées.
 
-Pour vérifier le rendu, ouvrez la famille proche, les deux directions de l’arbre et l’arbre complet. Contrôlez les traits, les renvois et les portraits avec et sans récits ou hypothèses. Les exports SVG et PNG de l’arbre reprennent les cartes détaillées et le tracé de la vue choisie, même après un dézoom. Ouvrez les deux fichiers et vérifiez les jonctions, les pointillés, les éventuels renvois et les bords. Le PNG des grands arbres se construit par bandes si le navigateur prend en charge CompressionStream. Préférez le SVG pour zoomer sans perte.
+Pour les unions qui cumulent plus de 256 parcours, la liste affiche 32 parcours par page avec un compteur. Tous les liens restent sur le dessin. Pour ces unions, le bas des exports résume le nombre de parcours et les ascendants communs au lieu d’énumérer toutes les combinaisons.
+
+Vérifiez les identifiants uniques et les liens visibles, avec puis sans les hypothèses. Testez les déplacements, les cartes répétées, les portraits, les jonctions et les bords du PNG et du SVG. Le SVG reste le plus adapté aux très grands arbres. Les dimensions du PNG dépendent de la mémoire et des capacités du navigateur.
+
+Exemple fictif avec trois branches reliées entre elles
+https://yannhislife.github.io/atlas-familial/Branches.html

@@ -191,7 +191,7 @@ addEventListener('load',async()=>{
  for(let n=0;n<150&&!document.querySelector('#welcome,#world .node');n++)await new Promise(r=>setTimeout(r,25))
  const welcome=document.querySelector('#welcome')
  const area=document.createElement('section');area.id='pwa62'
- area.innerHTML='<strong>Atlas familial · V65</strong><p id="offline62" role="status">Préparation du mode hors ligne…</p><div class="wrap"><button hidden class="primary" id="install62">Installer Atlas familial</button><button class="border" id="keep62">Demander un stockage persistant</button></div><p id="kept62"></p><details><summary>Installation et sauvegardes</summary><p>Sur Mac avec Safari 17 ou plus récent, choisissez Fichier puis Ajouter au Dock. Sur Windows, utilisez Installer dans Edge ou Chrome. Installez avant de saisir votre arbre, car le navigateur et l’application peuvent avoir des espaces séparés.</p><p>Les données restent dans le stockage du navigateur. Même persistant, celui-ci peut être effacé. Conservez une copie JSON sur un autre disque via Gérer puis Sauvegardes.</p><a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></details>'
+ area.innerHTML='<strong>Atlas familial · V66</strong><p id="offline62" role="status">Préparation du mode hors ligne…</p><div class="wrap"><button hidden class="primary" id="install62">Installer Atlas familial</button><button class="border" id="keep62">Demander un stockage persistant</button></div><p id="kept62"></p><details><summary>Installation et sauvegardes</summary><p>Sur Mac avec Safari 17 ou plus récent, choisissez Fichier puis Ajouter au Dock. Sur Windows, utilisez Installer dans Edge ou Chrome. Installez avant de saisir votre arbre, car le navigateur et l’application peuvent avoir des espaces séparés.</p><p>Les données restent dans le stockage du navigateur. Même persistant, celui-ci peut être effacé. Conservez une copie JSON sur un autre disque via Gérer puis Sauvegardes.</p><a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></details>'
  if(welcome)welcome.append(area)
  else{
   const dialog=document.createElement('dialog'),close=document.createElement('button');close.textContent='Fermer';close.onclick=()=>dialog.close();dialog.style.maxWidth='min(460px,92vw)';dialog.append(area,close);document.body.append(dialog)
@@ -555,7 +555,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V65',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V66',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -2075,7 +2075,7 @@ function zoom63(key){
  tx=stage.clientWidth/2-(x+w/2)*zoom;ty=stage.clientHeight/2-(y+h/2)*zoom;transform()
 }
 function ribbon63(){
- if(sheet64)return '<g fill="none" stroke-linejoin="round" opacity=".8" pointer-events="none">'+sheet64.rays.filter(visible65).map(({t,d})=>'<path data-band63="'+t.code+'" d="'+d+'" stroke="'+t.color+'" stroke-width="12" style="stroke-width:var(--ribbon63,12px)"/>').join('')+'</g>'
+ if(sheet64)return '<g fill="none" stroke-linejoin="round" opacity=".8" pointer-events="none">'+sheet64.rays.map(({t,d})=>'<path data-band63="'+t.code+'" d="'+d+'" stroke="'+t.color+'" stroke-width="12" style="stroke-width:var(--ribbon63,12px)"/>').join('')+'</g>'
  const list=marks63();if(!list.length)return ''
  const segments=new Map()
  function add(t,d){
@@ -2319,7 +2319,7 @@ function visible(){
 function toolbar(){
  rail63()
  el('bar').innerHTML=btn('back','','back','','Précédent',past.length?'':'disabled')+btn('forward','','next','','Suivant',future.length?'':'disabled')+
- controls65()+btn('me','Repère','home','',P[ref].name)+'<span class="barline"></span><select id="mode" aria-label="Étendue de l’arbre">'+Object.entries(modes).filter(([k])=>k!=='route'||mode==='route').map(([k,v])=>opt(k,v,mode)).join('')+'</select>'+
+ btn('me','Repère','home','',P[ref].name)+'<span class="barline"></span><select id="mode" aria-label="Étendue de l’arbre">'+Object.entries(modes).filter(([k])=>k!=='route'||mode==='route').map(([k,v])=>opt(k,v,mode)).join('')+'</select>'+
  `<span class="grow muted hideN">${shown.length} fiche${shown.length>1?'s':''} · ${sheet64?sheet64.relations.length+' liens':esc(P[root].name.split(' (')[0])}</span>`+
  btn('tales','<span class="hideN">Récits</span>','stories',showTales?'selected':'','Encarts d’histoire sur les fiches',`aria-pressed="${showTales}"`)+btn('kin','Parenté','kin','','Chercher un chemin entre deux personnes')+btn('cross62','Croisements · '+pairs62(uncertain).length,'tree','','Unions avec une ascendance commune')+btn('photo','<span class="hideN">Photos</span>','photo',showPhoto?'selected':'','Afficher ou masquer les portraits')+
  (mode==='route'?btn('routeinfo','Étapes','tree'):btn('hyp','Hypothèses','',uncertain?'selected':'','Afficher ou masquer les liens hypothétiques',`aria-pressed="${uncertain}"`))+
@@ -2850,7 +2850,7 @@ function unique65(){
   return best
  }
  const spots=[],lines=[],rays=[],byId=new Map(),bands=marks63()
- let layers=1,used=new Set()
+ let used=new Set()
  worldW=worldH=0;layout={}
  for(const root of shown){
   if(used.has(root))continue
@@ -2862,7 +2862,13 @@ function unique65(){
    if(!used.has(next)){ids.push(next);used.add(next)}
   }
   const {order,pages}=solve(ids,[...es])
-  layers=Math.max(layers,Math.ceil(pages.length/2))
+  // Affecter les intervalles restants au côté avec le moins de conflits.
+  const extra=pages.splice(2).flat().sort((a,b)=>b.span-a.span)
+  for(const a of extra){
+   const costs=pages.map(list=>list.reduce((v,b)=>v+Number(b.l<a.l&&a.l<b.r&&b.r<a.r||a.l<b.l&&b.l<a.r&&a.r<b.r),0))
+   pages[costs[0]<=costs[1]?0:1].push(a)
+  }
+  for(const page of pages)page.sort((a,b)=>b.span-a.span||a.j-b.j)
   let top=0,bottom=0
   for(const [i,page] of pages.entries()){
    const pins=new Map(),ends=[]
@@ -2884,42 +2890,62 @@ function unique65(){
   }
   const y=worldH+80+top*54
   order.forEach((id,j)=>{
-   const x=44+j*316,p={id,x,c:x+W/2,y,height:cardHeight33(id),tone:Math.abs(P[id].g||0)%6,n:spots.length}
+   const x=44+j*380,p={id,x,c:x+W/2,y,height:cardHeight33(id),tone:Math.abs(P[id].g||0)%6,n:spots.length}
    layout[id]=p;byId.set(id,[p]);spots.push(p)
   })
-  worldH=y+H+80+bottom*54;worldW=Math.max(worldW,order.length*316+20)
+  worldH=y+H+80+bottom*54;worldW=Math.max(worldW,order.length*380+20)
   for(const [i,page] of pages.entries())for(const a of page){
-   const {e}=a,l=layout[order[a.l]],r=layout[order[a.r]],layer=1+(i>>1)
+   const {e}=a,l=layout[order[a.l]],r=layout[order[a.r]]
    const x=l.c+a.left,z=r.c+a.right,h=y+(i%2?H+60+a.level*54:-60-a.level*54)
    const d='M'+x+' '+(y+(i%2?l.height:0))+'V'+h+'H'+z+'V'+(y+(i%2?r.height:0))
    const title=P[e.a].name+' · '+e.title+' · '+P[e.b].name
    const tag=e.k==='parent'?(l.id===e.a?'Enfant →':'← Enfant'):e.k==='sib'?'Fratrie':'Union'
-   const text=txt((x+z)/2,h-10,tag,13,colors[e.s],true,true)
-   lines.push({d,s:e.s,title,text,edges:[e],layer})
-   for(const t of bands)if(e.k==='parent'?t.legs.has(e.a+'|'+e.b):e.k==='union'&&[t.a,t.b].includes(e.a)&&[t.a,t.b].includes(e.b))rays.push({d,t,layer})
+   
+   lines.push({d,s:e.s,title,tag,x,z,h,y1:y+(i%2?l.height:0),y2:y+(i%2?r.height:0),edges:[e]})
+   for(const t of bands)if(e.k==='parent'?t.legs.has(e.a+'|'+e.b):e.k==='union'&&[t.a,t.b].includes(e.a)&&[t.a,t.b].includes(e.b))rays.push({d,t})
   }
  }
- sheet64={spots,lines,byId,rays,relations,layers,active:1}
+ sheet64={spots,lines,byId,rays,relations,spine:true,bridges:bridges66(lines)}
 }
-function visible65(e){return !sheet64.active||!e.layer||e.layer===sheet64.active}
+// Un couloir par segment. Dessiner les petits arcs en dernier pour que
+// le dégagement reste lisible même si le lien vertical est en pointillé.
+function bridges66(lines){
+ const sides=[true,false].map(side=>lines.filter(l=>(l.h<l.y1)===side).flatMap(({x,z,h,y1,y2})=>[[x,h,y1],[z,h,y2]]).sort((a,b)=>a[0]-b[0]))
+ const bridges=[]
+ for(const line of lines){
+  const {x,z,h,s,tag}=line
+  const verticals=sides[Number(h>line.y1)]
+  let lo=0,hi=verticals.length
+  while(lo<hi){const j=(lo+hi)>>1;if(verticals[j][0]<=x)lo=j+1;else hi=j}
+  let route="M"+x+" "+line.y1+"V"+h,best=x,end=x,last=x
+  function gap(u){if(u-last>end-best){best=last;end=u}last=u}
+  for(let i=lo;i<verticals.length&&verticals[i][0]<z;i++){
+   const [u,a,b]=verticals[i]
+   if(!(Math.min(a,b)<h&&h<Math.max(a,b)))continue
+   gap(u)
+   const radius=Math.min(11,(u-verticals[i-1][0])*.37,(verticals[i+1][0]-u)*.37)
+   const d='M'+(u-radius)+' '+h+'a'+radius+' '+radius+' 0 0 1 '+(2*radius)+' 0'
+   route+='H'+(u-radius)+'M'+(u+radius)+' '+h
+   bridges.push('<g class="edge" data-bridge66="'+u+','+h+'" fill="none" pointer-events="none"><title>Pont sans jonction</title><path d="'+d+'" stroke="#f5f3ee" stroke-width="9"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-linecap="round" style="stroke-width:clamp(2.6px,calc(var(--twig,3)*1px),6px)"/></g>')
+  }
+  line.d=route+"H"+z+"V"+line.y2
+  gap(z)
+  line.text=txt((best+end)/2,h-16,tag,13,colors[s],true,true)
+ }
+ return bridges.join('')
+}
 function caption65(){
- if(!(sheet64?.layers>1))return 'Une carte par personne'
- const s=sheet64
- return s.active?'Calque '+s.active+'/'+s.layers+' · '+s.lines.filter(visible65).length+' sur '+s.lines.length+' liens':'Tous les liens · croisements possibles'
-}
-function controls65(){
- if(!(sheet64?.layers>1))return ''
- return btn('layer65:next',caption65()+' ›','','border','Parcourir les calques sans déplacer les personnes')+btn('layer65:toggle',sheet64.active?'Tout superposer':'Séparer les liens','','border','La superposition peut créer des croisements')
+ return sheet64?.bridges?'Petit pont = traits sans jonction':'Une carte par personne'
 }
 function lines64(paint){
- return sheet64.lines.filter(visible65).map(({d,s,title,text,edges})=>{
+ return sheet64.lines.map(({d,s,title,text,edges})=>{
   const path=s?paint(d,s,title):'<path d="'+d+'" stroke="#8c8780" stroke-width="2.4" fill="none"/>'
   return '<g data-links64="'+esc(edges?.map(e=>e.key).join(' ')||'')+'">'+path+text+'</g>'
  }).join('')
 }
 function copies64(){
  return sheet64.spots.map(p=>{
-  if(sheet64.layers)return card(p.id,p)
+  if(sheet64.spine)return card(p.id,p)
   const legend=gen(P[p.id].g)
   return card(p.id,p)+'<g pointer-events="none" transform="translate('+p.x+' '+(p.y+p.height)+')"><rect x="4" y="0" rx="4" width="240" height="26" fill="#f3efe6"/>'+txt(W/2,20,legend,12,'#746f65',false,true)+'</g>'
  }).join('')
@@ -3236,7 +3262,7 @@ function links(){
   let dash=({cor:'18 6',hyp:'9 7',fam:'3 6'})[s]||'none'
   return '<g class="edge" fill="none" stroke-linejoin="round" stroke-linecap="butt"><title>'+esc(title+' · '+A.statuts[s])+'</title><path d="'+d+'" stroke="#f5f3ee" stroke-width="5"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-width="2.2" style="stroke-width:var(--twig,2.2)" stroke-dasharray="'+dash+'"/></g>'
  }
- if(sheet64)return lines64(paint)
+ if(sheet64)return lines64(paint)+(sheet64.bridges||'')
  if(mode==='route'&&route.cross62)return edges62(route.cross62,paint)
  if(mode==='siblings')return familyLinks59(paint)
  if(continuous)return drawContinuous(paint)
@@ -3822,7 +3848,6 @@ document.addEventListener('click',e=>{
  case 'minus':zoomAt(zoom/1.22);break
  case 'plus':zoomAt(zoom*1.22);break
  case 'one':zoomAt(1);break
- case 'layer65':if(sheet64?.layers>1){let s=sheet64;s.active=k==='next'?s.active%s.layers+1:s.active?0:1;renderTree(false)}break
  case 'pager64':{
   const [j,d]=k.split('.'),q=marks63()[j]?.paths
   if(q?.group){loadPaths64(q,q.group.offset+(d==='next'?32n:-32n));rail63();el('unions63').scrollTop=0}

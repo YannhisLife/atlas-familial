@@ -1,0 +1,33 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+0 @I1@ INDI
+1 NAME Alba Nérivo
+1 BIRT
+2 DATE 12 APR 1881
+2 PLAC Riveclaire
+2 SOUR @S1@
+1 DEAT
+2 DATE 9 JUN 1950
+2 PLAC Valbrume
+2 SOUR @S2@
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Nilo Nérivo
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Maé Orvane
+1 FAMS @F1@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+1 SOUR @S1@
+1 SOUR @S3@
+0 @S1@ SOUR
+1 TITL S1 Simulation • Naissance d’Alba
+0 @S2@ SOUR
+1 TITL S4 Simulation • Décès d’Alba
+0 @S3@ SOUR
+1 TITL S2 Simulation • Mariage de Nilo et Maé
+0 TRLR

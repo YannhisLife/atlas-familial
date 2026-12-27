@@ -1,0 +1,226 @@
+{
+  "titre": "Famille fictive • Tous les actes et lieux sont inventés",
+  "personnes": [
+    {
+      "id": "P1",
+      "nom": "Alba Nérivo",
+      "prive": false,
+      "recit": "Une couturière à la gare ? Le journal évoque une femme de ce nom. Il reste à comparer les adresses.",
+      "sources": [
+        "S3"
+      ]
+    },
+    {
+      "id": "P2",
+      "nom": "Nilo Nérivo",
+      "prive": false
+    },
+    {
+      "id": "P3",
+      "nom": "Maé Orvane",
+      "prive": false
+    },
+    {
+      "id": "P4",
+      "nom": "Enfant à identifier",
+      "prive": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "titre": "Simulation • Naissance d’Alba",
+      "depot": "Archives imaginaires",
+      "cote": "EX 1",
+      "vue": "1",
+      "lieu": "Riveclaire",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Alba, fille de Nilo Nérivo et Maé Orvane, née le 12 avril 1881.",
+      "preuve": "Parents nommés",
+      "limite": "Fratrie inconnue",
+      "personnes": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "id": "S2",
+      "titre": "Simulation • Mariage de Nilo et Maé",
+      "depot": "Archives imaginaires",
+      "cote": "EX 2",
+      "vue": "1",
+      "lieu": "Riveclaire",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Le 4 mai 1878, Nilo Nérivo et Maé Orvane ont contracté mariage.",
+      "preuve": "Union des parents",
+      "limite": "Enfants inconnus",
+      "personnes": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "id": "S3",
+      "titre": "Simulation • Une commande pour la gare",
+      "depot": "Archives imaginaires",
+      "cote": "EX 3",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "hypothese",
+      "lecture": "A. Nérivo livrera les rideaux de la gare.",
+      "preuve": "Une initiale et un nom",
+      "limite": "Identité à vérifier",
+      "personnes": []
+    },
+    {
+      "id": "S4",
+      "titre": "Simulation • Décès d’Alba",
+      "depot": "Archives imaginaires",
+      "cote": "EX 4",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Le 9 juin 1950 est décédée Alba Nérivo, couturière, née à Riveclaire le 12 avril 1881.",
+      "preuve": "Date et métier",
+      "limite": "Cause inconnue",
+      "personnes": [
+        "P1"
+      ]
+    }
+  ],
+  "liens": [
+    {
+      "id": "L0",
+      "de": "P2",
+      "vers": "P1",
+      "type": "parent",
+      "confirme": true,
+      "statut": "acte",
+      "motif": "Parents nommés",
+      "sources": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L1",
+      "de": "P3",
+      "vers": "P1",
+      "type": "parent",
+      "confirme": true,
+      "statut": "acte",
+      "motif": "Parents nommés",
+      "sources": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L2",
+      "de": "P2",
+      "vers": "P3",
+      "type": "union",
+      "confirme": true,
+      "statut": "acte",
+      "motif": "Union des parents",
+      "sources": [
+        "S2"
+      ]
+    },
+    {
+      "id": "L3",
+      "de": "P2",
+      "vers": "P4",
+      "type": "parent",
+      "confirme": false,
+      "statut": "hypothese",
+      "motif": "Autre enfant à vérifier dans les tables.",
+      "sources": []
+    }
+  ],
+  "faits": [
+    {
+      "id": "F0",
+      "type": "naissance",
+      "date": "1881-04-12",
+      "texte": "Alba, fille de Nilo Nérivo et Maé Orvane, née le 12 avril 1881.",
+      "statut": "acte",
+      "personnes": [
+        "P1"
+      ],
+      "sources": [
+        "S1"
+      ],
+      "lieu": "Riveclaire",
+      "lat": 39,
+      "lon": -8
+    },
+    {
+      "id": "F1",
+      "type": "mariage",
+      "date": "1878-05-04",
+      "texte": "Le 4 mai 1878, Nilo Nérivo et Maé Orvane ont contracté mariage.",
+      "statut": "acte",
+      "personnes": [
+        "P2",
+        "P3"
+      ],
+      "sources": [
+        "S2"
+      ],
+      "lieu": "Riveclaire",
+      "lat": 39,
+      "lon": -8
+    },
+    {
+      "id": "F2",
+      "type": "décès",
+      "date": "1950-06-09",
+      "texte": "Le 9 juin 1950 est décédée Alba Nérivo, couturière, née à Riveclaire le 12 avril 1881.",
+      "statut": "acte",
+      "personnes": [
+        "P1"
+      ],
+      "sources": [
+        "S4"
+      ],
+      "lieu": "Valbrume",
+      "lat": 44,
+      "lon": 3
+    }
+  ],
+  "journal": [
+    {
+      "id": "J1",
+      "date": "2025-01-10",
+      "texte": "Simulation. Le décès a donné le lieu de naissance. Le registre de naissance a livré deux noms.",
+      "sources": [
+        "S4",
+        "S1"
+      ],
+      "personnes": [
+        "P1"
+      ]
+    }
+  ],
+  "pistes": [
+    {
+      "id": "R1",
+      "texte": "Qui a cousu les rideaux de la gare ?",
+      "suite": "Chercher la facture dans les comptes communaux.",
+      "sources": [
+        "S3"
+      ],
+      "personnes": [
+        "P1"
+      ]
+    }
+  ]
+}

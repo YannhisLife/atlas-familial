@@ -1,0 +1,5 @@
+﻿"confirme";"de";"id";"motif";"sources";"statut";"type";"vers"
+"True";"P2";"L0";"Parents nommés";"[""S1""]";"acte";"parent";"P1"
+"True";"P3";"L1";"Parents nommés";"[""S1""]";"acte";"parent";"P1"
+"True";"P2";"L2";"Union des parents";"[""S2""]";"acte";"union";"P3"
+"False";"P2";"L3";"Autre enfant à vérifier dans les tables.";"[]";"hypothese";"parent";"P4"

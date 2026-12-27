@@ -129,7 +129,7 @@ html[data-theme=dark]{color-scheme:dark;background:#171b1e;color:#f5efe5;--ink:#
 #editbox .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
 #editbox :is(p,h2,h3){margin:0;line-height:1.5}
 #editbox fieldset{border:1px solid var(--line);min-width:0;border-radius:10px}
-#editbox fieldset div{max-height:150px;overflow:auto}
+#editbox summary{cursor:pointer;font-weight:600}#editbox li{margin-block:8px}#editbox fieldset p{font-size:14px;margin-bottom:8px}#editbox fieldset div{max-height:150px;overflow:auto}
 #editbox label[hidden]{display:none!important}
 #editbox [role=alert]{color:var(--terra)}
 #editbox>*{min-width:0;overflow-wrap:anywhere}
@@ -234,7 +234,7 @@ function validBase(m){
  pp.forEach((v,i)=>visit(i))
  for(const [n,s] of Object.entries(m.media||{}))check(fileOK(n)&&typeof s==='string'&&/^[A-Za-z0-9+/=]+$/.test(s),'Pièce non reconnue')
 }
-async function commit(next,action,id,restore=false){
+async function commit(next,action,id,restore=false,merge=false){
  validBase(next)
  if(!restore)next.journal.push({id:uid(),date:today(),texte:action})
  if(id&&next.personnes.some(p=>p.id===id))next.focus=id
@@ -243,6 +243,7 @@ async function commit(next,action,id,restore=false){
  const ready=new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(Error('Enregistrement impossible. Vérifiez l’espace disponible.'))})
  const last=await req(st.get(vault))
  if((last?.rev||0)!==rev){throw Error('Une autre fenêtre a modifié la base. Rechargez la page.')}
+ if(merge)st.put(original,vault+':beforeMerge')
  st.put({rev:rev+1,history:restore?historyBack.slice(1):[original,...historyBack].slice(0,3),model:next},vault)
  await ready
  location.reload()
@@ -281,7 +282,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V52',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V53',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -474,7 +475,7 @@ function saveAs(kind){
  check(model.sources.every(s=>!s.fichier||model.media?.[s.fichier]),'Il manque des fichiers. Rattachez les pièces ou utilisez la sauvegarde JSON.')
  download(bundle([['gedcom.ged',bytes(makeGed(model))],...files]),'famille.gdz')
 }
-async function loadFamily(f){
+async function loadFamily(f,merge=false){
  check(f&&f.size<140000000,'Choisissez un fichier de moins de 140 Mo')
  let b=new Uint8Array(await f.arrayBuffer()),m
  if(ext(f.name)==='json')m=JSON.parse(decoder.decode(b))
@@ -487,8 +488,194 @@ async function loadFamily(f){
  m=readGed(text,files)
  }
  validBase(m)
+ if(merge)return mergeReview(m)
  let missing=m.sources.filter(s=>s.fichier&&!m.media?.[s.fichier]).length
  if(confirm(m.personnes.length+' personnes · '+m.liens.length+' liens · '+m.faits.length+' événements · '+m.sources.length+' sources · '+missing+' pièces absentes.\nRemplacer le projet ouvert ? Exportez d’abord votre sauvegarde JSON.'))await commit(m,'Import local')
+}
+
+// Préparation en mémoire. Seul le dernier bouton peut ouvrir une transaction.
+function describeTree(m){
+ const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim().split(' ').sort().join(' ')
+ let map=new Map(m.personnes.map(p=>[p.id,{p,names:[p.nom,p.alias].filter(Boolean).map(norm),kin:[],dates:[],years:[],facts:[]}]))
+ for(let f of m.faits)if(['naissance','décès','baptême'].includes(f.type))for(let i of f.personnes){
+ let r=map.get(i);if(f.date)r.dates.push(f.type+f.date)
+ if(f.date||f.periode)r.years.push(f.type+(f.date||f.periode).slice(0,4))
+ r.facts.push([f.type,f.date||f.periode,f.lieu].filter(Boolean).join(' '))}
+ for(let l of m.liens)for(let [i,j] of [[l.de,l.vers],[l.vers,l.de]])map.get(i).kin.push((l.type==='parent'&&i===l.de?'enfant':l.type)+' '+map.get(j).p.nom)
+ for(let r of map.values()){
+ r.title=[r.p.nom,r.p.id.slice(0,8),...r.facts,r.p.dates,r.p.metier].filter(Boolean).join(' · ')
+ r.info=[r.title,...r.kin].join(' · ')
+ }
+ return map
+}
+function matchPeople(x,y){
+ const same=x.names.some(n=>n&&y.names.includes(n)),date=x.dates.some(d=>y.dates.includes(d)),year=x.years.some(d=>y.years.includes(d))
+ const common=x.names[0].split(' ').filter(n=>n.length>1&&y.names[0].split(' ').includes(n)).length
+ const kin=x.kin.some(k=>y.kin.includes(k))
+ if(same||date||common&&(year||kin||common>=2)||x.p.id===y.p.id)return [same?'nom ou variante':'',date?'date identique':year?'même année':'',kin?'proche commun':'',x.p.id===y.p.id?'même identifiant':''].filter(Boolean).join(', ')||'mots communs'
+ return ''
+}
+function combineTrees(incoming,choices){
+ const m=structuredClone(model),b=structuredClone(incoming),issues=[],changes=[],stored=[],links=[],ids=new Map(),used=new Set(),paths=new Map()
+ const distinct=a=>[...new Set(a)],union=(a,b)=>distinct([...(a||[]),...(b||[])])
+ const pick=(o,skip)=>JSON.stringify(Object.entries(o).filter(([k,v])=>!skip.includes(k)&&v!==''&&!(Array.isArray(v)&&!v.length)).sort(([k],[l])=>k.localeCompare(l)))
+ const label=i=>m.personnes.find(p=>p.id===i)?.nom||i
+ const flag=(txt,row,people,refs)=>{issues.push(txt);stored.push({texte:txt,donnee:row});m.pistes.push({id:uid(),texte:txt,branche:'Fusion · '+people.map(label).join(', '),personnes:people,sources:refs||[]})}
+ for(let p of b.personnes){
+ let id=choices.get(p.id);check(id,'Décidez du sort de chaque rapprochement.')
+ if(id!=='+'){check(person(id)&&!used.has(id),'Deux personnes ciblent la même fiche. Conservez-les séparées ou corrigez votre sélection.');used.add(id)}
+ ids.set(p.id,id==='+'?uid():id)
+ }
+ m.media??={}
+ for(let [k,v] of Object.entries(b.media||{})){
+ let path=Object.keys(m.media).find(n=>ext(n)===ext(k)&&m.media[n]===v)
+ if(!path){path='pieces/'+uid()+'.'+ext(k);m.media[path]=v}
+ paths.set(k,path)
+ }
+ for(let s of b.sources){
+ let old=s.id
+ if(s.fichier){
+ let f=s.fichier
+ if(!paths.has(f)){paths.set(f,'pieces/'+uid()+'.'+ext(f));issues.push('Pièce absente · '+s.titre+' · '+f)}
+ s.fichier=paths.get(f)
+ }
+ if(s.personnes)s.personnes=s.personnes.map(i=>ids.get(i))
+ let key=pick(s,['id','personnes']),prev=m.sources.find(q=>pick(q,['id','personnes'])===key)
+ if(prev){ids.set(old,prev.id);if(s.personnes?.length)prev.personnes=union(prev.personnes,s.personnes)}
+ else{
+ if(m.sources.some(q=>s.titre===q.titre||s.cote&&q.cote===s.cote&&s.depot===q.depot))issues.push('Notices similaires conservées séparément · '+s.titre)
+ ids.set(old,s.id=uid());m.sources.push(s);changes.push('Document · '+s.titre)
+ }
+ }
+ function remap(r){
+ if(r.personnes)r.personnes=r.personnes.map(i=>ids.get(i))
+ if(r.sources)r.sources=distinct(r.sources.map(i=>ids.get(i)))
+ if(r.photo)r.photo=ids.get(r.photo)
+ if(r.de)r.de=ids.get(r.de)
+ if(r.vers)r.vers=ids.get(r.vers)
+ }
+ for(let p of b.personnes){
+ let before=p.id;remap(p);p.id=ids.get(before)
+ let q=m.personnes.find(y=>y.id===p.id)
+ if(!q){m.personnes.push(p);changes.push('Nouvelle personne · '+p.nom);continue}
+ links.push(p.nom+' ('+before+') → '+q.nom+' ('+q.id+')')
+ if(p.sources?.length)q.sources=union(q.sources,p.sources)
+ if(p.prive!==false&&q.prive===false){q.prive=true;changes.push(q.nom+' · confidentialité renforcée')}
+ for(let [k,v] of Object.entries(p)){
+ if(['id','sources','prive','__proto__','constructor','prototype'].includes(k)||!v)continue
+ if(!q[k]){q[k]=v;changes.push(q.nom+' · '+k+' ajouté · '+v)}
+ else if(q[k]!==v)flag(q.nom+' · '+k+' · conservé « '+q[k]+' » · proposé « '+v+' »',p,[q.id],union(p.sources,p.photo?[p.photo]:[]))
+ }
+ }
+ for(let t of ['pistes','journal','faits','liens'])for(let r of b[t]){
+ remap(r);r.id=uid()
+ if(t==='liens'){
+ let q=m.liens.find(l=>l.type===r.type&&(l.de===r.de&&l.vers===r.vers||r.type!=='parent'&&l.de===r.vers&&l.vers===r.de))
+ let title=label(r.de)+' → '+label(r.vers)+' · '+r.type
+ if(q){
+ if(pick(q,['id','de','vers','sources'])!==pick(r,['id','de','vers','sources']))flag(title+' · lien conservé ('+q.statut+', '+q.motif+'), nouvelle version ('+r.statut+', '+r.motif+')',r,[r.de,r.vers],r.sources)
+ else if(r.sources?.length)q.sources=union(q.sources,r.sources)
+ continue
+ }
+ if(r.type==='parent'){
+ let stack=[r.de],seen=new Set()
+ while(stack.length){let i=stack.pop();if(seen.has(i))continue;seen.add(i)
+ check(i!==r.vers,'Boucle dans l’ascendance · '+title+'. Revoyez les rapprochements.')
+ for(let l of m.liens)if(l.type==='parent'&&l.vers===i)stack.push(l.de)}
+ }
+ let alt=r.type==='parent'&&m.liens.filter(l=>l.type==='parent'&&l.vers===r.vers)
+ let incompatible=m.liens.find(l=>[l.de,l.vers].includes(r.de)&&[l.de,l.vers].includes(r.vers)&&l.type!==r.type)
+ if(incompatible||alt&&alt.length>=2){flag(title+' · relation en conflit avec '+(incompatible?incompatible.type:alt.map(l=>label(l.de)).join(' et ')),r,[r.de,r.vers],r.sources);continue}
+ if(alt?.length&&person(r.vers)&&model.liens.some(l=>l.type==='parent'&&l.vers===r.vers))issues.push(title+' · autre parent déjà déclaré · '+label(alt[0].de))
+ changes.push(title)
+ }else{
+ let key=pick(r,['id','sources']),q=m[t].find(x=>pick(x,['id','sources'])===key)
+ if(q){if(r.sources?.length)q.sources=union(q.sources,r.sources);continue}
+ if(t==='faits'){
+ const summary=e=>[e.type,e.date||e.periode,e.lieu,e.texte,e.statut].filter(Boolean).join(' · ')
+ let other=m.faits.find(e=>e.personnes.some(i=>r.personnes.includes(i))&&(
+ e.type===r.type&&(['naissance','décès','cause de décès','baptême'].includes(e.type)||e.type==='mariage'&&e.personnes.length===r.personnes.length&&r.personnes.every(i=>e.personnes.includes(i)))||
+ e.date&&r.date&&(e.type==='naissance'&&r.type==='décès'&&e.date>r.date||r.type==='naissance'&&e.type==='décès'&&r.date>e.date)))
+ let who=r.personnes.map(label).join(', ')
+ if(other){flag(who+' · conservé « '+summary(other)+' » · à vérifier « '+summary(r)+' »',r,r.personnes,r.sources);continue}
+ changes.push(who+' · '+summary(r))
+ }
+ }
+ m[t].push(r)
+ }
+ const born=i=>m.faits.find(e=>e.personnes.includes(i)&&e.type==='naissance'&&e.date)?.date
+ for(let l of m.liens)if(l.type==='parent'&&born(l.de)&&born(l.vers)&&born(l.de)>=born(l.vers))throw Error('Chronologie impossible · '+label(l.de)+' et '+label(l.vers)+'. Revoyez les rapprochements.')
+ validBase(m)
+ const counts=t=>m[t].length-model[t].length
+ let report=[['Nouvelles personnes',counts('personnes')],['Identités rapprochées',links.length],['Liens ajoutés',counts('liens')],['Événements ajoutés',counts('faits')],['Documents ajoutés',counts('sources')],['Pistes ajoutées',counts('pistes')],['Entrées du journal importées',counts('journal')]].map(([k,n])=>k+' ('+n+')').join(' · ')
+ m.fusions=[...(Array.isArray(m.fusions)?m.fusions:[]),{date:today(),titre:b.titre,correspondances:Object.fromEntries(ids),alertes:issues,variantes:stored,gedOriginal:b.gedOriginal,historique:b.fusions}]
+ return {m,report,issues,changes,links}
+}
+function mergeReview(incoming){
+ check(incoming.personnes.length,'Aucune personne à fusionner')
+ const a=describeTree(model),b=describeTree(incoming),choices=new Map(),suggestions=new Map()
+ for(let [id,x] of b){
+ let list=[]
+ for(let [k,y] of a){let reason=matchPeople(x,y);if(reason)list.push([k,reason])}
+ suggestions.set(id,list)
+ if(!list.length)choices.set(id,'+')
+ }
+ let step=0,page=0,mode='review',per=15
+ const btnMerge=(action,title,cls='border')=>'<button type="button" class="'+cls+'" data-merge="'+action+'">'+title+'</button>'
+ const heading='<div class="split"><h2>Fusionner deux arbres</h2>'+btnMerge('cancel','Annuler')+'</div><p>'+esc(model.titre)+' ← '+esc(incoming.titre)+'</p>'
+ const fail=e=>{let node=box.querySelector('[role=alert]');node.textContent=e.message;node.scrollIntoView({block:'nearest'})}
+ let proposal
+ function review(){
+ proposal=null;step=0
+ let todo=[...b.keys()].filter(i=>!choices.get(i))
+ if(![...suggestions.values()].some(list=>list.length))mode='all'
+ let rows=[...b].filter(([i])=>mode==='all'||suggestions.get(i).length)
+ page=Math.max(0,Math.min(page,Math.ceil(rows.length/per)-1))
+ let html=heading+'<p>'+b.size+' fiches entrantes · '+todo.length+' décisions en attente. Un nom ou un identifiant identique ne suffit pas. Les autres personnes seront ajoutées séparément.</p><div class="wrap">'+btnMerge('filter',mode==='all'?'Doublons possibles':'Voir toutes les fiches')+btnMerge('preview','Examiner le bilan','primary')+'</div>'
+ for(let [i,x] of rows.slice(page*per,(page+1)*per)){
+ let matches=suggestions.get(i)
+ let opts={'':'Choisissez une action','+':'Conserver une fiche distincte'}
+ for(let [k] of matches)opts[k]='Rapprocher de '+a.get(k).title
+ opts['*']='Chercher dans tout l’arbre…'
+ if(choices.get(i)&&choices.get(i)!=='+'&&!opts[choices.get(i)])opts[choices.get(i)]=a.get(choices.get(i)).title
+ html+='<fieldset><legend>'+esc(x.p.nom)+'</legend><p>'+esc(x.info)+'</p>'+matches.map(([k,r])=>'<p><strong>'+esc(r)+'</strong> · '+esc(a.get(k).info)+'</p>').join('')+'<select aria-label="Décision pour '+esc(x.p.nom)+'" data-match="'+i+'">'+options(opts,choices.get(i))+'</select></fieldset>'
+ }
+ html+='<div class="wrap">'+(page?btnMerge('prev','Précédent'):'')+((page+1)*per<rows.length?btnMerge('next','Suivant'):'')+btnMerge('preview','Examiner le bilan','primary')+'</div>'
+ box.innerHTML=html+'<div role="alert"></div>';box.scrollTop=0
+ }
+ const list=(name,rows)=>rows.length?'<details '+(name==='Points à vérifier'?'open':'')+'><summary>'+name+' ('+rows.length+')</summary><ol>'+rows.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></details>':''
+ box.onchange=e=>{
+ let s=e.target,i=s.dataset.match;if(!i)return
+ if(s.value==='*'){s.innerHTML=options({'':'Sélectionnez une fiche','+':'Conserver séparément',...Object.fromEntries([...a].map(([k,y])=>[k,y.info]))},'')}
+ choices.set(i,s.value)
+ box.querySelector('p+p').textContent=b.size+' fiches entrantes · '+[...b.keys()].filter(k=>!choices.get(k)).length+' décisions en attente.'
+ }
+ box.onclick=async e=>{
+ let action=e.target.dataset.merge
+ try{
+ if(action==='cancel'){box.close();return}
+ if(action==='prev'||action==='next'){page+=action==='prev'?-1:1;review()}
+ if(action==='filter'){mode=mode==='all'?'review':'all';page=0;review()}
+ if(action==='review')review()
+ if(action==='preview'){
+ let pending=[...b.keys()].filter(i=>!choices.get(i))
+ if(pending.length){mode='all';page=Math.floor([...b.keys()].indexOf(pending[0])/per);review();throw Error('Décision attendue pour '+b.get(pending[0]).p.nom)}
+ proposal=combineTrees(incoming,choices);step=1
+ let {report,issues,links,changes}=proposal
+ box.innerHTML=heading+'<h3>Bilan avant validation</h3><p>'+esc(report)+'</p>'+list('Points à vérifier',issues)+list('Identités rapprochées',links)+list('Ajouts',changes)+'<p>Les valeurs en conflit resteront dans les pistes. Les notices similaires restent distinctes. Les liens impossibles bloquent la fusion. Une copie de la version actuelle restera accessible dans Sauvegardes.</p><div class="wrap">'+btnMerge('review','Revoir les choix')+btnMerge('backup','Sauvegarder avant fusion')+'</div><label><input id="mergeOK" type="checkbox">J’ai vérifié les rapprochements et les alertes.</label>'+btnMerge('apply','Valider la fusion','primary')+'<div role="alert"></div>'
+ box.scrollTop=0
+ }
+ if(action==='backup')backupJSON(model)
+ if(action==='apply'&&step===1){
+ check(el('mergeOK').checked,'Confirmez la lecture du bilan avant de fusionner.')
+ check(db,'Le stockage local doit être disponible pour fusionner.')
+ e.target.disabled=true
+ let {m,report,links,issues}=proposal
+ try{await commit(m,['Fusion · '+incoming.titre,report,...links,...issues].join('\n'),null,false,true)}catch(err){e.target.disabled=false;throw err}
+ }
+ }catch(err){fail(err)}
+ }
+ review()
 }
 
 const box=el('editbox'),kinds={personnes:'Personnes',liens:'Liens',sources:'Documents',faits:'Événements',io:'Sauvegardes'}
@@ -496,6 +683,7 @@ const manageBtn=(k,v,c='border')=>'<button type="button" class="'+c+'" data-edit
 const labelOf=x=>x.nom||x.titre||(x.de?person(x.de).nom+' · '+x.type+' → '+person(x.vers).nom:x.type+' · '+(x.date||x.periode||'')+' '+x.texte+' · '+x.personnes.map(i=>person(i).nom).join(', '))
 const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('')
 function editMode(key){
+ box.onchange=null
  let [t,id,focus]=key.split(':'),io=t==='io',list=io?[]:items(t),cur=list.find(x=>x.id===id),x=cur||{statut:'hypothese',prive:true,de:focus,personnes:focus?[focus]:[]}
  const field=(k,l,type='text')=>'<label>'+l+(type==='area'?'<textarea rows="3" name="'+k+'">'+esc(x[k])+'</textarea>':type==='check'?'<input type="checkbox" name="'+k+'" '+(x[k]?'checked':'')+'>':'<input type="'+type+'" name="'+k+'" value="'+esc(x[k])+'">')+'</label>'
  const select=(k,l,o)=>'<label>'+l+'<select name="'+k+'">'+options(o,x[k])+'</select></label>'
@@ -508,7 +696,7 @@ function editMode(key){
  }
  let body=''
  if(io){
- body='<h3>Conserver une copie privée</h3><p>Le navigateur conserve les changements sur cet appareil. Effacer ses données ou déplacer le logiciel peut vous faire perdre l’accès au projet. Gardez une copie JSON après chaque séance.</p><div class="wrap">'+[['json','Sauvegarde JSON'],['gdz','GEDZIP avec pièces'],['ged','GEDCOM 7 + Atlas'],['std','GEDCOM 7 standard'],['csv','Tables CSV'],...(model.gedOriginal?[['raw','GEDCOM original']]:[])].map(([k,v])=>'<button type="button" class="border" data-out="'+k+'">'+v+'</button>').join('')+'</div><p>Toutes les fiches sont incluses, même privées. Le JSON contient les pièces disponibles. Le GEDCOM seul les référence. La variante standard omet l’extension Atlas et peut perdre des détails. Exportez le carnet séparément.</p><hr><h3>Ouvrir un autre arbre</h3><p>JSON Atlas, GEDCOM UTF‑8 ou GEDZIP. L’import remplace le projet après confirmation. Les données externes sont à vérifier. Les balises spécifiques peuvent rester uniquement dans le texte d’origine.</p><input aria-label="Importer" id="incoming" type="file" accept=".json,.ged,.gedcom,.gdz,.zip"><div class="wrap"><button type="button" data-do="import" class="primary">Vérifier et importer</button><button type="button" data-do="fresh" class="border">Nouvel arbre</button>'+(historyBack.length?'<button type="button" data-do="back" class="border">Annuler le dernier changement</button>':'')+'</div>'
+ body='<h3>Conserver une copie privée</h3><p>Le navigateur conserve les changements sur cet appareil. Effacer ses données ou déplacer le logiciel peut vous faire perdre l’accès au projet. Gardez une copie JSON après chaque séance.</p><div class="wrap">'+[['json','Sauvegarde JSON'],['gdz','GEDZIP avec pièces'],['ged','GEDCOM 7 + Atlas'],['std','GEDCOM 7 standard'],['csv','Tables CSV'],...(model.gedOriginal?[['raw','GEDCOM original']]:[])].map(([k,v])=>'<button type="button" class="border" data-out="'+k+'">'+v+'</button>').join('')+'</div><p>Toutes les fiches sont incluses, même privées. Le JSON contient les pièces disponibles. Le GEDCOM seul les référence. La variante standard omet l’extension Atlas et peut perdre des détails. Exportez le carnet séparément.</p><hr><h3>Ajouter un arbre ou remplacer le projet</h3><p>JSON Atlas, GEDCOM UTF‑8 ou GEDZIP. La fusion permet de comparer avant de réunir les arbres. L’import seul remplace le projet. Les données externes sont à vérifier. Les balises spécifiques peuvent rester uniquement dans le texte d’origine.</p><input aria-label="Importer" id="incoming" type="file" accept=".json,.ged,.gedcom,.gdz,.zip"><div class="wrap"><button type="button" data-do="merge" class="primary">Comparer et fusionner</button><button type="button" data-do="import" class="border">Importer et remplacer</button><button type="button" data-do="fresh" class="border">Nouvel arbre</button>'+(historyBack.length?'<button type="button" data-do="back" class="border">Annuler le dernier changement</button>':'')+'</div>'
  }else{
  body='<label>Choisir une fiche<select id="choose">'+options({'':'＋ Créer une fiche',...Object.fromEntries(list.map(p=>[p.id,labelOf(p)+' · '+p.id.slice(0,6)]))},id)+'</select></label><hr>'
  if(t==='personnes')body+=field('nom','Nom complet')+'<div class="pair">'+field('alias','Autres noms')+field('metier','Métier')+select('sexe','Sexe déclaré',{'':'Non renseigné',M:'Masculin',F:'Féminin',X:'X',U:'Inconnu'})+select('photo','Portrait',{'':'Aucun',...Object.fromEntries(items('sources').filter(s=>/\.(jpe?g|png|webp)$/i.test(s.fichier)).map(s=>[s.id,s.titre]))})+'</div>'+field('prive','Fiche privée','check')+field('recit','Histoire','area')+field('note','Notes','area')+many('sources','Documents associés')
@@ -522,6 +710,7 @@ function editMode(key){
  }
  el('modal').close()
  box.innerHTML='<div class="split"><h2>Mon atelier</h2><button class="border" data-do="close">Fermer</button></div><div class="wrap">'+Object.entries(kinds).map(([k,l])=>manageBtn(k,l,k===t?'primary':'border')).join('')+'</div><small>'+(db?'Stockage local · révision '+rev:'Stockage indisponible · export manuel')+'</small><form>'+body+'</form><div role="alert"></div>'
+ if(io&&db)box.querySelector('form').insertAdjacentHTML('beforeend','<button type="button" data-do="prior" class="border">Télécharger la copie avant la dernière fusion</button>')
  if(!box.open)box.showModal()
  box.scrollTop=0
  const fail=e=>{let a=box.querySelector('[role=alert]');a.textContent=e.message;a.scrollIntoView({block:'nearest'})}
@@ -537,6 +726,8 @@ function editMode(key){
  download(lines.join('\n'),'Reprise.txt','text/plain')
  }
  if(act==='close')box.close()
+ if(act==='merge')await loadFamily(el('incoming').files[0],true)
+ if(act==='prior'){let old=await req(db.transaction('projects').objectStore('projects').get(vault+':beforeMerge'));check(old,'Aucune fusion précédente.');backupJSON(old)}
  if(act==='import')await loadFamily(el('incoming').files[0])
  if(act==='back'&&confirm('Restaurer la version précédente ?'))await commit(historyBack[0],'',null,true)
  if(act==='fresh'){let titre=prompt('Le nouvel arbre remplacera le projet courant. Quel titre lui donner ?');if(titre?.trim())await commit({...emptyBase(),titre},'Création')}
@@ -1082,7 +1273,7 @@ function journal(){
  const opts=[['research','Pistes par branche'],['notes','Mes notes · '+notes.length],...X.logs.map((l,i)=>[i,esc(l.name)])];if(!X.logs.length&&Number.isFinite(+logTab))logTab='research'
  let content=''
  if(logTab==='notes')content=`<div class="stack"><div class="article"><h2>Mon carnet familial</h2><p>Le carnet reste dans votre navigateur. Exportez-le avant de changer de version ou de navigateur.</p><div class="wrap">${btn('saveNotes','Sauvegarder','export','border')}${btn('importNotes','Restaurer un carnet','journal','border')}<input type="file" id="restore" accept=".json" hidden></div></div>${notes.map(n=>`<article class="article" style="width:100%"><div class="split"><strong>${esc(n.type)}</strong><small>${esc(n.date)}</small></div><p class="pre">${esc(n.text)}</p>${P[n.pid]?who(n.pid):''}${D[n.did]?sourceRow(n.did):''}</article>`).join('')||empty('Aucune note personnelle pour le moment.')}</div>`
- else if(logTab==='research')content=`<div class="stack">${A.research.map(([name,t,flag,url],j)=>`<article style="width:100%" class="article"><h2>${esc(name)}</h2><strong class="terra">${esc(flag)}</strong><p>${esc(t)}</p><div class="wrap">${web(url)?link(url,'Consulter la piste'):''}${btn('branch:'+j,'Voir la famille','people','border')}</div></article>`).join('')}</div>`
+ else if(logTab==='research')content=`<div class="stack">${A.research.map(([name,t,flag,url],j)=>`<article style="width:100%" class="article"><h2>${esc(name)}</h2><strong class="terra">${esc(flag)}</strong><p>${esc(t)}</p><div class="wrap">${web(url)?link(url,'Consulter la piste'):''}${(model.pistes[j]?.sources||[]).map(k=>sourceRow(k)).join('')}${btn('branch:'+j,'Voir la famille','people','border')}</div></article>`).join('')}</div>`
  else {let l=X.logs[+logTab];content=`<article class="article">${markdown(l)+l.sources.map(k=>sourceRow(k)).join('')}</article>`}
  return `<div class="journal"><div class="side">${opts.map(([k,t])=>btn('log:'+k,t,'',String(k)===String(logTab)?'active':'')).join('')}</div><div>${content}</div></div>`
 }

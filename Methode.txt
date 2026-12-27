@@ -203,7 +203,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V52
+## Tableau de bord familial V53
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -215,7 +215,7 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V52
+## Atelier local V53
 
 Pour débuter sans installation, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
@@ -224,3 +224,13 @@ Enregistrer met à jour le navigateur via IndexedDB et le journal. Ce stockage d
 Les exports interactifs incluent les personnes privées et les hypothèses. Ne les publiez pas. Le JSON conserve la base et ses fichiers disponibles. GEDCOM 7 + Atlas contient aussi une extension pour le retour dans l’atelier, sans les octets des médias. GEDZIP (.gdz) y ajoute les pièces. Utilisez GEDCOM 7 standard avec les logiciels refusant les extensions. Vérifiez les liens dans le logiciel destinataire, notamment les rôles techniques HUSB et WIFE, les filiations incertaines et les fratries. Une famille GEDCOM ne démontre ni mariage ni filiation biologique.
 
 L’import traite les structures usuelles des fichiers GEDCOM 5.5.1 et 7 en UTF‑8. Il conserve le texte externe pour retrouver les informations non interprétées. Les balises propriétaires, les citations complexes, l’adoption, les calendriers et certains médias peuvent ne pas être restitués dans les champs standard. Conservez le fichier reçu. Aucun téléchargement automatique des pièces distantes. Limites de 25 Mo par ajout, 140 Mo par import et 100 Mo décompressés en GEDZIP, sous réserve de mémoire et de quota. Contrôlez effectifs, ascendants communs, dates, pièces et sources après réouverture.
+
+## Fusion contrôlée
+
+Ouvrez l’arbre à enrichir et gardez une copie JSON avec ses pièces, son carnet séparé et le second fichier original. Dans Gérer puis Sauvegardes, sélectionnez le second fichier JSON Atlas, GEDCOM ou GEDZIP. Choisissez « Comparer et fusionner ». Évitez « Importer et remplacer » pour réunir deux arbres.
+
+L’atelier compare les fiches entrantes avec le projet ouvert. Les concordances de noms, variantes, dates, proches ou identifiants sont des indices. Vérifiez les actes, les lieux, les conjoints et les parents. Deux actes distincts peuvent citer deux homonymes. Pour chaque candidat, choisissez une fiche de destination ou gardez deux fiches distinctes. Dans le doute, séparez-les. Utilisez « Voir toutes les fiches » pour repérer les variantes non détectées et « Chercher dans tout l’arbre » pour choisir manuellement. Sans rapprochement, la personne sera ajoutée. Deux fiches entrantes ne peuvent pas viser la même personne. Cette comparaison ne dédoublonne pas les personnes à l’intérieur d’un seul arbre.
+
+Ouvrez le bilan et vérifiez les ajouts, les identités et les alertes. Les champs renseignés sont conservés, les champs vides peuvent être complétés et la confidentialité peut être renforcée. Les actes divergents et les liens incompatibles mis en réserve se retrouvent dans les pistes. Les fichiers identiques de même extension peuvent être réutilisés. Deux notices similaires restent distinctes si leur description diffère. Des pièces absentes sont signalées. Les boucles d’ascendance et les dates de naissance impossibles entre parent et enfant bloquent la validation. Le contrôle automatique ne couvre pas toutes les contradictions historiques.
+
+Revenez aux choix ou annulez sans enregistrer. L’assistant doit obtenir une validation explicite du bilan final. Après confirmation, contrôlez les fiches, pièces, liens et pistes du journal. Exportez le nouveau JSON. Pour revenir en arrière immédiatement, choisissez « Annuler le dernier changement ». La copie avant la dernière fusion est aussi téléchargeable depuis Sauvegardes dans le même navigateur tant que son stockage subsiste. La fusion suivante la remplacera. Ne confiez à l’IA que les cas ambigus nécessaires, sous identifiants et sans détails privés.

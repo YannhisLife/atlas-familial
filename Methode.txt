@@ -1,5 +1,9 @@
 # Enquête généalogique
 
+Si la personne débute, demander d’abord un seul événement, une commune ou paroisse et une année approximative. Une naissance, un baptême, un mariage ou un décès de plus de 100 ans peut faciliter la recherche. Ce repère ne garantit aucun accès. Vérifier les règles du dépôt et du pays pour chaque acte. Si la personne ne connaît qu’un surnom ou un lieu, accepter ce point de départ.
+
+Après un premier acte, proposer la relance la plus utile. Examiner les témoins, parrains et marraines sans présumer une parenté. Rechercher la presse locale, les propriétés et le cadastre, les prêts et successions, les entreprises et métiers, les migrations et photographies. Relever les montants dans leur monnaie d’origine et distinguer propriétaire, occupant et salarié. Citer la pièce, préciser le degré de preuve et demander validation avant de modifier une fiche.
+
 ## Économiser le contexte sans perdre les preuves
 
 Par défaut, quel que soit le modèle, commence par la question en cours, le dernier bilan et les identifiants concernés. Utilise le résumé ciblé si disponible. Charge uniquement les sections utiles des références et les lignes pertinentes des tables, jamais le HTML entier, les médias en base64 ou tout le GEDCOM dans la conversation. Utilise un script local pour filtrer et contrôler les doublons si autorisé. Sinon demande un court extrait expurgé.
@@ -203,9 +207,9 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V66
+## Tableau de bord familial V67
 
-Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
+Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. L’interface utilise la palette claire d’Event Runbook. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
 Choisir à la racine de base.json un champ facultatif reference contenant l’identifiant de la personne de départ. Sinon la première fiche sert de repère. Pour les personnes, metier, note et encart sont des textes facultatifs. Relier une biographie à ses sources dans l’ordre souhaité pour ouvrir la première depuis son encart. Ne pas présenter un métier supposé comme acquis. Saisir une cause uniquement en tant que fait « cause de décès » relié à un acte explicite. Pour un mariage, créer le lien d’union et le fait mariage avec les deux identifiants. Le fichier statique famille.ged de Python inclut les mariages datés par acte des couples confirmés exportables.
 
@@ -215,7 +219,7 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V66
+## Atelier local V67
 
 Pour commencer avec le stockage navigateur, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
@@ -225,11 +229,13 @@ Ouvrez https://yannhislife.github.io/atlas-familial/app/ avec une connexion. Sur
 
 L’application web garde le projet dans le stockage local du profil. La persistance peut être refusée et n’empêche pas l’effacement volontaire. Les sauvegardes automatiques dans un dossier du système restent propres aux applications natives. Ne confondez jamais les deux espaces. Installez avant import et conservez votre JSON et vos originaux séparément. Si un projet existe déjà, utilisez la fusion contrôlée sur une copie. Les mises à jour du site peuvent nécessiter de fermer toutes les fenêtres puis de rouvrir l’application. Pour une séparation complète du site, privilégiez l’application native.
 
+Ouvrez « ? » pour retrouver six questions à copier, même hors connexion. Dans la recherche, séparez les noms par une virgule pour chercher plusieurs familles à la fois. Depuis une fiche, « Voir dans l’arbre » recentre la vue complète sur cette personne. Sur petit écran, « Plus » regroupe les autres outils. Conservez la mise en page claire, la police Montserrat intégrée, les boutons rectangulaires aux coins légèrement arrondis et les crédits. Vérifiez la lisibilité de 320 px à un écran de bureau.
+
 ## Lire les croisements
 
-Lorsqu’un couple a une ascendance commune, l’atlas s’ouvre sur Arbre complet. Les deux branches et l’union sont surlignées dans la même couleur. Le trait central garde le statut de la source. Au-dessus du dessin, chaque ligne remonte depuis un membre du couple, indique en gras l’ancêtre commun, puis redescend vers l’autre membre. La flèche montante signifie parent et la flèche descendante signifie enfant. Le statut affiché est celui du maillon le moins certain, union comprise.
+Lorsqu’un couple a une ascendance commune, l’atlas s’ouvre sur Arbre complet. Les deux branches et l’union sont surlignées dans la même couleur. Le trait central garde le statut de la source. Dans la liste « Chemins », chaque ligne remonte depuis un membre du couple, indique en gras l’ancêtre commun, puis redescend vers l’autre membre. La flèche montante signifie parent et la flèche descendante signifie enfant. Le statut affiché est celui du maillon le moins certain, union comprise.
 
-Les itinéraires apparaissent automatiquement. Faites défiler la liste si elle est longue. Sélectionnez une ligne pour cadrer ses fiches sans quitter le reste de l’arbre. Croisements conserve la vue de détail. Parenté sert à comparer deux personnes sans union. Les exports PNG et SVG de l’arbre complet reprennent le tracé et les parcours en bas de l’image.
+Les liens sont visibles dès l’ouverture. La liste C1 est repliée par défaut. Utilisez « Chemins » pour l’afficher ou la masquer. Faites défiler la liste si elle est longue. Sélectionnez une ligne pour cadrer ses fiches sans quitter le reste de l’arbre. Croisements conserve la vue de détail. Parenté sert à comparer deux personnes sans union. Les exports PNG et SVG de l’arbre complet reprennent le tracé et les parcours en bas de l’image.
 
 Pour chaque union visible, suivre tous les chemins de filiation distincts jusqu’à la première rencontre de chaque couple de branches. Ne pas compter une seconde fois le tronc situé au-dessus de cette rencontre. Les grands-parents communs donnent deux parcours lorsqu’ils sont tous les deux renseignés. Les fratries seules, les homonymes, les liens inconnus et les filiations cycliques ne suffisent pas. Désactiver Hypothèses pour écarter les parcours qui en dépendent. Affiche chaque personne une seule fois et tous les liens retenus simultanément, sans renvoi. Espace et réorganise les branches. Aux intersections restantes, trace un petit pont arrondi sans jonction. Vérifie les liens et les ponts dans l’arbre et dans les exports PNG et SVG.
 

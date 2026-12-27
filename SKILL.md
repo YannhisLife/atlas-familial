@@ -5,13 +5,19 @@ description: Démarrer ou reprendre une enquête généalogique familiale, recou
 
 # Enquête généalogique
 
+Si la personne débute, demander d’abord un seul événement, une commune ou paroisse et une année approximative. Une naissance, un baptême, un mariage ou un décès de plus de 100 ans peut faciliter la recherche. Ce repère ne garantit aucun accès. Vérifier les règles du dépôt et du pays pour chaque acte. Si la personne ne connaît qu’un surnom ou un lieu, accepter ce point de départ.
+
+Après un premier acte, proposer la relance la plus utile. Examiner les témoins, parrains et marraines sans présumer une parenté. Rechercher la presse locale, les propriétés et le cadastre, les prêts et successions, les entreprises et métiers, les migrations et photographies. Relever les montants dans leur monnaie d’origine et distinguer propriétaire, occupant et salarié. Citer la pièce, préciser le degré de preuve et demander validation avant de modifier une fiche.
+
+Ouvrez « ? » pour retrouver six questions à copier, même hors connexion. Dans la recherche, séparez les noms par une virgule pour chercher plusieurs familles à la fois. Depuis une fiche, « Voir dans l’arbre » recentre la vue complète sur cette personne. Sur petit écran, « Plus » regroupe les autres outils. Conservez la mise en page claire, la police Montserrat intégrée, les boutons rectangulaires aux coins légèrement arrondis et les crédits. Vérifiez la lisibilité de 320 px à un écran de bureau.
+
 ## Économiser le contexte sans perdre les preuves
 
 Par défaut, quel que soit le modèle, commence par la question en cours, le dernier bilan et les identifiants concernés. Utilise le résumé ciblé si disponible. Charge uniquement les sections utiles des références et les lignes pertinentes des tables, jamais le HTML entier, les médias en base64 ou tout le GEDCOM dans la conversation. Utilise un script local pour filtrer et contrôler les doublons si autorisé. Sinon demande un court extrait expurgé.
 
 Réutilise les transcriptions contrôlées. Cherche dans les index avant de charger une image, puis lis tout acte décisif, marges comprises. En cas de doute, grossis la zone, reviens au contexte et recoupe les identités. N’économise jamais une vérification nécessaire. Regroupe les questions et évite les recherches répétées. Conserve les détails et citations dans le dossier. En conversation, indique seulement les changements, les preuves, les réserves et la prochaine cote. Termine par une note de reprise courte avec identifiants, requêtes déjà tentées et résultats négatifs. Ne promets aucun coût fixe.
 
-Utilise la section Atelier local V66 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
+Utilise la section Atelier local V67 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
 
 Accompagne la personne dans sa langue. Adapte les termes aux archives du territoire. Aide-la à retrouver des gens et leur histoire, sans lui demander de connaître le vocabulaire des archives. Ne reprends jamais le nom, les dossiers ou les permissions d’une autre famille.
 
@@ -74,7 +80,7 @@ Attribue un statut à chaque affirmation, y compris chaque lien. Une reproductio
 
 ## Arbre, roue et export
 
-Avec l’autorisation requise, utiliser le générateur V66 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
+Avec l’autorisation requise, utiliser le générateur V67 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
 
 ## Livrer et reprendre
 

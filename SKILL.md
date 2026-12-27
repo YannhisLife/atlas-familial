@@ -11,7 +11,7 @@ Par défaut, quel que soit le modèle, commence par la question en cours, le der
 
 Réutilise les transcriptions contrôlées. Cherche dans les index avant de charger une image, puis lis tout acte décisif, marges comprises. En cas de doute, grossis la zone, reviens au contexte et recoupe les identités. N’économise jamais une vérification nécessaire. Regroupe les questions et évite les recherches répétées. Conserve les détails et citations dans le dossier. En conversation, indique seulement les changements, les preuves, les réserves et la prochaine cote. Termine par une note de reprise courte avec identifiants, requêtes déjà tentées et résultats négatifs. Ne promets aucun coût fixe.
 
-Utilise la section Atelier local V56 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
+Utilise la section Atelier local V57 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
 
 Accompagne la personne dans sa langue. Adapte les termes aux archives du territoire. Aide-la à retrouver des gens et leur histoire, sans lui demander de connaître le vocabulaire des archives. Ne reprends jamais le nom, les dossiers ou les permissions d’une autre famille.
 
@@ -63,10 +63,12 @@ Attribue un statut à chaque affirmation, y compris chaque lien. Une reproductio
 
 ## Arbre, roue et export
 
-Avec l’autorisation requise, utiliser le générateur V56 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
+Avec l’autorisation requise, utiliser le générateur V57 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
 
 ## Livrer et reprendre
 
 Selon le besoin, lis la section utile de [Atelier et format de données](references/atelier.md). Avec Codex et accord d’écriture, génère l’atlas à partir de scripts/atlas.py dans un projet distinct du skill. Pour une base existante, préserve son format et ses outils ou travaille sur une copie de conversion. Ne remplace jamais les originaux. Sans scripts, suis [Dossier portable](references/dossier.md). Si tu ne peux créer de fichier, donne le contenu copiable complet.
 
 À chaque étape significative, résume les preuves nouvelles, les générations gagnées par branche, les contradictions, les accès manquants et l’état des exports. Continue jusqu’à la limite convenue ou l’épuisement des pistes accessibles dans la passe. Si une action réservée à l’utilisateur bloque une source, indique la page exacte, l’action minimale et la piste de repli. Termine sur une question vérifiable pour la prochaine passe. Ne déclare livré que ce qui a été rouvert et contrôlé.
+
+Préserve les renvois et contrôle la lisibilité des branches selon references/atelier.md. Ne change jamais une relation pour simplifier le dessin.

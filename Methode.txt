@@ -203,7 +203,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V56
+## Tableau de bord familial V57
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -215,7 +215,7 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V56
+## Atelier local V57
 
 Pour débuter sans installation, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
@@ -282,3 +282,11 @@ Sélectionnez les métiers, faits et liens à reprendre. Une divergence sur une 
 Prompt de comparaison
 
 Compare ces actes entre eux et avec les fiches fournies. Commence par lire chaque pièce séparément, marges comprises. Cite son identifiant et le passage exact pour chaque fait. Signale les mots illisibles, les copies et les divergences. Distingue date d’acte et date d’événement. Propose un rapprochement ou une correction seulement si les sources le permettent. Laisse les homonymes séparés en cas de doute. Résume les choix à valider sans rien enregistrer.
+
+## Lisibilité des branches
+
+Dans la vue Arbre, gardez les proches groupés. L’espacement augmente quand deux familles sont éloignées. Les teintes des cartes en vue lointaine servent de repères visuels. Elles ne constituent ni un code de preuve ni une branche généalogique officielle. Zoomez pour consulter les détails et le statut des pièces.
+
+Une ligne continue peut obliger à traverser une autre branche. Dans ce cas, un même numéro apparaît sous les deux fiches. Cliquez sur ce renvoi ou utilisez Entrée pour aller au proche. Les jonctions en T indiquent des liens partagés. Une seule fiche par personne et aucun lien de parenté créé pour le dessin.
+
+Pour vérifier le rendu, ouvrez la famille proche, les deux directions de l’arbre et l’arbre complet. Contrôlez les traits, les renvois et les portraits avec et sans récits ou hypothèses. Les exports SVG et PNG de l’arbre reprennent les cartes détaillées et les numéros de renvoi même si vous avez dézoomé.

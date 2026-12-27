@@ -1,5 +1,7 @@
 Accompagne-moi dans mon enquête généalogique et construis avec moi mon atlas familial.
 
+Prépare mes modifications dans le brouillon V59 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
+
 ## Économiser le contexte sans perdre les preuves
 
 Par défaut, quel que soit le modèle, commence par la question en cours, le dernier bilan et les identifiants concernés. Utilise le résumé ciblé si disponible. Charge uniquement les sections utiles des références et les lignes pertinentes des tables, jamais le HTML entier, les médias en base64 ou tout le GEDCOM dans la conversation. Utilise un script local pour filtrer et contrôler les doublons si autorisé. Sinon demande un court extrait expurgé.
@@ -28,7 +30,7 @@ Instructions du skill https://yannhislife.github.io/atlas-familial/SKILL.md
 Prompt complet https://yannhislife.github.io/atlas-familial/Prompt-complet.md
 Roue de démonstration https://yannhislife.github.io/atlas-familial/Atlas.html#roue
 
-Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V58 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
+Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V59 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
 
 # Enquête généalogique
 
@@ -228,7 +230,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V58
+## Tableau de bord familial V59
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -240,11 +242,23 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V58
+## Atelier local V59
 
 Pour débuter sans installation, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
-Enregistrer met à jour le navigateur via IndexedDB et le journal. Ce stockage dépend du navigateur, du profil et de l’emplacement. Il ne réécrit ni le HTML ni les fichiers Python. Dans Gérer puis Sauvegardes, gardez un JSON privé après chaque séance et exportez le carnet séparément. Préservez aussi les originaux. Les trois derniers changements peuvent être annulés successivement. Un import remplace le projet après confirmation, sans fusion. Sauvegardez avant l’import. Pour reprendre des modifications dans le générateur, partez du dernier JSON exporté sur une copie, extrayez les médias dans pieces et contrôlez les champs requis avec check. Les fichiers produits antérieurement par Python restent des instantanés.
+## Synchroniser après relecture
+
+Enregistrer prépare un brouillon. Une copie automatique conserve le brouillon précédent et la référence avant chaque modification. Si le stockage est saturé, l’opération échoue. Exportez régulièrement un JSON sur un autre support.
+
+Ouvrez Synchroniser et comparez les colonnes Avant et Après. Fermer laisse le brouillon en place. Seule la personne qui a relu les changements peut cocher la confirmation et choisir Valider et synchroniser. Pour revoir une version, ouvrez Historique ou Synchroniser puis Sauvegardes. Reprendre un brouillon ne modifie pas la référence. Restaurer une référence remplace aussi le brouillon après confirmation. Chaque restauration garde une copie de l’état précédent. En cas de conflit entre fenêtres, rechargez la page et relisez les différences.
+
+Dans la version portable, les deux versions et leur historique sont locaux au navigateur, au profil et au chemin du fichier. Gardez le même emplacement. Si vous changez de navigateur, passez par le JSON. La navigation privée ou l’effacement du stockage peut faire disparaître ces copies. Pour obtenir la référence validée, choisissez Gérer, Sauvegardes, Exporter la référence JSON. Les autres exports reprennent la vue de travail. Aucun fichier Python, GEDCOM ou HTML existant n’est réécrit. Pour reconstruire le dossier Python, partez du JSON validé sur une copie, extrayez les médias dans pieces et lancez check.
+
+## Lire une fratrie
+
+Ouvrez une fiche puis Famille et Voir ensemble, ou choisissez Fratrie dans la liste des vues. Chaque carte indique les parents communs renseignés ou un lien saisi séparément. Un seul parent connu en commun ne suffit pas pour conclure à une demi-fratrie. Un lien déclaré et les filiations qui le corroborent doivent être vérifiés séparément. Masquez les hypothèses pour comparer. Les dates de naissance vérifiées servent au tri au sein de chaque groupe.
+
+Dans Famille, choisissez Relier des frères et sœurs. Sélectionnez les fiches, justifiez le rapprochement et indiquez une pièce commune si disponible. Vérifiez le bilan. L’opération relie chaque personne sélectionnée uniquement à la fiche de départ. Elle ne crée ni parents, ni liens entre les autres membres. Pour des justificatifs différents, procédez séparément. Exportez cette vue en PNG ou SVG depuis Exporter.
 
 Les exports interactifs incluent les personnes privées et les hypothèses. Ne les publiez pas. Le JSON conserve la base et ses fichiers disponibles. GEDCOM 7 + Atlas contient aussi une extension pour le retour dans l’atelier, sans les octets des médias. GEDZIP (.gdz) y ajoute les pièces. Utilisez GEDCOM 7 standard avec les logiciels refusant les extensions. Vérifiez les liens dans le logiciel destinataire, notamment les rôles techniques HUSB et WIFE, les filiations incertaines et les fratries. Une famille GEDCOM ne démontre ni mariage ni filiation biologique.
 

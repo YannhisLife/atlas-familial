@@ -16,3 +16,5 @@
 "True";"P5";"L14";"Relation explicite dans la simulation S10";"[""S10""]";"acte";"union";"P6"
 "True";"P7";"L15";"Relation explicite dans la simulation S11";"[""S11""]";"acte";"union";"P8"
 "True";"P1";"L16";"Relation explicite dans la simulation S12";"[""S12""]";"acte";"union";"P9"
+"True";"P13";"L19";"Mère citée dans le registre fictif";"[""S19""]";"acte";"parent";"P5"
+"True";"P13";"L20";"Mère citée dans le registre fictif";"[""S20""]";"acte";"parent";"P7"

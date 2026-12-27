@@ -31,13 +31,23 @@
 1 FAMC @F3@
 0 @I4@ INDI
 1 NAME Lino Nérivo
+1 BIRT
+2 DATE 4 APR 1825
+2 PLAC Portelune
+2 SOUR @S5@
 1 FAMS @F2@
+1 FAMC @F5@
 0 @I5@ INDI
 1 NAME Ava Calune
 1 FAMS @F2@
 0 @I6@ INDI
 1 NAME Sol Orvane
+1 BIRT
+2 DATE 7 JUN 1827
+2 PLAC Portelune
+2 SOUR @S6@
 1 FAMS @F3@
+1 FAMC @F5@
 0 @I7@ INDI
 1 NAME Inès Belrive
 1 FAMS @F3@
@@ -49,50 +59,75 @@
 1 BIRT
 2 DATE 21 JAN 1907
 2 PLAC Valbrume
-2 SOUR @S5@
+2 SOUR @S7@
 1 FAMC @F4@
 0 @I10@ INDI
 1 NAME Jonas Dorive
 1 BIRT
 2 DATE 9 APR 1911
 2 PLAC Valbrume
-2 SOUR @S6@
+2 SOUR @S8@
 1 FAMC @F4@
 0 @I11@ INDI
 1 NAME Iris Nérivo
 1 BIRT
 2 DATE 18 NOV 1884
 2 PLAC Riveclaire
-2 SOUR @S7@
+2 SOUR @S9@
 1 FAMC @F1@
+0 @I12@ INDI
+1 NAME Sila Ondelle
+1 FAMS @F5@
 0 @F1@ FAM
 1 HUSB @I2@
 1 WIFE @I3@
 1 CHIL @I1@
 1 CHIL @I11@
+1 MARR
+2 DATE 4 MAY 1878
+2 PLAC Riveclaire
+2 SOUR @S10@
 1 SOUR @S1@
-1 SOUR @S8@
-1 SOUR @S7@
+1 SOUR @S10@
+1 SOUR @S9@
 0 @F2@ FAM
 1 HUSB @I4@
 1 WIFE @I5@
 1 CHIL @I2@
+1 MARR
+2 DATE 1 MAY 1849
+2 PLAC Portelune
+2 SOUR @S11@
 1 SOUR @S3@
-1 SOUR @S9@
+1 SOUR @S11@
 0 @F3@ FAM
 1 HUSB @I6@
 1 WIFE @I7@
 1 CHIL @I3@
+1 MARR
+2 DATE 2 JUL 1854
+2 PLAC Montelac
+2 SOUR @S12@
 1 SOUR @S4@
-1 SOUR @S10@
+1 SOUR @S12@
 0 @F4@ FAM
 1 HUSB @I1@
 1 WIFE @I8@
 1 CHIL @I9@
 1 CHIL @I10@
+1 MARR
+2 DATE 4 OCT 1905
+2 PLAC Valbrume
+2 SOUR @S13@
+1 SOUR @S7@
+1 SOUR @S8@
+1 SOUR @S13@
+0 @F5@ FAM
+1 HUSB @I12@
+1 CHIL @I4@
+1 CHIL @I6@
 1 SOUR @S5@
 1 SOUR @S6@
-1 SOUR @S11@
 0 @S1@ SOUR
 1 TITL S1 Simulation • Naissance d’Alba
 0 @S2@ SOUR
@@ -102,17 +137,21 @@
 0 @S4@ SOUR
 1 TITL S6 Simulation • Naissance de Maé Orvane
 0 @S5@ SOUR
-1 TITL S8 Simulation • Naissance de Léna Dorive
+1 TITL S19 Simulation • Naissance de Lino Nérivo
 0 @S6@ SOUR
-1 TITL S9 Simulation • Naissance de Jonas Dorive
+1 TITL S20 Simulation • Naissance de Sol Orvane
 0 @S7@ SOUR
-1 TITL S7 Simulation • Naissance de Iris Nérivo
+1 TITL S8 Simulation • Naissance de Léna Dorive
 0 @S8@ SOUR
-1 TITL S2 Simulation • Mariage de Nilo et Maé
+1 TITL S9 Simulation • Naissance de Jonas Dorive
 0 @S9@ SOUR
-1 TITL S10 Simulation • Mariage de Lino Nérivo et Ava Calune
+1 TITL S7 Simulation • Naissance de Iris Nérivo
 0 @S10@ SOUR
-1 TITL S11 Simulation • Mariage de Sol Orvane et Inès Belrive
+1 TITL S2 Simulation • Mariage de Nilo et Maé
 0 @S11@ SOUR
+1 TITL S10 Simulation • Mariage de Lino Nérivo et Ava Calune
+0 @S12@ SOUR
+1 TITL S11 Simulation • Mariage de Sol Orvane et Inès Belrive
+0 @S13@ SOUR
 1 TITL S12 Simulation • Mariage de Alba Nérivo et Milo Dorive
 0 TRLR

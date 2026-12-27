@@ -1,5 +1,5 @@
 {
-  "titre": "Famille fictive • Tous les actes et lieux sont inventés",
+  "titre": "Nérivo & Orvane · Fiction",
   "personnes": [
     {
       "id": "P1",
@@ -10,7 +10,8 @@
         "S3",
         "S16"
       ],
-      "metier": "Couturière"
+      "metier": "Couturière",
+      "photo": "S17"
     },
     {
       "id": "P2",
@@ -65,7 +66,8 @@
       "recit": "Milo réglait les pendules de la gare. Une commande de rideaux y apparaît l’année suivante.",
       "sources": [
         "S14"
-      ]
+      ],
+      "photo": "S18"
     },
     {
       "nom": "Léna Dorive",
@@ -91,6 +93,16 @@
       "nom": "Iris Nérivo",
       "id": "P12",
       "prive": false
+    },
+    {
+      "id": "P13",
+      "nom": "Sila Ondelle",
+      "prive": false,
+      "recit": "Deux actes citent la même mère. Les branches se rejoignent une génération au-dessus des grands-parents.",
+      "sources": [
+        "S19",
+        "S20"
+      ]
     }
   ],
   "sources": [
@@ -112,7 +124,8 @@
         "P2",
         "P3"
       ],
-      "date": "1881-04-12"
+      "date": "1881-04-12",
+      "fichier": "./acte.jpg"
     },
     {
       "id": "S2",
@@ -398,6 +411,70 @@
         "P11"
       ],
       "date": "1937"
+    },
+    {
+      "id": "S17",
+      "statut": "corroboration",
+      "titre": "Illustration sans lien familial",
+      "consultation": "2026-12-27",
+      "depot": "Library of Congress",
+      "cote": "2004664100",
+      "preuve": "Portrait non identifié, uniquement pour illustrer la démonstration.",
+      "limite": "Ne représente pas cette personne fictive.",
+      "droits": "Domaine public",
+      "fichier": "./portrait.jpg"
+    },
+    {
+      "id": "S18",
+      "statut": "corroboration",
+      "titre": "Illustration sans lien familial",
+      "consultation": "2026-12-27",
+      "depot": "Library of Congress",
+      "cote": "2004664148",
+      "preuve": "Portrait non identifié, uniquement pour illustrer la démonstration.",
+      "limite": "Ne représente pas cette personne fictive.",
+      "droits": "Domaine public",
+      "fichier": "./homme.jpg"
+    },
+    {
+      "id": "S19",
+      "titre": "Simulation • Naissance de Lino Nérivo",
+      "depot": "Archives imaginaires",
+      "cote": "EX 19",
+      "vue": "1",
+      "lieu": "Portelune",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Lino Nérivo, enfant de Sila Ondelle, tisserande à Portelune.",
+      "preuve": "Mère identifiée dans cette simulation.",
+      "limite": "Fratrie inconnue",
+      "personnes": [
+        "P13",
+        "P5"
+      ],
+      "date": "1825-04-04",
+      "fichier": ""
+    },
+    {
+      "id": "S20",
+      "titre": "Simulation • Naissance de Sol Orvane",
+      "depot": "Archives imaginaires",
+      "cote": "EX 20",
+      "vue": "1",
+      "lieu": "Portelune",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Sol Orvane, enfant de Sila Ondelle, tisserande à Portelune.",
+      "preuve": "Mère identifiée dans cette simulation.",
+      "limite": "Fratrie inconnue",
+      "personnes": [
+        "P13",
+        "P7"
+      ],
+      "date": "1827-06-07",
+      "fichier": ""
     }
   ],
   "liens": [
@@ -604,6 +681,30 @@
         "S12"
       ],
       "statut": "acte"
+    },
+    {
+      "id": "L19",
+      "de": "P13",
+      "vers": "P5",
+      "type": "parent",
+      "statut": "acte",
+      "confirme": true,
+      "motif": "Mère citée dans le registre fictif",
+      "sources": [
+        "S19"
+      ]
+    },
+    {
+      "id": "L20",
+      "de": "P13",
+      "vers": "P7",
+      "type": "parent",
+      "statut": "acte",
+      "confirme": true,
+      "motif": "Mère citée dans le registre fictif",
+      "sources": [
+        "S20"
+      ]
     }
   ],
   "faits": [
@@ -786,6 +887,38 @@
         "S12"
       ],
       "statut": "acte"
+    },
+    {
+      "id": "F19",
+      "type": "naissance",
+      "date": "1825-04-04",
+      "personnes": [
+        "P5"
+      ],
+      "sources": [
+        "S19"
+      ],
+      "statut": "acte",
+      "lieu": "Portelune",
+      "lat": 42,
+      "lon": -3,
+      "texte": "Lino Nérivo, enfant de Sila Ondelle, tisserande à Portelune."
+    },
+    {
+      "id": "F20",
+      "type": "naissance",
+      "date": "1827-06-07",
+      "personnes": [
+        "P7"
+      ],
+      "sources": [
+        "S20"
+      ],
+      "statut": "acte",
+      "lieu": "Portelune",
+      "lat": 42,
+      "lon": -3,
+      "texte": "Sol Orvane, enfant de Sila Ondelle, tisserande à Portelune."
     }
   ],
   "journal": [
@@ -847,5 +980,6 @@
         "S13"
       ]
     }
-  ]
+  ],
+  "reference": "P1"
 }

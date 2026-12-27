@@ -1,4 +1,3 @@
-
 # Enquête généalogique
 
 Accompagne la personne dans sa langue. Adapte les termes aux archives du territoire. Aide-la à retrouver des gens et leur histoire, sans lui demander de connaître le vocabulaire des archives. Ne reprends jamais le nom, les dossiers ou les permissions d’une autre famille.
@@ -197,4 +196,14 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
+## Tableau de bord familial V51
 
+Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Les modifications généalogiques se font dans base.json. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
+
+Choisir à la racine de base.json un champ facultatif reference contenant l’identifiant de la personne de départ. Sinon la première fiche sert de repère. Pour les personnes, metier, note et encart sont des textes facultatifs. Relier une biographie à ses sources dans l’ordre souhaité pour ouvrir la première depuis son encart. Ne pas présenter un métier supposé comme acquis. Saisir une cause uniquement en tant que fait « cause de décès » relié à un acte explicite. Pour un mariage, créer le lien d’union et le fait mariage avec les deux identifiants. Le GEDCOM partiel inclut les mariages datés par acte des couples confirmés exportables.
+
+L’arbre et les parcours utilisent les identifiants, jamais la seule similitude des noms. Un ancêtre commun démontré n’a qu’une fiche et plusieurs liens. Choisir Arbre complet, Ascendance ou Descendance pour vérifier les ramifications. Les rangs sont une disposition graphique relative à la référence. Si plusieurs chemins aboutissent à des profondeurs différentes, lire chaque chaîne dans la roue. Des branches séparées gardent leurs propres rangs. Contrôler visuellement les croisements, surtout pour les remariages.
+
+Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases suivent l’ordre des liens, sans déduire le sexe. Les secteurs vides correspondent à une absence de lien visible. Les hypothèses et les autres liens non établis s’affichent sur demande. Le losange marque les identifiants répétés et la liste détaille chaque chemin. Cliquer sur un secteur pour recentrer. Exporter la roue ou la vue d’arbre en SVG ou en PNG. Préférer SVG pour les grands arbres. Les mentions géographiques nécessitent un lieu, des coordonnées et une source. Exporter la carte en PNG.
+
+Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.

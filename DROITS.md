@@ -8,7 +8,7 @@ Copyright © 2026 Yannick Michiels et les contributeurs pour leurs contributions
 
 Vous pouvez utiliser, modifier et distribuer le logiciel, y compris commercialement. En cas de redistribution, conservez les mentions requises et laissez les fichiers couverts, y compris leurs modifications, sous MPL-2.0 en forme source. Si vous distribuez un exécutable, indiquez comment obtenir le code source couvert correspondant. Les fichiers séparés d’un ensemble plus large peuvent relever d’autres licences.
 
-[Sources des applications V68](https://yannhislife.github.io/atlas-familial/Sources-V68.zip) · [Dépôt public](https://github.com/YannhisLife/atlas-familial) · [Texte de la licence](https://github.com/YannhisLife/atlas-familial/blob/main/LICENSE)
+[Sources des applications V69](https://yannhislife.github.io/atlas-familial/Sources-V69.zip) · [Dépôt public](https://github.com/YannhisLife/atlas-familial) · [Texte de la licence](https://github.com/YannhisLife/atlas-familial/blob/main/LICENSE)
 
 ## Ce qui reste personnel
 

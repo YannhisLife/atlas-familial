@@ -1,7 +1,10 @@
 ---
 name: enquete-genealogique
 description: Démarrer ou reprendre une enquête généalogique familiale, recouper plusieurs actes même manuscrits avec l’arbre, lire un acte et proposer des ajouts ou corrections à valider, rechercher et recouper des actes, documenter filiations et histoires de vie, produire un atlas local hors ligne ou un dossier imprimable. À utiliser aussi pour fusionner deux arbres, contrôler les incohérences, fusionner des doublons internes ou vérifier une branche, un homonyme ou une tradition orale.
+license: MPL-2.0
 ---
+
+<!-- SPDX-License-Identifier: MPL-2.0 -->
 
 # Enquête généalogique
 
@@ -17,7 +20,7 @@ Par défaut, quel que soit le modèle, commence par la question en cours, le der
 
 Réutilise les transcriptions contrôlées. Cherche dans les index avant de charger une image, puis lis tout acte décisif, marges comprises. En cas de doute, grossis la zone, reviens au contexte et recoupe les identités. N’économise jamais une vérification nécessaire. Regroupe les questions et évite les recherches répétées. Conserve les détails et citations dans le dossier. En conversation, indique seulement les changements, les preuves, les réserves et la prochaine cote. Termine par une note de reprise courte avec identifiants, requêtes déjà tentées et résultats négatifs. Ne promets aucun coût fixe.
 
-Utilise la section Atelier local V67 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
+Utilise la section Atelier local V68 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
 
 Accompagne la personne dans sa langue. Adapte les termes aux archives du territoire. Aide-la à retrouver des gens et leur histoire, sans lui demander de connaître le vocabulaire des archives. Ne reprends jamais le nom, les dossiers ou les permissions d’une autre famille.
 
@@ -80,7 +83,7 @@ Attribue un statut à chaque affirmation, y compris chaque lien. Une reproductio
 
 ## Arbre, roue et export
 
-Avec l’autorisation requise, utiliser le générateur V67 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
+Avec l’autorisation requise, utiliser le générateur V68 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
 
 ## Livrer et reprendre
 
@@ -89,3 +92,9 @@ Selon le besoin, lis la section utile de [Atelier et format de données](referen
 À chaque étape significative, résume les preuves nouvelles, les générations gagnées par branche, les contradictions, les accès manquants et l’état des exports. Continue jusqu’à la limite convenue ou l’épuisement des pistes accessibles dans la passe. Si une action réservée à l’utilisateur bloque une source, indique la page exacte, l’action minimale et la piste de repli. Termine sur une question vérifiable pour la prochaine passe. Ne déclare livré que ce qui a été rouvert et contrôlé.
 
 Affiche chaque personne une seule fois et tous les liens retenus simultanément, sans renvoi. Espace et réorganise les branches. Aux intersections restantes, trace un petit pont arrondi sans jonction. Vérifie les liens et les ponts dans l’arbre et dans les exports PNG et SVG. Contrôle les deux exports selon references/atelier.md. Ne change jamais une relation pour simplifier le dessin.
+
+## Licence et diffusion
+
+Conserver LICENSE, DROITS.md, les crédits de tiers et un accès aux sources correspondantes dans toute distribution du logiciel. Garder les contenus personnels hors du kit partagé. Vérifier les droits de chaque illustration.
+
+Méthode sous MPL-2.0. Les données de votre famille restent hors licence. https://github.com/YannhisLife/atlas-familial/blob/main/DROITS.md

@@ -1,0 +1,17 @@
+# Atlas familial
+
+> Guide gratuit en français de Yannick Michiels pour commencer un arbre généalogique avec ChatGPT, Claude ou Codex. Le guide explique comment chercher un acte, comparer les sources et garder les hypothèses distinctes des filiations documentées.
+
+## Guide et méthode
+
+- [Commencer sans arbre](https://yannhislife.github.io/atlas-familial/#choix)
+- [Méthode de recherche](https://yannhislife.github.io/atlas-familial/Methode.md)
+- [Prompt complet](https://yannhislife.github.io/atlas-familial/Prompt-complet.md)
+- [Instructions du skill](https://yannhislife.github.io/atlas-familial/SKILL.md)
+- [Téléchargements gratuits](https://yannhislife.github.io/atlas-familial/#fichiers)
+- [Reprendre un arbre GEDCOM](https://yannhislife.github.io/atlas-familial/#import)
+- [Confidentialité](https://yannhislife.github.io/atlas-familial/confidentialite.html)
+
+## Démonstration
+
+- [Atlas fictif](https://yannhislife.github.io/atlas-familial/Atlas.html) : les personnages et les liens illustrent le fonctionnement du logiciel. Ils ne constituent pas une source généalogique.

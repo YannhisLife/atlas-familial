@@ -511,7 +511,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V60',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V61',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){

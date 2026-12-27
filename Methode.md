@@ -203,7 +203,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V60
+## Tableau de bord familial V61
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -215,23 +215,26 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V60
+## Atelier local V61
 
 Pour commencer avec le stockage navigateur, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
 ## Sauvegarder sur disque avec Windows ou macOS
 
-Extrayez tout le kit dans un dossier privé où vous pouvez écrire, hors d’un dossier synchronisé si vous souhaitez tout garder sur votre ordinateur. Python 3.9 ou plus récent est nécessaire. Le moteur utilise uniquement sa bibliothèque standard.
+Les applications fonctionnent sans Python ni terminal. Dans le kit, ouvrez le dossier Applications et décompressez uniquement l’archive de votre ordinateur. Les mêmes fichiers sont disponibles séparément.
 
-Sur Windows, ouvrez Atlas-Windows.cmd. Le lanceur cherche py puis python. Sur Mac, ouvrez Atlas-Mac.command. Si besoin, ouvrez un terminal dans le dossier du kit et utilisez python3 -I -B -X utf8 atelier.py sur Mac ou py -3 -I -B -X utf8 atelier.py sur Windows. Pour un projet produit par le skill, utilisez les lanceurs qui accompagnent son Atlas.html. Ne lancez que des fichiers de confiance.
+Mac Intel et Apple Silicon, macOS 13 ou ultérieur → https://yannhislife.github.io/atlas-familial/Atlas-Mac.zip
+Windows 10 ou 11 x64 avec Microsoft Edge WebView2 → https://yannhislife.github.io/atlas-familial/Atlas-Windows.zip
 
-Gardez le terminal ouvert. L’application s’ouvre dans le navigateur à une adresse temporaire sur 127.0.0.1. Ne partagez pas cette adresse. Vérifiez la mention « Sur disque ». Fermez avec Ctrl+C dans le terminal après la fin des enregistrements. Pour rouvrir votre famille, utilisez le même lanceur dans le même dossier.
+Sur Mac, placez Atlas familial.app dans Applications. Sur Windows, extrayez Atlas familial.exe dans un dossier personnel et ouvrez-le. Si WebView2 manque, utilisez le programme Evergreen de Microsoft sur https://developer.microsoft.com/microsoft-edge/webview2/. La signature Mac est locale, sans notarisation Apple. Le fichier Windows est sans signature éditeur. Une alerte ou un blocage est possible. Vérifiez la provenance et les empreintes des archives. Ne désactivez aucune protection. En cas de blocage, ouvrez Atlas-local.html dans un navigateur récent et exportez votre JSON après chaque séance.
 
-Le dossier Mon-atlas apparaît à côté du lanceur. Etat.json conserve le projet de travail, la référence et les pièces intégrées. Avant chaque modification, le logiciel écrit puis vérifie une copie datée dans Mon-atlas/Historique. Dans Historique, Sauvegarder maintenant permet aussi de créer une copie à la demande. Les sauvegardes ne sont pas purgées automatiquement. Surveillez l’espace disponible. Si la copie échoue, l’écriture est bloquée. Les fichiers sont privés, mais non chiffrés par l’application.
+Vérifiez la mention « Sur disque ». L’application conserve un projet par compte dans ~/Library/Application Support/Atlas familial/Mon-atlas sur Mac ou %APPDATA%\Atlas familial\Mon-atlas sur Windows. Sur Mac, le menu Atlas familial permet d’afficher le dossier. Le moteur écoute uniquement sur cet ordinateur pendant la session. L’application ne chiffre pas les fichiers. Vérifiez les règles de synchronisation de votre compte.
 
-Conservez régulièrement le dossier Mon-atlas entier et les originaux séparés sur un autre disque. Pour transférer l’arbre ou changer de version, arrêtez les deux lanceurs, gardez une copie intacte et copiez Mon-atlas à côté du nouveau lanceur, sans écraser un dossier existant. En dernier recours, si Etat.json devient illisible, arrêtez le lanceur, dupliquez le dossier complet, puis travaillez dans la copie. Renommez Etat.json abîmé et copiez une version intacte de l’historique sous le nom Etat.json. Ne modifiez pas ces fichiers à la main.
+Etat.json contient le brouillon, la référence et les pièces intégrées. Avant chaque enregistrement, une copie datée est écrite et vérifiée dans Historique. Si la copie échoue, l’écriture est bloquée. Vous pouvez aussi choisir Sauvegarder maintenant. Attendez la confirmation avant de quitter. Les copies restent sur disque sans purge automatique. Conservez régulièrement le dossier entier et les originaux sur un second support privé.
 
-Pour reprendre un ancien arbre dans le lanceur, ouvrez d’abord l’ancienne version dans le navigateur habituel. Exportez le JSON de travail et le carnet séparé si nécessaire. Pour conserver aussi une référence distincte, exportez-la puis importez-la en premier dans le dossier neuf et validez-la. Importez ensuite le brouillon. Relisez le bilan avant toute synchronisation. Ne confondez pas la sauvegarde JSON exportée et le fichier interne Etat.json.
+Pour reprendre un arbre V60, gardez intact son dossier Mon-atlas et son historique. Dans l’ancien logiciel, exportez le JSON de travail, la référence validée et le carnet si nécessaire. Dans l’application vierge, ouvrez Gérer puis Sauvegardes. Importez d’abord la référence et validez-la après comparaison. Importez ensuite le brouillon et contrôlez les pièces et le carnet. L’historique précédent reste dans l’ancien dossier. N’importez jamais le fichier interne Etat.json comme sauvegarde JSON. Si vous avez déjà un projet, sauvegardez-le et utilisez la fusion contrôlée.
+
+Les scripts Python 3.9 ou plus récent et les lanceurs .cmd et .command sont facultatifs. Ils concernent le générateur et les anciens projets, dans un espace distinct.
 
 ## Synchroniser après relecture
 
@@ -275,7 +278,7 @@ Validez une proposition à la fois et relancez Contrôle. Vérifiez dans le jour
 
 ## Lecture assistée
 
-Dans Gérer puis Lire un acte, joignez une copie autorisée (PNG, JPG, WebP, PDF ou TXT, jusqu’à 25 Mo). Renseignez la cote, la vue et le dépôt. Sur Mac, utilisez le lanceur du kit décrit ci-dessous pour la lecture automatique. Corrigez la transcription en regard de l’original, y compris les marges. Limitez l’analyse locale à un acte de 5 500 caractères maximum. Le fichier joint est conservé en entier après validation. Les PDF doivent être déverrouillés et ne pas dépasser 30 pages. Vérifiez aussi les images lorsque le PDF contient une couche de texte partielle.
+Dans Gérer puis Lire un acte, joignez une copie autorisée (PNG, JPG, WebP, PDF ou TXT, jusqu’à 25 Mo). Renseignez la cote, la vue et le dépôt. Sur Mac, utilisez l’application Mac compatible pour la lecture automatique. Corrigez la transcription en regard de l’original, y compris les marges. Limitez l’analyse locale à un acte de 5 500 caractères maximum. Le fichier joint est conservé en entier après validation. Les PDF doivent être déverrouillés et ne pas dépasser 30 pages. Vérifiez aussi les images lorsque le PDF contient une couche de texte partielle.
 
 Le fichier HTML autonome ouvre les textes et accepte les pièces jointes. « Repères textuels en français » reconnaît quelques formulations simples, comme l’essai fictif. Cette option ne fait pas appel à une IA. Pour un autre modèle, utilisez les consignes ci-dessous sur un extrait autorisé dans votre assistant, puis collez le résultat ou chargez son fichier JSON. N’envoyez aucun acte sans avoir vérifié vos droits et la confidentialité. Les services tiers appliquent leurs propres conditions.
 
@@ -287,7 +290,7 @@ Choisissez les fiches à créer ou à compléter. Sélectionnez séparément les
 
 ### Lancement local sur Mac
 
-Sur Mac compatible, la lecture Apple exige les outils Swift avec le SDK macOS 26. Apple Intelligence doit être disponible pour les suggestions. Le lanceur compile Lecture.swift à la première demande. Sous Windows, utilisez les transcriptions et le JSON de lecture. Les sauvegardes sur disque fonctionnent indépendamment de la lecture Apple.
+Sur Mac Apple Silicon sous macOS 26 ou ultérieur, le lecteur est intégré. Les suggestions nécessitent Apple Intelligence disponible et configurée. Sous Windows, utilisez les transcriptions et le JSON de lecture. Les sauvegardes sur disque fonctionnent indépendamment de la lecture Apple.
 
 Pour sauvegarder sur disque, suivez la section « Sauvegarder sur disque avec Windows ou macOS ». Le fichier HTML seul reste utilisable avec stockage navigateur.
 
@@ -295,11 +298,11 @@ Pour sauvegarder sur disque, suivez la section « Sauvegarder sur disque avec Wi
 
 Avant de commencer, conservez vos originaux, le JSON de l’arbre et le carnet séparé. Dans Gérer puis Lot d’actes, sélectionnez plusieurs fichiers. Préparez un fichier par acte. Les pages d’un même PDF sont lues ensemble. Séparez les actes d’un registre avant import, en conservant la pagination, les marges et la cote. Formats acceptés PNG, JPEG, WebP, PDF, TXT et JSON de propositions. Limites de 25 Mo par fichier, 75 Mo par lot, 30 pages par PDF et 2 Mo par JSON. Pour le modèle Apple, limitez chaque transcription à 5 500 caractères. Pour les gros dossiers, travaillez par petits groupes.
 
-Sur Mac, lancez Atlas-Mac.command depuis le kit extrait. Vision effectue une première lecture et une lecture renforcée en niveaux de gris avec contraste et netteté supplémentaires. Pour les PDF, la première peut utiliser le texte incorporé. Comparez les variantes à l’original. Conservez la graphie, les ratures et les mentions marginales. Notez [illisible] ou [lecture incertaine] au lieu de deviner. Les deux passes peuvent échouer. La seconde lecture ne constitue pas un second témoignage. Si l’écriture ancienne reste ambiguë, écartez l’acte ou saisissez la transcription corrigée. Confirmez la relecture des scans et manuscrits avant l’analyse. Évitez les fichiers contenant des données privées non nécessaires.
+Sur Mac compatible, ouvrez Atlas familial.app puis Gérer et Lot d’actes. Vision effectue une première lecture et une lecture renforcée en niveaux de gris avec contraste et netteté supplémentaires. Pour les PDF, la première peut utiliser le texte incorporé. Comparez les variantes à l’original. Conservez la graphie, les ratures et les mentions marginales. Notez [illisible] ou [lecture incertaine] au lieu de deviner. Les deux passes peuvent échouer. La seconde lecture ne constitue pas un second témoignage. Si l’écriture ancienne reste ambiguë, écartez l’acte ou saisissez la transcription corrigée. Confirmez la relecture des scans et manuscrits avant l’analyse. Évitez les fichiers contenant des données privées non nécessaires.
 
 L’atelier HTML seul accepte les originaux accompagnés d’une transcription ou d’un JSON par pièce selon la section Lecture assistée. Pour un assistant externe, demandez un fichier JSON distinct par acte, sans recopier l’arbre entier. Joignez le JSON au document concerné. N’envoyez que les extraits autorisés. Un JSON chargé seul ne contient pas la reproduction. Le mode « Recouper les textes et JSON » utilise des règles locales, sans IA intégrée.
 
-Le lanceur Mac analyse chaque texte retenu avec le modèle Apple disponible, sauf si un JSON est fourni. Le logiciel recherche les correspondances possibles, compare noms, dates de même nature, lieux, métiers et proches, puis soumet au modèle local les mentions candidates et les éléments utiles de l’arbre. Les alertes détaillées sont calculées sur les champs extraits. Les questions proposées par l’IA guident la relecture. Si cette comparaison IA échoue, l’atelier l’indique et conserve les comparaisons de champs disponibles. Des homonymes peuvent être suggérés et certaines variantes peuvent passer inaperçues.
+L’application Mac compatible analyse chaque texte retenu avec le modèle Apple disponible, sauf si un JSON est fourni. Le logiciel recherche les correspondances possibles, compare noms, dates de même nature, lieux, métiers et proches, puis soumet au modèle local les mentions candidates et les éléments utiles de l’arbre. Les alertes détaillées sont calculées sur les champs extraits. Les questions proposées par l’IA guident la relecture. Si cette comparaison IA échoue, l’atelier l’indique et conserve les comparaisons de champs disponibles. Des homonymes peuvent être suggérés et certaines variantes peuvent passer inaperçues.
 
 A désigne une pièce, F une fiche existante. Comparez les mentions A1, A2 et F avant de choisir la destination. Si deux mentions désignent bien la même personne, choisissez sa fiche dans le premier acte, ou créez une fiche privée. Dans les suivants, sélectionnez « Même fiche » avec le premier numéro. Sinon gardez des fiches séparées. Ne comptez pas une copie certifiée, un index et sa reproduction comme trois preuves indépendantes. Les répétitions de fichiers identiques sont écartées par défaut. Vérifiez aussi les recadrages, copies et rééditions qui peuvent ne pas être détectés.
 

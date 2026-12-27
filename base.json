@@ -5,25 +5,92 @@
       "id": "P1",
       "nom": "Alba Nérivo",
       "prive": false,
-      "recit": "Une couturière à la gare ? Le journal évoque une femme de ce nom. Il reste à comparer les adresses.",
+      "recit": "Alba cousait près de la fenêtre, se souvient Léna. Une annonce attribue les rideaux de la gare à « A. Nérivo ». Est-ce bien elle ?",
       "sources": [
-        "S3"
-      ]
+        "S3",
+        "S16"
+      ],
+      "metier": "Couturière"
     },
     {
       "id": "P2",
       "nom": "Nilo Nérivo",
-      "prive": false
+      "prive": false,
+      "metier": "Relieur",
+      "recit": "Son atelier de reliure partageait l’adresse de la librairie de Maé, place des Tilleuls.",
+      "sources": [
+        "S13"
+      ]
     },
     {
       "id": "P3",
       "nom": "Maé Orvane",
-      "prive": false
+      "prive": false,
+      "metier": "Libraire",
+      "recit": "En 1894, l’annuaire situe sa librairie place des Tilleuls, à Riveclaire.",
+      "sources": [
+        "S13"
+      ]
     },
     {
       "id": "P4",
-      "nom": "Enfant à identifier",
+      "nom": "Elio Nérivo",
       "prive": true
+    },
+    {
+      "nom": "Lino Nérivo",
+      "id": "P5",
+      "prive": false
+    },
+    {
+      "nom": "Ava Calune",
+      "id": "P6",
+      "prive": false
+    },
+    {
+      "nom": "Sol Orvane",
+      "id": "P7",
+      "prive": false
+    },
+    {
+      "nom": "Inès Belrive",
+      "id": "P8",
+      "prive": false
+    },
+    {
+      "nom": "Milo Dorive",
+      "id": "P9",
+      "prive": false,
+      "metier": "Horloger",
+      "recit": "Milo réglait les pendules de la gare. Une commande de rideaux y apparaît l’année suivante.",
+      "sources": [
+        "S14"
+      ]
+    },
+    {
+      "nom": "Léna Dorive",
+      "id": "P10",
+      "prive": false,
+      "metier": "",
+      "recit": "Dans son cahier, Léna raconte les après-midi à l’atelier de sa mère.",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "nom": "Jonas Dorive",
+      "id": "P11",
+      "prive": false,
+      "metier": "",
+      "recit": "Petit, Jonas triait les boutons près de sa sœur Léna, selon le cahier de celle-ci.",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "nom": "Iris Nérivo",
+      "id": "P12",
+      "prive": false
     }
   ],
   "sources": [
@@ -44,7 +111,8 @@
         "P1",
         "P2",
         "P3"
-      ]
+      ],
+      "date": "1881-04-12"
     },
     {
       "id": "S2",
@@ -62,7 +130,8 @@
       "personnes": [
         "P2",
         "P3"
-      ]
+      ],
+      "date": "1878-05-04"
     },
     {
       "id": "S3",
@@ -77,7 +146,8 @@
       "lecture": "A. Nérivo livrera les rideaux de la gare.",
       "preuve": "Une initiale et un nom",
       "limite": "Identité à vérifier",
-      "personnes": []
+      "personnes": [],
+      "date": "1912-07-14"
     },
     {
       "id": "S4",
@@ -94,7 +164,240 @@
       "limite": "Cause inconnue",
       "personnes": [
         "P1"
-      ]
+      ],
+      "date": "1950-06-09"
+    },
+    {
+      "id": "S5",
+      "titre": "Simulation • Naissance de Nilo Nérivo",
+      "depot": "Archives imaginaires",
+      "cote": "EX 5",
+      "vue": "1",
+      "lieu": "Portelune",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Nilo Nérivo, enfant de Lino Nérivo et Ava Calune.",
+      "preuve": "Nilo Nérivo, enfant de Lino Nérivo et Ava Calune.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P2",
+        "P5",
+        "P6"
+      ],
+      "date": "1851-03-16"
+    },
+    {
+      "id": "S6",
+      "titre": "Simulation • Naissance de Maé Orvane",
+      "depot": "Archives imaginaires",
+      "cote": "EX 6",
+      "vue": "1",
+      "lieu": "Montelac",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Maé Orvane, enfant de Sol Orvane et Inès Belrive.",
+      "preuve": "Maé Orvane, enfant de Sol Orvane et Inès Belrive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P3",
+        "P7",
+        "P8"
+      ],
+      "date": "1856-08-03"
+    },
+    {
+      "id": "S7",
+      "titre": "Simulation • Naissance de Iris Nérivo",
+      "depot": "Archives imaginaires",
+      "cote": "EX 7",
+      "vue": "1",
+      "lieu": "Riveclaire",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Iris Nérivo, enfant de Nilo Nérivo et Maé Orvane.",
+      "preuve": "Iris Nérivo, enfant de Nilo Nérivo et Maé Orvane.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P12",
+        "P2",
+        "P3"
+      ],
+      "date": "1884-11-18"
+    },
+    {
+      "id": "S8",
+      "titre": "Simulation • Naissance de Léna Dorive",
+      "depot": "Archives imaginaires",
+      "cote": "EX 8",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Léna Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "preuve": "Léna Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P10",
+        "P1",
+        "P9"
+      ],
+      "date": "1907-01-21"
+    },
+    {
+      "id": "S9",
+      "titre": "Simulation • Naissance de Jonas Dorive",
+      "depot": "Archives imaginaires",
+      "cote": "EX 9",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Jonas Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "preuve": "Jonas Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P11",
+        "P1",
+        "P9"
+      ],
+      "date": "1911-04-09"
+    },
+    {
+      "id": "S10",
+      "titre": "Simulation • Mariage de Lino Nérivo et Ava Calune",
+      "depot": "Archives imaginaires",
+      "cote": "EX 10",
+      "vue": "1",
+      "lieu": "Portelune",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Mariage de Lino Nérivo et Ava Calune.",
+      "preuve": "Mariage de Lino Nérivo et Ava Calune.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P5",
+        "P6"
+      ],
+      "date": "1849-05-01"
+    },
+    {
+      "id": "S11",
+      "titre": "Simulation • Mariage de Sol Orvane et Inès Belrive",
+      "depot": "Archives imaginaires",
+      "cote": "EX 11",
+      "vue": "1",
+      "lieu": "Montelac",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Mariage de Sol Orvane et Inès Belrive.",
+      "preuve": "Mariage de Sol Orvane et Inès Belrive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P7",
+        "P8"
+      ],
+      "date": "1854-07-02"
+    },
+    {
+      "id": "S12",
+      "titre": "Simulation • Mariage de Alba Nérivo et Milo Dorive",
+      "depot": "Archives imaginaires",
+      "cote": "EX 12",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Mariage de Alba Nérivo et Milo Dorive.",
+      "preuve": "Mariage de Alba Nérivo et Milo Dorive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P1",
+        "P9"
+      ],
+      "date": "1905-10-04"
+    },
+    {
+      "id": "S13",
+      "titre": "Simulation • Annuaire des commerces",
+      "depot": "Archives imaginaires",
+      "cote": "EX 13",
+      "vue": "1",
+      "lieu": "Riveclaire",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "corroboration",
+      "lecture": "Nilo Nérivo, relieur et Maé Orvane, libraire, place des Tilleuls.",
+      "preuve": "Nilo Nérivo, relieur et Maé Orvane, libraire, place des Tilleuls.",
+      "limite": "Identité et contexte à recouper.",
+      "personnes": [
+        "P2",
+        "P3"
+      ],
+      "date": "1894"
+    },
+    {
+      "id": "S14",
+      "titre": "Simulation • À l’atelier",
+      "depot": "Archives imaginaires",
+      "cote": "EX 14",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "corroboration",
+      "lecture": "Milo Dorive, horloger, règle les pendules de la gare de Valbrume.",
+      "preuve": "Milo Dorive, horloger, règle les pendules de la gare de Valbrume.",
+      "limite": "Identité et contexte à recouper.",
+      "personnes": [
+        "P9"
+      ],
+      "date": "1911"
+    },
+    {
+      "id": "S15",
+      "titre": "Simulation • Liste des locataires",
+      "depot": "Archives imaginaires",
+      "cote": "EX 15",
+      "vue": "1",
+      "lieu": "Riveclaire",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "hypothese",
+      "lecture": "Elio Nérivo habite au-dessus de la librairie. Aucun lien indiqué.",
+      "preuve": "Elio Nérivo habite au-dessus de la librairie. Aucun lien indiqué.",
+      "limite": "Identité et contexte à recouper.",
+      "personnes": [
+        "P4"
+      ],
+      "date": "1908"
+    },
+    {
+      "id": "S16",
+      "titre": "Simulation • Le cahier de Léna",
+      "depot": "Archives imaginaires",
+      "cote": "EX 16",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "temoignage",
+      "lecture": "Léna se souvenait de sa mère cousant à la fenêtre et de son frère Jonas triant des boutons.",
+      "preuve": "Léna se souvenait de sa mère cousant à la fenêtre et de son frère Jonas triant des boutons.",
+      "limite": "Identité et contexte à recouper.",
+      "personnes": [
+        "P1",
+        "P10",
+        "P11"
+      ],
+      "date": "1937"
     }
   ],
   "liens": [
@@ -141,8 +444,166 @@
       "type": "parent",
       "confirme": false,
       "statut": "hypothese",
-      "motif": "Autre enfant à vérifier dans les tables.",
-      "sources": []
+      "motif": "Même adresse, aucune filiation explicite.",
+      "sources": [
+        "S15"
+      ]
+    },
+    {
+      "id": "L4",
+      "de": "P5",
+      "vers": "P2",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S5",
+      "sources": [
+        "S5"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L5",
+      "de": "P6",
+      "vers": "P2",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S5",
+      "sources": [
+        "S5"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L6",
+      "de": "P7",
+      "vers": "P3",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S6",
+      "sources": [
+        "S6"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L7",
+      "de": "P8",
+      "vers": "P3",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S6",
+      "sources": [
+        "S6"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L8",
+      "de": "P2",
+      "vers": "P12",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S7",
+      "sources": [
+        "S7"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L9",
+      "de": "P3",
+      "vers": "P12",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S7",
+      "sources": [
+        "S7"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L10",
+      "de": "P1",
+      "vers": "P10",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S8",
+      "sources": [
+        "S8"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L11",
+      "de": "P9",
+      "vers": "P10",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S8",
+      "sources": [
+        "S8"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L12",
+      "de": "P1",
+      "vers": "P11",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S9",
+      "sources": [
+        "S9"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L13",
+      "de": "P9",
+      "vers": "P11",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S9",
+      "sources": [
+        "S9"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L14",
+      "de": "P5",
+      "vers": "P6",
+      "type": "union",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S10",
+      "sources": [
+        "S10"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L15",
+      "de": "P7",
+      "vers": "P8",
+      "type": "union",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S11",
+      "sources": [
+        "S11"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L16",
+      "de": "P1",
+      "vers": "P9",
+      "type": "union",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S12",
+      "sources": [
+        "S12"
+      ],
+      "statut": "acte"
     }
   ],
   "faits": [
@@ -194,6 +655,137 @@
       "lieu": "Valbrume",
       "lat": 44,
       "lon": 3
+    },
+    {
+      "id": "F5",
+      "type": "naissance",
+      "date": "1851-03-16",
+      "personnes": [
+        "P2"
+      ],
+      "texte": "Nilo Nérivo, enfant de Lino Nérivo et Ava Calune.",
+      "lieu": "Portelune",
+      "lat": 42,
+      "lon": -3,
+      "sources": [
+        "S5"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F6",
+      "type": "naissance",
+      "date": "1856-08-03",
+      "personnes": [
+        "P3"
+      ],
+      "texte": "Maé Orvane, enfant de Sol Orvane et Inès Belrive.",
+      "lieu": "Montelac",
+      "lat": 46,
+      "lon": 0,
+      "sources": [
+        "S6"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F7",
+      "type": "naissance",
+      "date": "1884-11-18",
+      "personnes": [
+        "P12"
+      ],
+      "texte": "Iris Nérivo, enfant de Nilo Nérivo et Maé Orvane.",
+      "lieu": "Riveclaire",
+      "lat": 39,
+      "lon": -8,
+      "sources": [
+        "S7"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F8",
+      "type": "naissance",
+      "date": "1907-01-21",
+      "personnes": [
+        "P10"
+      ],
+      "texte": "Léna Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "lieu": "Valbrume",
+      "lat": 44,
+      "lon": 3,
+      "sources": [
+        "S8"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F9",
+      "type": "naissance",
+      "date": "1911-04-09",
+      "personnes": [
+        "P11"
+      ],
+      "texte": "Jonas Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "lieu": "Valbrume",
+      "lat": 44,
+      "lon": 3,
+      "sources": [
+        "S9"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F10",
+      "type": "mariage",
+      "date": "1849-05-01",
+      "personnes": [
+        "P5",
+        "P6"
+      ],
+      "texte": "Mariage de Lino Nérivo et Ava Calune.",
+      "lieu": "Portelune",
+      "lat": 42,
+      "lon": -3,
+      "sources": [
+        "S10"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F11",
+      "type": "mariage",
+      "date": "1854-07-02",
+      "personnes": [
+        "P7",
+        "P8"
+      ],
+      "texte": "Mariage de Sol Orvane et Inès Belrive.",
+      "lieu": "Montelac",
+      "lat": 46,
+      "lon": 0,
+      "sources": [
+        "S11"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F12",
+      "type": "mariage",
+      "date": "1905-10-04",
+      "personnes": [
+        "P1",
+        "P9"
+      ],
+      "texte": "Mariage de Alba Nérivo et Milo Dorive.",
+      "lieu": "Valbrume",
+      "lat": 44,
+      "lon": 3,
+      "sources": [
+        "S12"
+      ],
+      "statut": "acte"
     }
   ],
   "journal": [
@@ -208,6 +800,17 @@
       "personnes": [
         "P1"
       ]
+    },
+    {
+      "id": "J2",
+      "date": "2025-01-11",
+      "texte": "Le mariage de 1905 et les deux naissances situent le foyer à Valbrume. La commande de rideaux reste à attribuer.",
+      "sources": [
+        "S8",
+        "S9",
+        "S12",
+        "S3"
+      ]
     }
   ],
   "pistes": [
@@ -220,6 +823,28 @@
       ],
       "personnes": [
         "P1"
+      ]
+    },
+    {
+      "id": "R2",
+      "texte": "Elio était-il le frère d’Alba ?",
+      "suite": "Retrouver sa naissance pour vérifier sa filiation.",
+      "personnes": [
+        "P4"
+      ],
+      "sources": [
+        "S15"
+      ]
+    },
+    {
+      "id": "R3",
+      "texte": "Où Maé achetait-elle ses livres ?",
+      "suite": "Retrouver les factures de la librairie.",
+      "personnes": [
+        "P3"
+      ],
+      "sources": [
+        "S13"
       ]
     }
   ]

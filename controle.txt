@@ -1,2 +1,2 @@
 PRIVÉ. Les exports peuvent contenir des données sensibles.
-GEDCOM 7 partiel. Personnes privées exclues, références à relire avant partage. Rôles HUSB et WIFE purement techniques, aucun sexe déduit. Éléments non exportés ou partiels : L3, F1
+GEDCOM 7 partiel. Personnes privées exclues, références à relire avant partage. Rôles HUSB et WIFE purement techniques, aucun sexe déduit. Éléments non exportés ou partiels : L3, F1, F10, F11, F12

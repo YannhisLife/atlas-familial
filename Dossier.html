@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#282921;background:#f6f4ee;font:16px/1.53 system-ui;overflow-wrap:anywhere;--r:#a13e25;--v:#265842}header,main{max-width:1450px;margin:auto;padding:20px 4%}header{border-bottom:1px solid #d7d2c7}h1,h2,h3{font:normal 40px/1.12 Georgia,serif;margin:12px 0 18px}h2{font-size:30px}h3{font-size:23px}small,.sub{font-size:13px;color:#625b50}strong{color:var(--v)}button,input,select{font:inherit;color:inherit;max-width:100%;padding:10px 14px;border:1px solid #dbd5c9;background:#fffefa;border-radius:8px}button,a{cursor:pointer;color:var(--v)}button{white-space:normal;text-align:left}button:hover,button.on{color:white;background:var(--v)}input{flex:1;min-width:170px}nav,.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{margin:16px 0}nav button{background:transparent;border:none}article,.card,details{border:1px solid #dcd7ca;border-radius:12px;background:#fffefa;padding:18px;margin:12px 0;min-width:0}summary{cursor:pointer;color:var(--v)}p{white-space:pre-line;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px}.card{width:100%;display:block}.card em{display:block;font:normal 24px Georgia}.badge{display:inline-block;font-size:13px;color:#255b43;background:#ebf1e7;border-radius:4px;padding:4px 9px;margin:3px}.warn{color:#8f341f;background:#fbeee3}.maybe{border:2px dashed #b37a46}.portrait{float:right;width:88px;height:102px;object-fit:contain;margin:0 0 9px 14px}img{max-width:100%;max-height:58vh;object-fit:contain}textarea{width:100%;height:230px;font:inherit;padding:12px;background:#fffefa;border:1px solid #bbb}h1 i{color:var(--r)}.scroll{overflow:auto;max-height:72vh;border-radius:10px;background:#edeae2}.map{background:#e2ebea}.map path{fill:#fffdf6;stroke:#928e80;stroke-width:.35}.map circle{fill:#a53719;stroke:white;cursor:pointer}.treebox{position:relative;background:radial-gradient(#d5d0c8 1px,transparent 1px);background-size:18px 18px}.treebox button{width:222px;height:102px;position:absolute;overflow:auto;box-shadow:0 3px 8px #33251110}.treebox svg{position:absolute;inset:0}.story{font:21px/1.55 Georgia;border-left:3px solid var(--r);padding-left:15px}.sheet{max-width:920px;margin:auto}footer{text-align:center;margin:32px 0}a{word-break:break-word} @media(max-width:820px){.split{display:block}h1{font-size:32px}nav button{padding:9px}article{padding:14px}}@media print{body{background:white;font-size:11pt}nav,header .flex,footer,.noprint{display:none}article,details{break-inside:avoid}h2,h3{break-after:avoid}.split,.grid{display:block}main{padding:0}button{border:none;padding:0}img{max-height:230px}}
 </style>
-<body data-mode="print"><header><div class="flex"><small><a href="index.html">← Accueil</a>　 /　 DÉMONSTRATION</small><span style="flex:1"></span><button data-print>Imprimer le dossier</button></div><h1 id="title"></h1><div id="stats"></div><nav></nav><div class="flex" id="tools"><input type=search placeholder="Nom, commune, métier, référence…" aria-label="Rechercher"><select aria-label="Niveau de preuve"><option value="">Tous les statuts</option></select></div></header><main></main><footer><small>Ce dossier privé contient aussi les hypothèses et les données de travail</small></footer>
+<body data-mode="print"><header><div class="flex"><small><a href="Atlas.html">← Atlas fictif</a>　<a href="https://www.linkedin.com/in/yannmichiels/" target="_blank" rel="noopener noreferrer" style="color:#99402c;text-underline-offset:3px">Yannick Michiels · LinkedIn ↗</a></small><span style="flex:1"></span><button data-print>Imprimer le dossier</button></div><h1 id="title"></h1><div id="stats"></div><nav></nav><div class="flex" id="tools"><input type=search placeholder="Nom, commune, métier, référence…" aria-label="Rechercher"><select aria-label="Niveau de preuve"><option value="">Tous les statuts</option></select></div></header><main></main><footer><small>Ce dossier privé contient aussi les hypothèses et les données de travail</small></footer>
 <script type="application/json" id="base">{
   "titre": "Famille fictive • Tous les actes et lieux sont inventés",
   "personnes": [
@@ -10,25 +10,92 @@
       "id": "P1",
       "nom": "Alba Nérivo",
       "prive": false,
-      "recit": "Une couturière à la gare ? Le journal évoque une femme de ce nom. Il reste à comparer les adresses.",
+      "recit": "Alba cousait près de la fenêtre, se souvient Léna. Une annonce attribue les rideaux de la gare à « A. Nérivo ». Est-ce bien elle ?",
       "sources": [
-        "S3"
-      ]
+        "S3",
+        "S16"
+      ],
+      "metier": "Couturière"
     },
     {
       "id": "P2",
       "nom": "Nilo Nérivo",
-      "prive": false
+      "prive": false,
+      "metier": "Relieur",
+      "recit": "Son atelier de reliure partageait l’adresse de la librairie de Maé, place des Tilleuls.",
+      "sources": [
+        "S13"
+      ]
     },
     {
       "id": "P3",
       "nom": "Maé Orvane",
-      "prive": false
+      "prive": false,
+      "metier": "Libraire",
+      "recit": "En 1894, l’annuaire situe sa librairie place des Tilleuls, à Riveclaire.",
+      "sources": [
+        "S13"
+      ]
     },
     {
       "id": "P4",
-      "nom": "Enfant à identifier",
+      "nom": "Elio Nérivo",
       "prive": true
+    },
+    {
+      "nom": "Lino Nérivo",
+      "id": "P5",
+      "prive": false
+    },
+    {
+      "nom": "Ava Calune",
+      "id": "P6",
+      "prive": false
+    },
+    {
+      "nom": "Sol Orvane",
+      "id": "P7",
+      "prive": false
+    },
+    {
+      "nom": "Inès Belrive",
+      "id": "P8",
+      "prive": false
+    },
+    {
+      "nom": "Milo Dorive",
+      "id": "P9",
+      "prive": false,
+      "metier": "Horloger",
+      "recit": "Milo réglait les pendules de la gare. Une commande de rideaux y apparaît l’année suivante.",
+      "sources": [
+        "S14"
+      ]
+    },
+    {
+      "nom": "Léna Dorive",
+      "id": "P10",
+      "prive": false,
+      "metier": "",
+      "recit": "Dans son cahier, Léna raconte les après-midi à l’atelier de sa mère.",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "nom": "Jonas Dorive",
+      "id": "P11",
+      "prive": false,
+      "metier": "",
+      "recit": "Petit, Jonas triait les boutons près de sa sœur Léna, selon le cahier de celle-ci.",
+      "sources": [
+        "S16"
+      ]
+    },
+    {
+      "nom": "Iris Nérivo",
+      "id": "P12",
+      "prive": false
     }
   ],
   "sources": [
@@ -49,7 +116,8 @@
         "P1",
         "P2",
         "P3"
-      ]
+      ],
+      "date": "1881-04-12"
     },
     {
       "id": "S2",
@@ -67,7 +135,8 @@
       "personnes": [
         "P2",
         "P3"
-      ]
+      ],
+      "date": "1878-05-04"
     },
     {
       "id": "S3",
@@ -82,7 +151,8 @@
       "lecture": "A. Nérivo livrera les rideaux de la gare.",
       "preuve": "Une initiale et un nom",
       "limite": "Identité à vérifier",
-      "personnes": []
+      "personnes": [],
+      "date": "1912-07-14"
     },
     {
       "id": "S4",
@@ -99,7 +169,240 @@
       "limite": "Cause inconnue",
       "personnes": [
         "P1"
-      ]
+      ],
+      "date": "1950-06-09"
+    },
+    {
+      "id": "S5",
+      "titre": "Simulation • Naissance de Nilo Nérivo",
+      "depot": "Archives imaginaires",
+      "cote": "EX 5",
+      "vue": "1",
+      "lieu": "Portelune",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Nilo Nérivo, enfant de Lino Nérivo et Ava Calune.",
+      "preuve": "Nilo Nérivo, enfant de Lino Nérivo et Ava Calune.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P2",
+        "P5",
+        "P6"
+      ],
+      "date": "1851-03-16"
+    },
+    {
+      "id": "S6",
+      "titre": "Simulation • Naissance de Maé Orvane",
+      "depot": "Archives imaginaires",
+      "cote": "EX 6",
+      "vue": "1",
+      "lieu": "Montelac",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Maé Orvane, enfant de Sol Orvane et Inès Belrive.",
+      "preuve": "Maé Orvane, enfant de Sol Orvane et Inès Belrive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P3",
+        "P7",
+        "P8"
+      ],
+      "date": "1856-08-03"
+    },
+    {
+      "id": "S7",
+      "titre": "Simulation • Naissance de Iris Nérivo",
+      "depot": "Archives imaginaires",
+      "cote": "EX 7",
+      "vue": "1",
+      "lieu": "Riveclaire",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Iris Nérivo, enfant de Nilo Nérivo et Maé Orvane.",
+      "preuve": "Iris Nérivo, enfant de Nilo Nérivo et Maé Orvane.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P12",
+        "P2",
+        "P3"
+      ],
+      "date": "1884-11-18"
+    },
+    {
+      "id": "S8",
+      "titre": "Simulation • Naissance de Léna Dorive",
+      "depot": "Archives imaginaires",
+      "cote": "EX 8",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Léna Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "preuve": "Léna Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P10",
+        "P1",
+        "P9"
+      ],
+      "date": "1907-01-21"
+    },
+    {
+      "id": "S9",
+      "titre": "Simulation • Naissance de Jonas Dorive",
+      "depot": "Archives imaginaires",
+      "cote": "EX 9",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Jonas Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "preuve": "Jonas Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P11",
+        "P1",
+        "P9"
+      ],
+      "date": "1911-04-09"
+    },
+    {
+      "id": "S10",
+      "titre": "Simulation • Mariage de Lino Nérivo et Ava Calune",
+      "depot": "Archives imaginaires",
+      "cote": "EX 10",
+      "vue": "1",
+      "lieu": "Portelune",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Mariage de Lino Nérivo et Ava Calune.",
+      "preuve": "Mariage de Lino Nérivo et Ava Calune.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P5",
+        "P6"
+      ],
+      "date": "1849-05-01"
+    },
+    {
+      "id": "S11",
+      "titre": "Simulation • Mariage de Sol Orvane et Inès Belrive",
+      "depot": "Archives imaginaires",
+      "cote": "EX 11",
+      "vue": "1",
+      "lieu": "Montelac",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Mariage de Sol Orvane et Inès Belrive.",
+      "preuve": "Mariage de Sol Orvane et Inès Belrive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P7",
+        "P8"
+      ],
+      "date": "1854-07-02"
+    },
+    {
+      "id": "S12",
+      "titre": "Simulation • Mariage de Alba Nérivo et Milo Dorive",
+      "depot": "Archives imaginaires",
+      "cote": "EX 12",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "acte",
+      "lecture": "Mariage de Alba Nérivo et Milo Dorive.",
+      "preuve": "Mariage de Alba Nérivo et Milo Dorive.",
+      "limite": "Les autres membres du ménage ne sont pas recensés.",
+      "personnes": [
+        "P1",
+        "P9"
+      ],
+      "date": "1905-10-04"
+    },
+    {
+      "id": "S13",
+      "titre": "Simulation • Annuaire des commerces",
+      "depot": "Archives imaginaires",
+      "cote": "EX 13",
+      "vue": "1",
+      "lieu": "Riveclaire",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "corroboration",
+      "lecture": "Nilo Nérivo, relieur et Maé Orvane, libraire, place des Tilleuls.",
+      "preuve": "Nilo Nérivo, relieur et Maé Orvane, libraire, place des Tilleuls.",
+      "limite": "Identité et contexte à recouper.",
+      "personnes": [
+        "P2",
+        "P3"
+      ],
+      "date": "1894"
+    },
+    {
+      "id": "S14",
+      "titre": "Simulation • À l’atelier",
+      "depot": "Archives imaginaires",
+      "cote": "EX 14",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "corroboration",
+      "lecture": "Milo Dorive, horloger, règle les pendules de la gare de Valbrume.",
+      "preuve": "Milo Dorive, horloger, règle les pendules de la gare de Valbrume.",
+      "limite": "Identité et contexte à recouper.",
+      "personnes": [
+        "P9"
+      ],
+      "date": "1911"
+    },
+    {
+      "id": "S15",
+      "titre": "Simulation • Liste des locataires",
+      "depot": "Archives imaginaires",
+      "cote": "EX 15",
+      "vue": "1",
+      "lieu": "Riveclaire",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "hypothese",
+      "lecture": "Elio Nérivo habite au-dessus de la librairie. Aucun lien indiqué.",
+      "preuve": "Elio Nérivo habite au-dessus de la librairie. Aucun lien indiqué.",
+      "limite": "Identité et contexte à recouper.",
+      "personnes": [
+        "P4"
+      ],
+      "date": "1908"
+    },
+    {
+      "id": "S16",
+      "titre": "Simulation • Le cahier de Léna",
+      "depot": "Archives imaginaires",
+      "cote": "EX 16",
+      "vue": "1",
+      "lieu": "Valbrume",
+      "consultation": "2025-01-10",
+      "droits": "Exemple fictif uniquement",
+      "statut": "temoignage",
+      "lecture": "Léna se souvenait de sa mère cousant à la fenêtre et de son frère Jonas triant des boutons.",
+      "preuve": "Léna se souvenait de sa mère cousant à la fenêtre et de son frère Jonas triant des boutons.",
+      "limite": "Identité et contexte à recouper.",
+      "personnes": [
+        "P1",
+        "P10",
+        "P11"
+      ],
+      "date": "1937"
     }
   ],
   "liens": [
@@ -146,8 +449,166 @@
       "type": "parent",
       "confirme": false,
       "statut": "hypothese",
-      "motif": "Autre enfant à vérifier dans les tables.",
-      "sources": []
+      "motif": "Même adresse, aucune filiation explicite.",
+      "sources": [
+        "S15"
+      ]
+    },
+    {
+      "id": "L4",
+      "de": "P5",
+      "vers": "P2",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S5",
+      "sources": [
+        "S5"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L5",
+      "de": "P6",
+      "vers": "P2",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S5",
+      "sources": [
+        "S5"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L6",
+      "de": "P7",
+      "vers": "P3",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S6",
+      "sources": [
+        "S6"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L7",
+      "de": "P8",
+      "vers": "P3",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S6",
+      "sources": [
+        "S6"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L8",
+      "de": "P2",
+      "vers": "P12",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S7",
+      "sources": [
+        "S7"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L9",
+      "de": "P3",
+      "vers": "P12",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S7",
+      "sources": [
+        "S7"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L10",
+      "de": "P1",
+      "vers": "P10",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S8",
+      "sources": [
+        "S8"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L11",
+      "de": "P9",
+      "vers": "P10",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S8",
+      "sources": [
+        "S8"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L12",
+      "de": "P1",
+      "vers": "P11",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S9",
+      "sources": [
+        "S9"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L13",
+      "de": "P9",
+      "vers": "P11",
+      "type": "parent",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S9",
+      "sources": [
+        "S9"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L14",
+      "de": "P5",
+      "vers": "P6",
+      "type": "union",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S10",
+      "sources": [
+        "S10"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L15",
+      "de": "P7",
+      "vers": "P8",
+      "type": "union",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S11",
+      "sources": [
+        "S11"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "L16",
+      "de": "P1",
+      "vers": "P9",
+      "type": "union",
+      "confirme": true,
+      "motif": "Relation explicite dans la simulation S12",
+      "sources": [
+        "S12"
+      ],
+      "statut": "acte"
     }
   ],
   "faits": [
@@ -199,6 +660,137 @@
       "lieu": "Valbrume",
       "lat": 44,
       "lon": 3
+    },
+    {
+      "id": "F5",
+      "type": "naissance",
+      "date": "1851-03-16",
+      "personnes": [
+        "P2"
+      ],
+      "texte": "Nilo Nérivo, enfant de Lino Nérivo et Ava Calune.",
+      "lieu": "Portelune",
+      "lat": 42,
+      "lon": -3,
+      "sources": [
+        "S5"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F6",
+      "type": "naissance",
+      "date": "1856-08-03",
+      "personnes": [
+        "P3"
+      ],
+      "texte": "Maé Orvane, enfant de Sol Orvane et Inès Belrive.",
+      "lieu": "Montelac",
+      "lat": 46,
+      "lon": 0,
+      "sources": [
+        "S6"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F7",
+      "type": "naissance",
+      "date": "1884-11-18",
+      "personnes": [
+        "P12"
+      ],
+      "texte": "Iris Nérivo, enfant de Nilo Nérivo et Maé Orvane.",
+      "lieu": "Riveclaire",
+      "lat": 39,
+      "lon": -8,
+      "sources": [
+        "S7"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F8",
+      "type": "naissance",
+      "date": "1907-01-21",
+      "personnes": [
+        "P10"
+      ],
+      "texte": "Léna Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "lieu": "Valbrume",
+      "lat": 44,
+      "lon": 3,
+      "sources": [
+        "S8"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F9",
+      "type": "naissance",
+      "date": "1911-04-09",
+      "personnes": [
+        "P11"
+      ],
+      "texte": "Jonas Dorive, enfant de Alba Nérivo et Milo Dorive.",
+      "lieu": "Valbrume",
+      "lat": 44,
+      "lon": 3,
+      "sources": [
+        "S9"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F10",
+      "type": "mariage",
+      "date": "1849-05-01",
+      "personnes": [
+        "P5",
+        "P6"
+      ],
+      "texte": "Mariage de Lino Nérivo et Ava Calune.",
+      "lieu": "Portelune",
+      "lat": 42,
+      "lon": -3,
+      "sources": [
+        "S10"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F11",
+      "type": "mariage",
+      "date": "1854-07-02",
+      "personnes": [
+        "P7",
+        "P8"
+      ],
+      "texte": "Mariage de Sol Orvane et Inès Belrive.",
+      "lieu": "Montelac",
+      "lat": 46,
+      "lon": 0,
+      "sources": [
+        "S11"
+      ],
+      "statut": "acte"
+    },
+    {
+      "id": "F12",
+      "type": "mariage",
+      "date": "1905-10-04",
+      "personnes": [
+        "P1",
+        "P9"
+      ],
+      "texte": "Mariage de Alba Nérivo et Milo Dorive.",
+      "lieu": "Valbrume",
+      "lat": 44,
+      "lon": 3,
+      "sources": [
+        "S12"
+      ],
+      "statut": "acte"
     }
   ],
   "journal": [
@@ -213,6 +805,17 @@
       "personnes": [
         "P1"
       ]
+    },
+    {
+      "id": "J2",
+      "date": "2025-01-11",
+      "texte": "Le mariage de 1905 et les deux naissances situent le foyer à Valbrume. La commande de rideaux reste à attribuer.",
+      "sources": [
+        "S8",
+        "S9",
+        "S12",
+        "S3"
+      ]
     }
   ],
   "pistes": [
@@ -225,6 +828,28 @@
       ],
       "personnes": [
         "P1"
+      ]
+    },
+    {
+      "id": "R2",
+      "texte": "Elio était-il le frère d’Alba ?",
+      "suite": "Retrouver sa naissance pour vérifier sa filiation.",
+      "personnes": [
+        "P4"
+      ],
+      "sources": [
+        "S15"
+      ]
+    },
+    {
+      "id": "R3",
+      "texte": "Où Maé achetait-elle ses livres ?",
+      "suite": "Retrouver les factures de la librairie.",
+      "personnes": [
+        "P3"
+      ],
+      "sources": [
+        "S13"
       ]
     }
   ]

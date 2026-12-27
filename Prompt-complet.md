@@ -7,6 +7,8 @@ Par défaut, quel que soit le modèle, commence par la question en cours, le der
 Réutilise les transcriptions contrôlées. Cherche dans les index avant de charger une image, puis lis tout acte décisif, marges comprises. En cas de doute, grossis la zone, reviens au contexte et recoupe les identités. N’économise jamais une vérification nécessaire. Regroupe les questions et évite les recherches répétées. Conserve les détails et citations dans le dossier. En conversation, indique seulement les changements, les preuves, les réserves et la prochaine cote. Termine par une note de reprise courte avec identifiants, requêtes déjà tentées et résultats négatifs. Ne promets aucun coût fixe.
 
 
+Pour plusieurs actes, suis la section Recouper plusieurs actes. Distingue les pièces indépendantes des copies, compare les fiches et demande ma validation du lot.
+
 Pour un acte, suis la section Lecture assistée et rends des propositions JSON avec citations. Attends mon accord avant l’enregistrement.
 
 Pour contrôler un arbre, signale les incohérences et distingue les homonymes des ancêtres répétés. Propose les corrections avec leurs preuves et attends ma validation pour chaque changement.
@@ -26,7 +28,7 @@ Instructions du skill https://yannhislife.github.io/atlas-familial/SKILL.md
 Prompt complet https://yannhislife.github.io/atlas-familial/Prompt-complet.md
 Roue de démonstration https://yannhislife.github.io/atlas-familial/Atlas.html#roue
 
-Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V55 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
+Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V56 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
 
 # Enquête généalogique
 
@@ -226,7 +228,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V55
+## Tableau de bord familial V56
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -238,7 +240,7 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V55
+## Atelier local V56
 
 Pour débuter sans installation, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
@@ -287,3 +289,21 @@ Choisissez les fiches à créer ou à compléter. Sélectionnez séparément les
 Sur un Mac compatible sous macOS 26 avec le SDK macOS 26, Python 3 et les outils Swift correspondants, extrayez le kit complet et lancez Atlas-Mac.command. Apple Intelligence doit être disponible pour les propositions du modèle. La reconnaissance de texte repose sur Vision et PDFKit. Dans le skill extrait, la commande équivalente est python3 scripts/atelier.py /chemin/vers/Atlas.html depuis le dossier du skill. Le lanceur compile Lecture.swift dans un répertoire temporaire, ouvre l’atlas sur la boucle locale 127.0.0.1 au port 48555 et traite les pièces en mémoire sans service distant. Gardez le Terminal ouvert, puis arrêtez-le avec Ctrl+C. N’exposez jamais ce port au réseau.
 
 Cet atelier a son propre stockage de navigateur. Pour reprendre votre arbre, exportez d’abord votre JSON et votre carnet depuis l’ancienne version, puis importez les copies dans l’atelier local vierge. Le passage entre le fichier HTML et l’adresse locale ne synchronise pas les bases. Pour revenir en arrière, utilisez Sauvegardes puis Annuler le dernier changement ou récupérez la copie avant la dernière lecture validée. Conservez toujours les originaux et des sauvegardes séparées.
+
+## Recouper plusieurs actes
+
+Avant de commencer, conservez vos originaux, le JSON de l’arbre et le carnet séparé. Dans Gérer puis Lot d’actes, sélectionnez plusieurs fichiers. Préparez un fichier par acte. Les pages d’un même PDF sont lues ensemble. Séparez les actes d’un registre avant import, en conservant la pagination, les marges et la cote. Formats acceptés PNG, JPEG, WebP, PDF, TXT et JSON de propositions. Limites de 25 Mo par fichier, 75 Mo par lot, 30 pages par PDF et 2 Mo par JSON. Pour le modèle Apple, limitez chaque transcription à 5 500 caractères. Pour les gros dossiers, travaillez par petits groupes.
+
+Sur Mac, lancez Atlas-Mac.command depuis le kit extrait. Vision effectue une première lecture et une lecture renforcée en niveaux de gris avec contraste et netteté supplémentaires. Pour les PDF, la première peut utiliser le texte incorporé. Comparez les variantes à l’original. Conservez la graphie, les ratures et les mentions marginales. Notez [illisible] ou [lecture incertaine] au lieu de deviner. Les deux passes peuvent échouer. La seconde lecture ne constitue pas un second témoignage. Si l’écriture ancienne reste ambiguë, écartez l’acte ou saisissez la transcription corrigée. Confirmez la relecture des scans et manuscrits avant l’analyse. Évitez les fichiers contenant des données privées non nécessaires.
+
+L’atelier HTML seul accepte les originaux accompagnés d’une transcription ou d’un JSON par pièce selon la section Lecture assistée. Pour un assistant externe, demandez un fichier JSON distinct par acte, sans recopier l’arbre entier. Joignez le JSON au document concerné. N’envoyez que les extraits autorisés. Un JSON chargé seul ne contient pas la reproduction. Le mode « Recouper les textes et JSON » utilise des règles locales, sans IA intégrée.
+
+Le lanceur Mac analyse chaque texte retenu avec le modèle Apple disponible, sauf si un JSON est fourni. Le logiciel recherche les correspondances possibles, compare noms, dates de même nature, lieux, métiers et proches, puis soumet au modèle local les mentions candidates et les éléments utiles de l’arbre. Les alertes détaillées sont calculées sur les champs extraits. Les questions proposées par l’IA guident la relecture. Si cette comparaison IA échoue, l’atelier l’indique et conserve les comparaisons de champs disponibles. Des homonymes peuvent être suggérés et certaines variantes peuvent passer inaperçues.
+
+A désigne une pièce, F une fiche existante. Comparez les mentions A1, A2 et F avant de choisir la destination. Si deux mentions désignent bien la même personne, choisissez sa fiche dans le premier acte, ou créez une fiche privée. Dans les suivants, sélectionnez « Même fiche » avec le premier numéro. Sinon gardez des fiches séparées. Ne comptez pas une copie certifiée, un index et sa reproduction comme trois preuves indépendantes. Les répétitions de fichiers identiques sont écartées par défaut. Vérifiez aussi les recadrages, copies et rééditions qui peuvent ne pas être détectés.
+
+Sélectionnez les métiers, faits et liens à reprendre. Une divergence sur une date vérifiée doit rester dans les pistes. Évitez de remplacer un métier plus ancien si les deux activités ont pu se succéder. Comparez les extraits aux signatures, témoins, lieux de domicile et âges. En cas de doute, n’enregistrez pas l’hypothèse comme fait acquis. Examinez le bilan pièce par pièce. L’utilisateur valide une seule transaction pour le lot retenu. Vérifiez ensuite les notices, le journal et les liens, puis exportez une sauvegarde JSON. Sauvegardes permet d’annuler le dernier changement ou de télécharger la copie avant la dernière lecture validée.
+
+Prompt de comparaison
+
+Compare ces actes entre eux et avec les fiches fournies. Commence par lire chaque pièce séparément, marges comprises. Cite son identifiant et le passage exact pour chaque fait. Signale les mots illisibles, les copies et les divergences. Distingue date d’acte et date d’événement. Propose un rapprochement ou une correction seulement si les sources le permettent. Laisse les homonymes séparés en cas de doute. Résume les choix à valider sans rien enregistrer.

@@ -129,7 +129,7 @@ html[data-theme=dark]{color-scheme:dark;background:#171b1e;color:#f5efe5;--ink:#
 #editbox .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
 #editbox :is(p,h2,h3){margin:0;line-height:1.5}
 #editbox fieldset{border:1px solid var(--line);min-width:0;border-radius:10px}
-#editbox .stack{display:grid;min-width:0;gap:12px}#editbox .stack>*{min-width:0}#editbox fieldset label{margin-block:9px}#editbox summary{cursor:pointer;font-weight:600}#editbox li{margin-block:8px}#editbox fieldset p{font-size:14px;margin-bottom:8px}#editbox fieldset div{max-height:150px;overflow:auto}
+#editbox .stack{display:grid;min-width:0;gap:12px}#editbox .stack>*{min-width:0}#editbox fieldset label{margin-block:9px}#editbox .lotChoices>details{border-top:1px solid var(--line);margin:14px 0;padding-top:14px}#editbox .lotChoices summary{margin-bottom:10px}#editbox .lotView div{max-width:100%}#editbox summary{cursor:pointer;font-weight:600}#editbox li{margin-block:8px}#editbox fieldset p{font-size:14px;margin-bottom:8px}#editbox fieldset div{max-height:150px;overflow:auto}
 #editbox label[hidden]{display:none!important}
 #editbox [role=alert]{color:var(--terra)}
 #editbox>*{min-width:0;overflow-wrap:anywhere}
@@ -283,7 +283,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V55',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V56',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -994,8 +994,9 @@ function normalizeAct(obj,text){
  check(out.personnes.length,'Aucune personne reconnue. Relisez le texte ou importez les propositions JSON de votre assistant.')
  return out
 }
-function prepareAct(draft,proposals,form){
- const v=k=>String(form.get(k)||'').trim(),m=structuredClone(model),summary=[],alerts=[],ids=[],chosen=new Set(),sid=uid()
+function prepareAct(draft,proposals,form,staged=null){
+ const model=staged||original,first=!model.personnes.length
+ const v=k=>String(form.get(k)||'').trim(),m=staged||structuredClone(model),summary=[],alerts=[],ids=[],chosen=new Set(),sid=uid()
  let src={id:sid,titre:draft.titre,depot:draft.depot,cote:draft.cote,lieu:draft.lieu,vue:draft.vue,url:draft.url,consultation:today(),lecture:draft.texte,personnes:[],statut:'incertain',limite:'Transcription à contrôler sur la pièce originale.',preuve:'Lecture assistée · '+draft.method,droits:draft.droits}
  if(draft.media){
  m.media??={}
@@ -1034,7 +1035,7 @@ function prepareAct(draft,proposals,form){
  ids[i]=p.id;chosen.add(p.id);src.personnes.push(p.id);p.sources=auditJoin(p.sources,[sid])
  })
  check(chosen.size,'Choisissez au moins une fiche à créer ou à compléter.')
- if(!m.reference&&!model.personnes.length)m.reference=ids.find(Boolean)
+ if(!m.reference&&first)m.reference=ids.find(Boolean)
  proposals.faits.forEach((x,i)=>{
  if(!form.has('f'+i))return
  const people=[ids[x.i]],second=v('second'+i)
@@ -1081,12 +1082,64 @@ function prepareAct(draft,proposals,form){
  else{m.liens.push(l);summary.push('Lien hypothétique · '+title)}
  })
  validBase(m)
- let prior=new Set(inspectTree(model,false).map(r=>r.title+r.why))
+ let prior=new Set(inspectTree(original,false).map(r=>r.title+r.why))
  for(let r of inspectTree(m,false))if(['Liens','Dates'].includes(r.category)&&!prior.has(r.title+r.why))alerts.push(r.title+' · '+r.why)
- return {m,summary,alerts,sid,people:[...chosen]}
+ return {m,summary,alerts,sid,ids,people:[...chosen]}
 }
 
-function actDesk(){
+// Une mention par personne et par pièce, sans fusion implicite.
+function compareBatch(docs,tree){
+ const entries=[],groups=[],norm=s=>actFold(s).split(' ').sort().join(' ')
+ function add(key,origin,name,aliases,job,events,links,source){
+  let facts=events.map(e=>({type:e.type,date:e.date||e.periode||'',place:e.lieu||'',verified:e.statut==='acte'}))
+  let texts=facts.map(f=>[f.type,f.date,f.place].filter(Boolean).join(' '))
+  let label=[origin,name,job,...texts,...links].filter(Boolean).join(' · ')
+  entries.push({key,origin,name,names:[name,...aliases].map(norm).filter(Boolean),job,facts,links,source,label})
+ }
+ for(let d of docs)d.data.personnes.forEach((p,i)=>{
+ let kin=d.data.liens.filter(l=>l.i===i||l.j===i).map(l=>(l.type==='parent'&&i===l.i?'enfant':l.type)+' '+d.data.personnes[l.i===i?l.j:l.i].nom)
+ add('@'+d.no+'.'+i,'A'+d.no,p.nom,[],p.metier,d.data.faits.filter(f=>f.i===i||f.j===i),kin,d.no)
+ })
+ let treeIndex=describeTree(tree)
+ for(let [i,r] of treeIndex)add(i,'F '+i.slice(0,8),r.p.nom,[r.p.alias],r.p.metier,tree.faits.filter(f=>f.personnes.includes(i)),r.kin,0)
+ const seen=new Set()
+ for(let x of entries){
+ if(!x.source)continue
+ let possible=[]
+ for(let y of entries){
+ if(y.origin===x.origin||y.source&&y.source<x.source)continue
+ let same=x.names.some(n=>y.names.includes(n)),overlap=x.names[0]?.split(' ').filter(w=>w.length>2&&y.names[0]?.split(' ').includes(w)).length
+ let relative=x.links.some(l=>y.links.some(r=>norm(l)===norm(r)))
+ let date=x.facts.some(f=>f.date&&y.facts.some(h=>f.type===h.type&&f.date===h.date))
+ if(!(same||overlap>=2||overlap&&(relative||date)||relative&&date))continue
+ let yes=[],no=[]
+ if(same)yes.push('nom compatible')
+ if(relative)yes.push('proche commun')
+ if(!same)no.push('graphies ou identités différentes')
+ if(x.job&&y.job){if(norm(x.job)===norm(y.job))yes.push('métier commun');else no.push('métiers différents, possiblement successifs')}
+ for(let f of x.facts)for(let h of y.facts){
+ if(f.type===h.type){
+ if(f.date&&h.date){
+ if(f.date===h.date)yes.push(f.type+' · '+f.date)
+ else no.push(f.type+' · '+f.date+' / '+h.date)
+ }
+ if(f.place&&h.place&&norm(f.place)!==norm(h.place))no.push(f.type+' · '+f.place+' / '+h.place)
+ }else if(/^\d{4}-\d\d-\d\d$/.test(f.date)&&/^\d{4}-\d\d-\d\d$/.test(h.date)&&((f.type==='naissance'&&h.type==='décès'&&f.date>h.date)||(f.type==='décès'&&h.type==='naissance'&&f.date<h.date)))no.push('naissance après le décès')
+ }
+ const note=[...new Set(yes.concat(no))].join(' · ')
+ let suggest='Comparer les identités avant tout rattachement.'
+ if(same&&!no.length)suggest=y.source?'Si les actes concernent la même personne, choisir « Même fiche » dans A'+y.source+'.':'Vérifier la fiche '+y.origin+' avant de créer une autre personne.'
+ if(no.length)suggest='Conserver les versions distinctes tant que les pièces ne permettent pas de trancher.'
+ if(!y.source&&y.facts.some(h=>h.verified&&x.facts.some(f=>f.type===h.type&&f.date&&h.date&&f.date!==h.date)))suggest='Date vérifiée dans l’arbre. L’autre version sera consignée en piste si vous la retenez.'
+ else if(!y.source&&same&&!no.length&&x.job&&!y.job)suggest='Métier absent de la fiche. Vérifier « '+x.job+' » avant ajout.'
+ possible.push({x,y,note,warning:no.length>0,suggest})
+ }
+ if(possible.length)groups.push(...possible)
+ }
+ return {groups,entries}
+}
+
+function actDesk(lotMode=false){
  el('modal').close()
  box.onchange=null
  const token=document.querySelector('meta[name=atelier-local]')?.content
@@ -1108,7 +1161,7 @@ function actDesk(){
  let node=document.createElement('div');node.className='stack';node.innerHTML=s;return node
  }
  function show(node){render('');box.insertBefore(node,box.lastElementChild)}
- sourcePage=page('<p>'+(token?'Lecture locale sur ce Mac. Relisez la transcription, surtout les noms propres.':'Fichier autonome. Collez la transcription ou importez les propositions JSON de votre assistant. Pour lire directement une photo ou un PDF sur Mac, lancez Atlas-Mac.command depuis le kit.')+'</p><small>Après la lecture, comparez le texte au document avant de demander les propositions. Rien ne sera enregistré à cette étape.</small><label>Acte original · 25 Mo maximum<input id="actFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.txt"></label><div id="actView"></div><form id="actFields">'+input('titre','Titre de la pièce')+'<div class="pair">'+input('depot','Dépôt')+input('cote','Cote')+input('vue','Vue ou numéro')+input('lieu','Commune')+'</div>'+input('url','Adresse publique')+input('droits','Droits de réutilisation')+'<label>Transcription à relire<textarea name="texte" rows="7"></textarea></label><div class="wrap">'+(token?button('ai','Analyser sur ce Mac','primary'):'')+button('rules','Repères textuels en français')+button('example','Essai fictif')+'</div><details id="actOther"><summary>Avec ChatGPT, Claude ou Codex</summary><p>Le bouton copie uniquement les consignes. N’envoyez que les extraits que vous êtes autorisé à partager. Masquez les données sensibles.</p>'+button('copy','Copier les consignes')+'<label>Propositions JSON<textarea id="actJSON" rows="5"></textarea></label><input type="file" id="actImport" accept=".json">'+button('json','Lire les propositions')+'</details><p id="actProgress" aria-live="polite"></p></form>')
+ sourcePage=page('<p>'+(token?'Lecture locale sur ce Mac. Relisez la transcription, surtout les noms propres.':'Fichier autonome. Collez la transcription ou importez les propositions JSON de votre assistant. Pour lire directement une photo ou un PDF sur Mac, lancez Atlas-Mac.command depuis le kit.')+'</p><small>Après la lecture, comparez le texte au document avant de demander les propositions. Rien ne sera enregistré à cette étape.</small><label>Un ou plusieurs actes · 25 Mo par fichier<input id="actFile" multiple type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.txt"></label><div id="actView"></div><form id="actFields">'+input('titre','Titre de la pièce')+'<div class="pair">'+input('depot','Dépôt')+input('cote','Cote')+input('vue','Vue ou numéro')+input('lieu','Commune')+'</div>'+input('url','Adresse publique')+input('droits','Droits de réutilisation')+'<label>Transcription à relire<textarea name="texte" rows="7"></textarea></label><div class="wrap">'+(token?button('ai','Analyser sur ce Mac','primary'):'')+button('rules','Repères textuels en français')+button('example','Essai fictif')+'</div><details id="actOther"><summary>Avec ChatGPT, Claude ou Codex</summary><p>Le bouton copie uniquement les consignes. N’envoyez que les extraits que vous êtes autorisé à partager. Masquez les données sensibles.</p>'+button('copy','Copier les consignes')+'<label>Propositions JSON<textarea id="actJSON" rows="5"></textarea></label><input type="file" id="actImport" accept=".json">'+button('json','Lire les propositions')+'</details><p id="actProgress" aria-live="polite"></p></form>')
  show(sourcePage)
  let fields=el('actFields'),progress=el('actProgress'),field=k=>fields.elements.namedItem(k)
  fields.onsubmit=e=>e.preventDefault()
@@ -1135,6 +1188,7 @@ function actDesk(){
  createProposal()
  }
  el('actFile').onchange=async e=>{
+ if(e.target.files.length>1)return openBatch(Array.from(e.target.files))
  let file=e.target.files[0];if(!file)return
  try{
  busyState(true);let extn=ext(file.name)
@@ -1154,13 +1208,22 @@ function actDesk(){
  }
  el('actImport').onchange=async e=>{try{let f=e.target.files[0];if(f){check(f.size<2000000,'JSON trop volumineux');el('actJSON').value=await f.text()}}catch(err){fail(err)}}
  function createProposal(){
- let data=suggestions,ppl=Object.fromEntries(data.personnes.map((p,i)=>[i,p.nom+' ('+(i+1)+')']))
+ proposalPage=buildActForm(d,suggestions);show(proposalPage);form=el('actChoices')
+ }
+ function buildActForm(d,data,no=0,cross=null){
+ let ppl=Object.fromEntries(data.personnes.map((p,i)=>[i,p.nom+' ('+(i+1)+')']))
  let html='<p>'+esc(d.titre)+' · '+esc(d.method)+'</p><details><summary>Relire la transcription</summary><p class="pre">'+esc(d.texte)+'</p></details>'+data.warn.map(s=>'<p>'+esc(s)+'</p>').join('')+'<p>Seules les propositions choisies seront reprises. Comparez les homonymes et les extraits à l’original.</p><form id="actChoices">'
  const passage=x=>'<p>'+(!x.extrait||!actFold(d.texte).includes(actFold(x.extrait))?'⚠ Citation à vérifier · ':'')+esc(x.extrait||'Aucune citation')+'</p>'
  const rows=describeTree(model)
  data.personnes.forEach((p,i)=>{
  let keys=actFold(p.nom).split(' '),similar=[...rows.values()].filter(r=>r.names.some(n=>keys.every(word=>n.split(' ').includes(word))||keys.some(word=>word.length>2&&n.split(' ').includes(word))))
  let opts={'':'Ignorer','+':'Créer une fiche privée'}
+ if(no){
+ let key='@'+no+'.'+i
+ for(let g of cross.groups)if(g.x.key===key&&!g.y.source)opts[g.y.key]=rows.get(g.y.key).title
+ for(let g of cross.groups)if(g.y.key===key&&g.x.source)opts[g.x.key]='Même fiche · '+g.x.label
+ for(let r of cross.entries)if(r.source&&r.source<no)opts[r.key]='Même fiche · '+r.label
+ }
  for(let r of [...similar,...rows.values()])opts[r.p.id]=r.title
  html+='<fieldset><legend>Personne '+(i+1)+'</legend>'+input('n'+i,'Nom lu',p.nom)+passage(p)+(similar.length?'<p>Correspondances à vérifier · '+esc(similar.slice(0,5).map(r=>r.info).join(' / '))+'</p>':'')+select('p'+i,'Destination',opts,'')+'<p id="old'+i+'"></p>'+tick('rename'+i,'Corriger aussi le nom existant')+input('j'+i,'Métier lu',p.metier)+tick('job'+i,'Utiliser ce métier')+'</fieldset>'
  })
@@ -1170,11 +1233,14 @@ function actDesk(){
  data.liens.forEach((x,i)=>{
  html+='<fieldset><legend>Relation</legend>'+tick('l'+i,ppl[x.i]+' → '+ppl[x.j])+passage(x)+select('link'+i,'Nature',{parent:'Parent → enfant',union:'Union',fratrie:'Fratrie'},x.type)+select('from'+i,'De',ppl,x.i)+select('to'+i,'Vers',ppl,x.j)+'<div id="fix'+i+'"></div>'+'</fieldset>'
  })
- proposalPage=page(html+'<div class="wrap">'+button('source','Revoir la lecture')+button('preview','Examiner le bilan','primary')+'</div></form>')
- show(proposalPage);form=el('actChoices');form.onsubmit=e=>e.preventDefault()
+ let node=page(html+(no?'':'<div class="wrap">'+button('source','Revoir la lecture')+button('preview','Examiner le bilan','primary')+'</div>')+'</form>')
+ let form=node.querySelector('form')
+ if(no)for(let child of node.querySelectorAll('[id]'))child.id='batch'+no+child.id
+ const local=id=>node.querySelector('#'+(no?'batch'+no:'')+id)
+ form.onsubmit=e=>e.preventDefault()
  form.onchange=()=>{data.personnes.forEach((x,i)=>{
  let id=form.elements.namedItem('p'+i).value,p=person(id)
- el('old'+i).textContent=p?[p.nom,p.metier,...model.faits.filter(f=>f.personnes.includes(id)).map(auditEvent)].filter(Boolean).join(' · '):''
+ local('old'+i).textContent=p?[p.nom,p.metier,...model.faits.filter(f=>f.personnes.includes(id)).map(auditEvent)].filter(Boolean).join(' · '):''
  })
  data.liens.forEach((x,i)=>{
  const read=n=>form.elements.namedItem(n+i)?.value
@@ -1183,11 +1249,237 @@ function actDesk(){
  const existing=model.liens.filter(l=>same(l)||k==='parent'&&l.type==='parent'&&l.vers===b)
  let choices={'':'Ne retirer aucun lien'}
  for(let l of existing)if(!l.confirme&&l.statut!=='acte'&&!(same(l)&&k===l.type&&(k!=='parent'||l.de===a)))choices[l.id]='Mettre en réserve · '+labelOf(l)
- const dest=el('fix'+i)
+ const dest=local('fix'+i)
  dest.innerHTML=existing.map(l=>'<p>'+esc(labelOf(l)+' · '+statuses[l.statut]+' · '+l.motif)+'</p>').join('')+(Object.keys(choices).length>1?select('prior'+i,'Correction éventuelle',choices,old||''):'')
  })
  }
+ return node
  }
+function openBatch(initial=[]){
+ let docs=[],live=true,pending=false,screen,review,finalState,links,mode
+ const urls=[],title='<div class="split"><h2>Recouper des actes</h2>'+b('exit','Annuler')+'</div>'
+ function b(k,label,primary=false){return '<button type="button" class="'+(primary?'primary':'border')+'" data-lot="'+k+'">'+esc(label)+'</button>'}
+ const display=node=>{if(!live)return;box.innerHTML=title+'<p class="lotStatus" aria-live="polite"></p><p role="alert"></p>';box.insertBefore(node,box.lastElementChild);box.scrollTop=0}
+ const status=s=>{if(live)box.querySelector('.lotStatus').textContent=s}
+ const close=()=>{live=false;urls.forEach(u=>URL.revokeObjectURL(u));box.onclose=null}
+ box.onclose=close
+ const work=async callback=>{
+ if(pending)return
+ pending=true
+ let node=box.querySelector('.stack')
+ if(node)node.inert=true
+ try{box.querySelector('[role=alert]').textContent='';await callback()}
+ catch(e){if(live){status('');fail(e)}}
+ finally{if(node)node.inert=false;pending=false}
+ }
+ function start(){
+ screen=page('<p>Un fichier par acte. Les pages d’un PDF forment une seule pièce. Choisissez des photos, PDF, textes ou propositions JSON. Limites de 25 Mo par fichier et 75 Mo par lot.</p><label>Ajouter des actes<input id="batchFiles" type="file" multiple accept=".txt,.json,.jpg,.jpeg,.png,.webp,.pdf"></label><div class="wrap">'+b('demo','Essai fictif')+b('prompt','Copier les consignes IA')+'</div><small>'+(token?'Vision lit les images sur ce Mac. Pour les manuscrits, comparez les deux lectures et corrigez les passages incertains.':'Dans le HTML seul, ajoutez une transcription ou les propositions JSON de votre assistant à chaque image. La lecture automatique des images nécessite le lanceur Mac.')+'</small><div class="stack" id="batchDocs"></div><div class="wrap">'+(token?b('analyse','Analyser et recouper sur ce Mac',true):'')+b('rules','Recouper les textes et JSON',!token)+'</div>')
+ display(screen)
+ el('batchFiles').onchange=e=>{let files=Array.from(e.target.files);e.target.value='';work(()=>loadFiles(files))}
+ }
+ const content=(node,k)=>node.elements.namedItem(k)
+ const val=(node,k)=>content(node,k).value.trim()
+ function append(file,idx){
+ let form=document.createElement('form');form.onsubmit=e=>e.preventDefault()
+ form.innerHTML='<details open><summary>A'+idx+' · '+esc(file.name)+'</summary>'+input('titre','Titre',file.name)+'<div class="pair">'+input('cote','Cote')+input('vue','Vue ou acte')+input('depot','Dépôt')+input('lieu','Commune')+'</div>'+input('url','Adresse publique')+input('droits','Droits')+'<div class="lotView"></div><p class="lotRead"></p><div class="variant"></div><label>Transcription retenue<textarea name="texte" rows="5"></textarea></label>'+tick('ink','Manuscrit ou lecture incertaine')+tick('read','J’ai relu cette transcription sur la pièce')+'<details><summary>Propositions JSON pour cet acte</summary><textarea name="json" rows="5" aria-label="JSON"></textarea><input type="file" accept=".json" aria-label="Charger un JSON"></details>'+tick('skip','Écarter cet acte du lot')+'</details>'
+ let d={file,form,no:idx,ext:ext(file.name)}
+ form.oninput=e=>{if(['texte','ink','json'].includes(e.target.name))content(form,'read').checked=false}
+ form.querySelector('[type=file]').onchange=async e=>{
+ try{let f=e.target.files[0];if(!f)return;check(f.size<=2000000,'JSON trop volumineux');let raw=await f.text(),j=JSON.parse(raw);content(form,'json').value=raw;if(!val(form,'texte')&&typeof j.texte==='string')content(form,'texte').value=j.texte;content(form,'read').checked=false}
+ catch{fail(Error('JSON illisible ou trop volumineux.'))}}
+ form.querySelector('[name=skip]').onchange=e=>{form.querySelector('summary').textContent='A'+idx+' · '+file.name+(e.target.checked?' · écarté':'')}
+ docs.push(d);el('batchDocs').append(form)
+ return d
+ }
+ async function loadFiles(files){
+ check(files.length,'Choisissez au moins un acte.')
+ check(docs.reduce((s,d)=>s+d.file.size,0)+files.reduce((s,f)=>s+f.size,0)<=75000000,'Lot trop lourd. Répartissez les pièces en plusieurs lots.')
+ for(let file of files){
+ if(!live)return
+ let idx=docs.length+1,d=append(file,idx),f=d.form,info=f.querySelector('.lotRead')
+ status('Lecture de A'+idx+' · '+file.name)
+ try{
+ check(file.size>0&&file.size<=25000000&&['jpg','jpeg','png','webp','txt','json','pdf'].includes(d.ext),'Format non reconnu, fichier vide ou trop lourd.')
+ let data=new Uint8Array(await file.arrayBuffer())
+ if(d.ext==='json'){
+ check(file.size<=2000000,'JSON trop volumineux')
+ let raw=decoder.decode(data),obj=JSON.parse(raw)
+ content(f,'json').value=raw;content(f,'texte').value=typeof obj.texte==='string'?obj.texte:''
+ info.textContent='Propositions externes sans pièce originale.';continue
+ }
+ d.media=to64(data)
+ let same=docs.find(q=>q!==d&&q.media===d.media)
+ if(same){content(f,'skip').checked=true;info.textContent='Copie exacte de A'+same.no+' · écartée. Elle ne constitue pas une confirmation indépendante.'}
+ if(d.ext==='txt')content(f,'texte').value=decoder.decode(data)
+ else{
+ let url=URL.createObjectURL(new Blob([data],{type:mime[d.ext]}));urls.push(url)
+ f.querySelector('.lotView').innerHTML='<a href="'+esc(url)+'" target="_blank" rel="noopener">Ouvrir la pièce pour la lire</a>'+(d.ext==='pdf'?'':'<details><summary>Agrandir l’image</summary><div style="max-height:45vh;overflow:auto"><img style="max-width:none" src="'+esc(url)+'" alt="Acte"></div></details>')
+ content(f,'ink').checked=true
+ if(token&&!same){
+ let method=d.ext==='pdf'?'pdf':'image'
+ try{content(f,'texte').value=(await localRead(method,file)).texte}catch{info.textContent='Première lecture impossible. '}
+ if(!live)return
+ try{
+ let alt=(await localRead('manuscrit'+method,file)).texte
+ if(alt.trim()&&alt.trim()!==val(f,'texte')){
+ f.querySelector('.variant').innerHTML='<details open><summary>Lecture renforcée · à comparer</summary><p class="pre">'+esc(alt)+'</p>'+b('use'+idx,'Reprendre cette lecture')+'</details>'
+ d.alt=alt
+ }else info.textContent+='Pas de variante lisible supplémentaire.'
+ }catch{info.textContent+=' Lecture renforcée indisponible.'}
+ }
+ }
+ }catch(err){info.textContent=err.message;if(!d.media){d.invalid=true;content(f,'skip').checked=true}}
+ }
+ status('Pièces chargées ('+docs.length+'). Vérifiez les lectures avant de poursuivre.')
+ }
+ function active(){return docs.filter(d=>!content(d.form,'skip').checked)}
+ async function compare(k){
+ mode=k
+ let batch=active()
+ check(batch.length,'Ajoutez un acte ou réactivez une pièce.')
+ let errors=[]
+ for(let d of batch){
+ let f=d.form
+ if(d.invalid)errors.push('A'+d.no+' · Écartez le fichier inutilisable.')
+ else if(!val(f,'titre')||!val(f,'texte'))errors.push('A'+d.no+' · Titre et transcription requis.')
+ else if(content(f,'ink').checked&&!content(f,'read').checked)errors.push('A'+d.no+' · Confirmez votre relecture du manuscrit ou du scan.')
+ }
+ check(!errors.length,errors.join(' / '))
+ for(let d of batch){
+ if(!live)return
+ let f=d.form
+ try{
+ check(!d.invalid,'Fichier inutilisable. Écartez cette pièce.')
+ for(let key of ['titre','texte','depot','cote','vue','lieu','url','droits'])d[key]=val(f,key)
+ check(d.titre&&d.texte,'Titre et transcription requis.')
+ d.ink=content(f,'ink').checked
+ check(!d.ink||content(f,'read').checked,'Confirmez votre relecture du manuscrit ou du scan.')
+ check(!batch.some(x=>x.no<d.no&&d.media&&x.media===d.media),'Cette pièce est déjà dans le lot.')
+ status('Analyse de A'+d.no+' · '+d.titre)
+ let json=val(f,'json'),raw
+ d.method=json?'Propositions JSON':k==='analyse'?'IA Apple locale':'Repères textuels'
+ if(d.ink)d.method+=' · lecture incertaine relue'
+ let key=JSON.stringify([d.texte,json,k])
+ if(d.last!==key){
+ if(json)raw=JSON.parse(json)
+ else if(k==='analyse'){check(d.texte.length<=5500,'Limitez la transcription à 5 500 caractères.');raw=await localRead('analyse',d.texte)}
+ else raw=actRules(d.texte.replace(/,\s*\n(?=(?:fille|fils)\s)/gi,', '))
+ let repeated=0
+ if(k==='analyse'&&!json&&Array.isArray(raw.personnes)){
+ let seen=new Set()
+ raw.personnes=raw.personnes.filter(p=>{
+ let name=actFold(p.nom),signature=JSON.stringify([p.nom,p.metier,p.extrait])
+ if(name&&seen.has(signature)&&actFold(d.texte).split(name).length===2){repeated++;return false}
+ seen.add(signature);return true
+ })
+ }
+ d.data=normalizeAct(raw,d.texte)
+ if(repeated)d.data.warn.push('Propositions strictement identiques regroupées pour une mention unique · '+repeated)
+ if(!json&&k==='analyse'){
+ let parsed=actRules(d.texte.replace(/,\s*\n(?=(?:fille|fils)\s)/gi,', '))
+ for(let f of parsed.faits){
+ let matches=d.data.personnes.map((p,i)=>actFold(p.nom)===actFold(f.personne)?i:-1).filter(i=>i>=0)
+ if(matches.length!==1)continue
+ let i=matches[0],date=actDate(f.date)
+ if(!d.data.faits.some(x=>x.i===i&&x.type===f.type&&x.date===date)){
+ d.data.faits.push({i,j:-1,type:f.type,date,lieu:f.lieu,extrait:f.extrait})
+ d.data.warn.push('Date repérée dans le texte en complément de l’IA · '+f.personne+' · '+date+' · à contrôler')
+ }
+ }
+ }
+ d.last=key
+ }
+ }catch(err){errors.push('A'+d.no+' · '+err.message)}
+ }
+ check(!errors.length,errors.join(' / ')+' · Corrigez ou écartez les pièces signalées.')
+ if(!live)return
+ links=compareBatch(batch,model)
+ let advice=[],unavailable=0
+ if(k==='analyse'&&links.groups.length){
+ 
+ let tasks=[],chunk=[]
+ for(let g of links.groups){
+ let add=[...new Set([...chunk,g.x.label.slice(0,1000),g.y.label.slice(0,1000)])]
+ if(add.join('\n').length>3600){tasks.push(chunk);chunk=[g.x.label.slice(0,1000),g.y.label.slice(0,1000)]}else chunk=add
+ }
+ if(chunk.length)tasks.push(chunk)
+ for(let [i,lines] of tasks.entries()){
+ if(!live)return
+ status('Recoupement local · '+(i+1)+' sur '+tasks.length)
+ try{let note=await localRead('comparer',lines.join('\n'));if(note.controle)advice.push([[...new Set(lines.map(s=>s.split(' · ')[0]))].join(', '),note.controle])}catch{unavailable++}
+ }
+ }
+ if(!live)return
+ let report=links.groups.map(g=>'<fieldset><legend>'+esc(g.warning?'Écart à examiner':'Concordance possible')+'</legend><p>'+esc(g.x.label)+'</p><p>'+esc(g.y.label)+'</p><strong>'+esc(g.note)+'</strong><p>'+esc(g.suggest)+'</p></fieldset>').join('')
+ review=page('<h3>Comparaison des mentions</h3><p>A désigne une pièce, F une fiche de votre arbre. Aucun nom identique ne suffit à confirmer une identité. Vérifiez aussi si les actes se recopient.</p>'+(report||'<p>Aucune correspondance évidente. Vérifiez les variantes de noms.</p>')+advice.map(([keys,t])=>'<p><strong>Question de l’IA à vérifier · '+esc(keys)+'</strong><br>'+esc(t)+'</p>').join('')+(unavailable?'<p>Comparaison IA indisponible pour '+unavailable+' groupe(s). Le relevé des écarts reste disponible.</p>':'')+'<p>Pour réunir deux mentions, sélectionnez d’abord une destination dans la première pièce, puis « Même fiche » dans les suivantes. Laissez les propositions incertaines sur « Ignorer ».</p><div class="lotChoices"></div><div class="wrap">'+b('sources','Revoir les transcriptions')+b('plan','Examiner le lot',true)+'</div>')
+ for(let d of batch){
+ let choices=buildActForm(d,d.data,d.no,links)
+ d.choices=choices.querySelector('form')
+ let section=document.createElement('details');section.open=true
+ section.innerHTML='<summary>A'+d.no+' · '+esc(d.titre)+'</summary>'
+ section.append(choices);review.querySelector('.lotChoices').append(section)
+ }
+ display(review)
+ }
+ function preview(){
+ const tree=structuredClone(model),mapping=new Map(),parts=[],people=new Set(),skipped=[],requests=new Map()
+ for(let d of active()){
+ let f=new FormData(d.choices)
+ try{
+ let count=0
+ d.data.personnes.forEach((p,i)=>{
+ let id=f.get('p'+i)
+ if(!id)return
+ if(id.startsWith('@')){check(mapping.has(id),'Sélectionnez la fiche de la pièce précédente avant de la réutiliser.');f.set('p'+i,mapping.get(id))}
+ count++
+ })
+ if(!count){check(![...f.keys()].some(n=>/^(?:l|f|rename|job)\d+$/.test(n)),'Sélectionnez les personnes associées.');skipped.push('A'+d.no);continue}
+ let plan=prepareAct(d,d.data,f,tree)
+ plan.ids.forEach((id,i)=>{
+ mapping.set('@'+d.no+'.'+i,id);people.add(id)
+ for(let [field,label] of [['job','métier'],['rename','nom']])if(f.has(field+i)){
+ let value=f.get((field==='job'?'j':'n')+i),key=field+id
+ check(!requests.has(key)||requests.get(key)===value,'Deux corrections du '+label+' pour la même personne. N’en retenez qu’une.')
+ requests.set(key,value)
+ }
+ })
+ parts.push({d,plan})
+ }catch(err){throw Error('A'+d.no+' · '+err.message)}
+ }
+ check(parts.length,'Choisissez au moins une fiche dans les actes à retenir.')
+ for(let d of docs)if(content(d.form,'skip').checked)skipped.push('A'+d.no)
+ validBase(tree)
+ let summary=parts.map(({d,plan})=>['A'+d.no+' · '+d.titre,...plan.summary,...plan.alerts].join('\n')).join('\n\n')
+ let label='Lot · '+parts.length+' pièce(s) · '+people.size+' personne(s) concernée(s)'
+ let skippedText=skipped.length?'Écartés · '+skipped.join(', '):''
+ finalState={tree,log:[label,skippedText,summary].filter(Boolean).join('\n'),focus:[...people][0]}
+ display(page('<h3>'+esc(label)+'</h3><p>'+esc(skippedText)+'</p>'+parts.map(({d,plan})=>'<fieldset><legend>A'+d.no+' · '+esc(d.titre)+'</legend><p>'+esc(d.method)+'</p><ul>'+plan.summary.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+plan.alerts.map(x=>'<p><strong>À vérifier</strong> · '+esc(x)+'</p>').join('')+'</fieldset>').join('')+'<p>Une seule sauvegarde pour tout le lot. Nouveaux faits et liens à vérifier. Les originaux joints restent associés aux notices.</p>'+tick('lotOK','J’ai vérifié le lot et les corrections retenues.')+'<div class="wrap">'+b('back','Revoir les choix')+b('backup','Sauvegarder avant ajout')+b('save','Enregistrer le lot',true)+'</div>'))
+ }
+ box.onclick=e=>{
+ let k=e.target.dataset.lot
+ if(!k)return
+ if(k==='exit'){if(!box.querySelector('[data-lot=save]')||!pending){close();box.close();box.replaceChildren()}return}
+ work(async()=>{
+ if(k==='demo')await loadFiles(['Le 12 mars 1890 à Namur est née Alice Martin, fille de Jules Martin, menuisier, et de Marie Denis, couturière.','Alice Martin, née le 12 mars 1891 à Namur.'].map((s,i)=>new File([s],'Exemple fictif '+(i+1)+'.txt',{type:'text/plain'})))
+ if(k==='prompt'){await navigator.clipboard.writeText(actPrompt);status('Consignes copiées. Utilisez un JSON par acte.')}
+ if(k.startsWith('use')){let d=docs[Number(k.slice(3))-1];content(d.form,'texte').value=d.alt;content(d.form,'read').checked=false}
+ if(['analyse','rules'].includes(k))await compare(k)
+ if(k==='sources')display(screen)
+ if(k==='plan')preview()
+ if(k==='back')display(review)
+ if(k==='backup')backupJSON(model)
+ if(k==='save'){
+ check(box.querySelector('[name=lotOK]')?.checked,'Confirmez la vérification du lot.')
+ check(db,'Le stockage local est requis.')
+ await commit(finalState.tree,finalState.log,finalState.focus,false,'act')
+ }
+ })
+ }
+ start()
+ if(initial.length)work(()=>loadFiles(initial))
+}
+
+ if(lotMode)return openBatch()
  box.onclick=async e=>{
  let k=e.target.dataset.read;if(!k)return
  if(k==='close'){box.close();box.replaceChildren();return}
@@ -1221,11 +1513,12 @@ function actDesk(){
  }
 }
 
-const box=el('editbox'),kinds={personnes:'Personnes',liens:'Liens',sources:'Documents',faits:'Événements',act:'Lire un acte',audit:'Contrôle',io:'Sauvegardes'}
+const box=el('editbox'),kinds={personnes:'Personnes',liens:'Liens',sources:'Documents',faits:'Événements',act:'Lire un acte',lots:'Lot d’actes',audit:'Contrôle',io:'Sauvegardes'}
 const manageBtn=(k,v,c='border')=>'<button type="button" class="'+c+'" data-edit="'+k+'">'+esc(v)+'</button>'
 const labelOf=x=>x.nom||x.titre||(x.de?person(x.de).nom+' · '+x.type+' → '+person(x.vers).nom:x.type+' · '+(x.date||x.periode||'')+' '+x.texte+' · '+x.personnes.map(i=>person(i).nom).join(', '))
 const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('')
 function editMode(key){
+ if(key==='lots')return actDesk(true)
  if(key==='act')return actDesk()
  if(key==='audit'){el('modal').close();return showAudit()}
  box.onchange=null
@@ -1306,7 +1599,7 @@ function editMode(key){
 document.addEventListener('click',e=>{let b=e.target.closest('[data-edit]');if(b){e.preventDefault();editMode(b.dataset.edit)}})
 if(!model.personnes.length){
  el('nom').textContent=model.titre
- document.querySelector('main').innerHTML='<div id="welcome"><h1>'+esc(model.titre)+'</h1><p>Commencez par une personne dont vous connaissez l’histoire.</p><div class="wrap">'+manageBtn('personnes','Ajouter une personne','primary')+manageBtn('io','Importer un arbre')+manageBtn('act','Lire un acte')+'</div><p>Gardez votre sauvegarde JSON dans un dossier privé.</p><a href="https://www.linkedin.com/in/yannmichiels/" rel="noreferrer">Yannick Michiels</a></div>'
+ document.querySelector('main').innerHTML='<div id="welcome"><h1>'+esc(model.titre)+'</h1><p>Commencez par une personne dont vous connaissez l’histoire.</p><div class="wrap">'+manageBtn('personnes','Ajouter une personne','primary')+manageBtn('io','Importer un arbre')+manageBtn('act','Lire un acte')+manageBtn('lots','Lot d’actes')+'</div><p>Gardez votre sauvegarde JSON dans un dossier privé.</p><a href="https://www.linkedin.com/in/yannmichiels/" rel="noreferrer">Yannick Michiels</a></div>'
  for(let b of document.querySelectorAll('header [data-act]'))b.remove()
  return
 }

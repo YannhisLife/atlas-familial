@@ -1,6 +1,6 @@
 Accompagne-moi dans mon enquête généalogique et construis avec moi mon atlas familial.
 
-Prépare mes modifications dans le brouillon V59 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
+Propose le kit Mac et Windows avec les sauvegardes sur disque. Identifie le dossier Mon-atlas déjà utilisé avant toute mise à jour. Prépare mes modifications dans le brouillon V60 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
 
 ## Économiser le contexte sans perdre les preuves
 
@@ -30,7 +30,7 @@ Instructions du skill https://yannhislife.github.io/atlas-familial/SKILL.md
 Prompt complet https://yannhislife.github.io/atlas-familial/Prompt-complet.md
 Roue de démonstration https://yannhislife.github.io/atlas-familial/Atlas.html#roue
 
-Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V59 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
+Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V60 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
 
 # Enquête généalogique
 
@@ -230,7 +230,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V59
+## Tableau de bord familial V60
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -242,9 +242,23 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V59
+## Atelier local V60
 
-Pour débuter sans installation, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
+Pour commencer avec le stockage navigateur, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
+
+## Sauvegarder sur disque avec Windows ou macOS
+
+Extrayez tout le kit dans un dossier privé où vous pouvez écrire, hors d’un dossier synchronisé si vous souhaitez tout garder sur votre ordinateur. Python 3.9 ou plus récent est nécessaire. Le moteur utilise uniquement sa bibliothèque standard.
+
+Sur Windows, ouvrez Atlas-Windows.cmd. Le lanceur cherche py puis python. Sur Mac, ouvrez Atlas-Mac.command. Si besoin, ouvrez un terminal dans le dossier du kit et utilisez python3 -I -B -X utf8 atelier.py sur Mac ou py -3 -I -B -X utf8 atelier.py sur Windows. Pour un projet produit par le skill, utilisez les lanceurs qui accompagnent son Atlas.html. Ne lancez que des fichiers de confiance.
+
+Gardez le terminal ouvert. L’application s’ouvre dans le navigateur à une adresse temporaire sur 127.0.0.1. Ne partagez pas cette adresse. Vérifiez la mention « Sur disque ». Fermez avec Ctrl+C dans le terminal après la fin des enregistrements. Pour rouvrir votre famille, utilisez le même lanceur dans le même dossier.
+
+Le dossier Mon-atlas apparaît à côté du lanceur. Etat.json conserve le projet de travail, la référence et les pièces intégrées. Avant chaque modification, le logiciel écrit puis vérifie une copie datée dans Mon-atlas/Historique. Dans Historique, Sauvegarder maintenant permet aussi de créer une copie à la demande. Les sauvegardes ne sont pas purgées automatiquement. Surveillez l’espace disponible. Si la copie échoue, l’écriture est bloquée. Les fichiers sont privés, mais non chiffrés par l’application.
+
+Conservez régulièrement le dossier Mon-atlas entier et les originaux séparés sur un autre disque. Pour transférer l’arbre ou changer de version, arrêtez les deux lanceurs, gardez une copie intacte et copiez Mon-atlas à côté du nouveau lanceur, sans écraser un dossier existant. En dernier recours, si Etat.json devient illisible, arrêtez le lanceur, dupliquez le dossier complet, puis travaillez dans la copie. Renommez Etat.json abîmé et copiez une version intacte de l’historique sous le nom Etat.json. Ne modifiez pas ces fichiers à la main.
+
+Pour reprendre un ancien arbre dans le lanceur, ouvrez d’abord l’ancienne version dans le navigateur habituel. Exportez le JSON de travail et le carnet séparé si nécessaire. Pour conserver aussi une référence distincte, exportez-la puis importez-la en premier dans le dossier neuf et validez-la. Importez ensuite le brouillon. Relisez le bilan avant toute synchronisation. Ne confondez pas la sauvegarde JSON exportée et le fichier interne Etat.json.
 
 ## Synchroniser après relecture
 
@@ -252,7 +266,7 @@ Enregistrer prépare un brouillon. Une copie automatique conserve le brouillon p
 
 Ouvrez Synchroniser et comparez les colonnes Avant et Après. Fermer laisse le brouillon en place. Seule la personne qui a relu les changements peut cocher la confirmation et choisir Valider et synchroniser. Pour revoir une version, ouvrez Historique ou Synchroniser puis Sauvegardes. Reprendre un brouillon ne modifie pas la référence. Restaurer une référence remplace aussi le brouillon après confirmation. Chaque restauration garde une copie de l’état précédent. En cas de conflit entre fenêtres, rechargez la page et relisez les différences.
 
-Dans la version portable, les deux versions et leur historique sont locaux au navigateur, au profil et au chemin du fichier. Gardez le même emplacement. Si vous changez de navigateur, passez par le JSON. La navigation privée ou l’effacement du stockage peut faire disparaître ces copies. Pour obtenir la référence validée, choisissez Gérer, Sauvegardes, Exporter la référence JSON. Les autres exports reprennent la vue de travail. Aucun fichier Python, GEDCOM ou HTML existant n’est réécrit. Pour reconstruire le dossier Python, partez du JSON validé sur une copie, extrayez les médias dans pieces et lancez check.
+Si vous ouvrez le HTML seul, les deux versions et leur historique sont locaux au navigateur, au profil et au chemin du fichier. Gardez le même emplacement. Si vous changez de navigateur, passez par le JSON. La navigation privée ou l’effacement du stockage peut faire disparaître ces copies. Pour obtenir la référence validée, choisissez Gérer, Sauvegardes, Exporter la référence JSON. Les autres exports reprennent la vue de travail. Aucun fichier Python, GEDCOM ou HTML existant n’est réécrit. Pour reconstruire le dossier Python, partez du JSON validé sur une copie, extrayez les médias dans pieces et lancez check.
 
 ## Lire une fratrie
 
@@ -300,9 +314,9 @@ Choisissez les fiches à créer ou à compléter. Sélectionnez séparément les
 
 ### Lancement local sur Mac
 
-Sur un Mac compatible sous macOS 26 avec le SDK macOS 26, Python 3 et les outils Swift correspondants, extrayez le kit complet et lancez Atlas-Mac.command. Apple Intelligence doit être disponible pour les propositions du modèle. La reconnaissance de texte repose sur Vision et PDFKit. Dans le skill extrait, la commande équivalente est python3 scripts/atelier.py /chemin/vers/Atlas.html depuis le dossier du skill. Le lanceur compile Lecture.swift dans un répertoire temporaire, ouvre l’atlas sur la boucle locale 127.0.0.1 au port 48555 et traite les pièces en mémoire sans service distant. Gardez le Terminal ouvert, puis arrêtez-le avec Ctrl+C. N’exposez jamais ce port au réseau.
+Sur Mac compatible, la lecture Apple exige les outils Swift avec le SDK macOS 26. Apple Intelligence doit être disponible pour les suggestions. Le lanceur compile Lecture.swift à la première demande. Sous Windows, utilisez les transcriptions et le JSON de lecture. Les sauvegardes sur disque fonctionnent indépendamment de la lecture Apple.
 
-Cet atelier a son propre stockage de navigateur. Pour reprendre votre arbre, exportez d’abord votre JSON et votre carnet depuis l’ancienne version, puis importez les copies dans l’atelier local vierge. Le passage entre le fichier HTML et l’adresse locale ne synchronise pas les bases. Pour revenir en arrière, utilisez Sauvegardes puis Annuler le dernier changement ou récupérez la copie avant la dernière lecture validée. Conservez toujours les originaux et des sauvegardes séparées.
+Pour sauvegarder sur disque, suivez la section « Sauvegarder sur disque avec Windows ou macOS ». Le fichier HTML seul reste utilisable avec stockage navigateur.
 
 ## Recouper plusieurs actes
 

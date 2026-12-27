@@ -200,7 +200,20 @@ const init=JSON.parse(document.getElementById('payload').textContent)
 const vault='atlas-editor-v2:'+location.pathname+':'+init.key
 let db,rev=0,historyBack=[],model,reference59=init.base
 const req=r=>new Promise((yes,no)=>{r.onsuccess=()=>yes(r.result);r.onerror=()=>no(r.error)})
-try{
+const disk60=document.querySelector('meta[name=atlas-disk]')?.content
+let stamp60=''
+async function diskCall60(op,fields={}){
+ const res=await fetch('/'+op,{method:'POST',headers:{'X-Atelier':disk60,'Content-Type':'application/json'},body:JSON.stringify({rev,stamp:stamp60,...fields})})
+ const v=await res.json()
+ check(res.ok,v.error||'Le dossier local ne répond pas.')
+ return v
+}
+if(disk60){
+ const state=await diskCall60('state')
+ rev=state.rev;stamp60=state.stamp;db=true
+ model=state.model;reference59=state.reference;historyBack=state.hasHistory?[true]:[]
+ validBase(model);validBase(reference59)
+}else try{
  const op=indexedDB.open('atlas-familial-workspace-v2',1)
  op.onupgradeneeded=()=>op.result.createObjectStore('projects')
  db=await req(op)
@@ -208,7 +221,7 @@ try{
  if(data){reference59=data.reference||init.base;model=data.model;rev=data.rev;historyBack=data.history}
 }catch(e){db=null}
 model??=init.base
-if(!model.carnet)try{
+if(!disk60&&!model.carnet)try{
  const notes59=JSON.parse(localStorage.getItem(vault+':carnet:'+(model.auditCarnet??model.reference))||'[]')
  if(Array.isArray(notes59)&&notes59.length)model={...model,carnet:notes59}
 }catch{}
@@ -326,7 +339,18 @@ function snapshot59(st,kind){
 const read59=()=>db.transaction('projects').objectStore('projects')
 let pending59
 async function exchange(op,{target='',draft=false,ticket}={}){
- check(db,'Le stockage local est bloqué. Autorisez IndexedDB et conservez une copie JSON.')
+ check(db,'Le stockage local est bloqué. Autorisez IndexedDB ou ouvrez le kit avec le lanceur disque.')
+ if(disk60){
+  if(op==='history')return diskCall60('history')
+  if(op==='preview'){
+   const v=await diskCall60('preview',{target,draft})
+   validBase(v.next)
+   let changes=differences59(draft?original:reference59,v.next)
+   if(target&&!draft&&dirty59)changes.push(['projet','Brouillon sauvegardé avant restauration','Remplacement',[]])
+   return {changes,ticket:v.ticket}
+  }
+  return diskCall60('apply',{target,draft,ticket})
+ }
  if(op==='history'){
   const keys=await req(read59().getAllKeys(IDBKeyRange.bound(prefix59,prefix59+'\\uffff')))
   return {names:keys.reverse().map(k=>k.slice(prefix59.length))}
@@ -354,8 +378,13 @@ async function exchange(op,{target='',draft=false,ticket}={}){
  return {name}
 }
 function notice(msg){try{sessionStorage.setItem('atlasNotice',msg)}catch{}location.reload()}
+const storage60=disk60?'Disque · Mon-atlas':db?'Navigateur':'Stockage bloqué'
+syncButton.title=storage60
+
 syncButton.textContent=dirty59?'Synchroniser':'Historique'
 syncButton.classList.toggle('pending',dirty59)
+syncButton.insertAdjacentHTML('beforeend','<small style="display:block;font-size:10px;font-weight:500">'+(disk60?'Sur disque':storage60)+'</small>')
+syncButton.style.display='inline-block';syncButton.style.lineHeight='1.2';syncButton.style.height='auto'
 const syncNames={motif:'Justification',type:'Type',focus:'Fiche ouverte',alias:'Autres noms',lieu:'Lieu',date:'Date',libelle:'Libellé',titre:'Titre',sexe:'Sexe',recit:'Récit',photo:'Portrait',reference:'Personne de référence',personnes:'Personnes',liens:'Liens',sources:'Documents',faits:'Événements',journal:'Journal',pistes:'Pistes',projet:'Projet',carnet:'Carnet',media:'Pièces',nom:'Nom',metier:'Métier',de:'Départ',vers:'Arrivée',texte:'Texte',prive:'Privé',statut:'Statut',id:'Identifiant',confirme:'Confirmé',lecture:'Transcription'}
 function syncShell(title,html){
  syncDialog.innerHTML='<div class="syncHead"><h2>'+esc(title)+'</h2><button class="border" id="cancelSync">Fermer</button></div><div class="syncBody">'+html+'</div>'
@@ -368,7 +397,7 @@ async function syncReview(target='',draft=false){
  const {changes,ticket}=await exchange('preview',{target,draft})
  const heading=target?(draft?'Reprendre un brouillon':'Restaurer la référence'):'Relire les changements'
  const intro=target?(draft?'Le brouillon sera remplacé. La référence reste inchangée.':'Cette sauvegarde remplacera la référence et le brouillon actuel.'): 'La référence reste intacte tant que vous ne validez pas ce bilan.'
- let content='<p>'+intro+'</p>'
+ let content='<p><b>'+storage60+'</b></p><p>'+intro+'</p>'
  if(target)content+='<p>'+esc(target)+'</p>'
  content+='<div class="wrap"><button id="versions" class="border">Sauvegardes</button>'+(target?'<button id="returnSync" class="border">Retour au bilan</button>':'')+'</div>'
  if(!changes.length)content+='<p>Aucun changement à valider.</p>'
@@ -397,10 +426,27 @@ async function syncReview(target='',draft=false){
  }
  }catch(e){syncError(e)}
 }
+function tools60(){
+ const button=el('backup60')
+ if(!button)return
+ button.onclick=async()=>{
+  button.disabled=true
+  try{
+   await diskCall60('backup')
+   await syncHistory()
+   const message=document.createElement('p')
+   message.setAttribute('role','status')
+   message.textContent='Copie enregistrée et vérifiée sur le disque.'
+   el('backup60').after(message)
+  }catch(e){syncError(e)}
+ }
+}
+
 async function syncHistory(){
  try{
  let {names}=await exchange('history')
- syncShell('Sauvegardes locales','<button class="border" id="returnSync">Retour au bilan</button><p>Chaque ligne conserve la référence et le brouillon avant l’opération indiquée. Choisissez une version pour la comparer.</p>'+(!names.length?'<p>Aucune modification enregistrée.</p>':'')+names.map(n=>'<div class="syncRow"><strong>'+esc(n+' UTC')+'</strong><button class="border" data-review="'+esc(n)+'">Référence</button><button class="border" data-draft="'+esc(n)+'">Brouillon</button></div>').join(''))
+ syncShell('Sauvegardes · '+storage60,(disk60?'<div class="wrap"><button id="backup60" class="primary">Sauvegarder maintenant</button></div><p>Chaque enregistrement conserve l’état précédent dans Mon-atlas/Historique. Gardez aussi une copie sur un autre disque.</p>':'')+'<button class="border" id="returnSync">Retour au bilan</button><p>Chaque ligne conserve la référence et le brouillon avant l’opération indiquée. Choisissez une version pour la comparer.</p>'+(!names.length?'<p>Aucune modification enregistrée.</p>':'')+names.map(n=>'<div class="syncRow"><strong>'+esc((disk60?n.replace(/^\d+_(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)-\d+_(.+)$/, '$3/$2/$1 · $4:$5:$6 · $7'):n)+' UTC')+'</strong><button class="border" data-review="'+esc(n)+'">Référence</button><button class="border" data-draft="'+esc(n)+'">Brouillon</button></div>').join(''))
+ tools60()
  el('returnSync').onclick=()=>syncReview()
  for(let n of syncDialog.querySelectorAll('[data-review],[data-draft]'))n.onclick=()=>syncReview(n.dataset.review||n.dataset.draft,!!n.dataset.draft)
  }catch(e){syncError(e)}
@@ -415,6 +461,11 @@ async function commit(next,action,id,restore=false,merge=false){
  validBase(next)
  if(!restore)next.journal.push({id:uid(),date:today(),texte:action})
  if(id&&next.personnes.some(p=>p.id===id))next.focus=id
+ if(disk60){
+  await diskCall60('save',{model:next,kind:merge==='act'?'Lecture':merge==='audit'?'Controle':merge?'Fusion':restore?'Annulation':'Edition'})
+  notice('Brouillon enregistré sur disque · Mon-atlas')
+  return
+ }
  if(!db){backupJSON(next);throw Error('Stockage local bloqué. La sauvegarde JSON a été téléchargée. Activez le stockage pour reprendre.')}
  const tx=db.transaction('projects','readwrite'),st=tx.objectStore('projects')
  const ready=new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(Error('Enregistrement impossible. Vérifiez l’espace disponible.'))})
@@ -460,7 +511,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V59',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V60',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -1712,7 +1763,7 @@ function editMode(key){
  }
  let body=''
  if(io){
- body='<h3>Conserver une copie privée</h3><p>Enregistrer crée un brouillon. Synchroniser ouvre le bilan avant validation. Historique permet de reprendre une version. Les copies automatiques restent dans ce navigateur. Effacer ses données ou déplacer le logiciel peut vous faire perdre l’accès au projet. Gardez une copie JSON après chaque séance.</p><div class="wrap">'+[['json','Sauvegarde JSON'],['gdz','GEDZIP avec pièces'],['ged','GEDCOM 7 + Atlas'],['std','GEDCOM 7 standard'],['csv','Tables CSV'],...(model.gedOriginal?[['raw','GEDCOM original']]:[])].map(([k,v])=>'<button type="button" class="border" data-out="'+k+'">'+v+'</button>').join('')+'</div><p>Toutes les fiches sont incluses, même privées. Le JSON contient les pièces disponibles. Le GEDCOM seul les référence. La variante standard omet l’extension Atlas et peut perdre des détails. Exportez le carnet séparément.</p><hr><h3>Ajouter un arbre ou remplacer le projet</h3><p>JSON Atlas, GEDCOM UTF‑8 ou GEDZIP. La fusion permet de comparer avant de réunir les arbres. L’import seul remplace le projet. Les données externes sont à vérifier. Les balises spécifiques peuvent rester uniquement dans le texte d’origine.</p><input aria-label="Importer" id="incoming" type="file" accept=".json,.ged,.gedcom,.gdz,.zip"><div class="wrap"><button type="button" data-do="merge" class="primary">Comparer et fusionner</button><button type="button" data-do="import" class="border">Importer et remplacer</button><button type="button" data-do="fresh" class="border">Nouvel arbre</button>'+(historyBack.length?'<button type="button" data-do="back" class="border">Annuler le dernier changement</button>':'')+'</div>'
+ body='<h3>Conserver une copie privée</h3><p>Enregistrer crée un brouillon. Synchroniser ouvre le bilan avant validation. Historique permet de reprendre une version. '+(disk60?'Les copies sont sur disque dans Mon-atlas/Historique. Sauvegardez le dossier Mon-atlas en entier.':'Les copies restent dans ce navigateur. Effacer ses données ou déplacer le logiciel peut vous faire perdre l’accès au projet.')+' Gardez une copie JSON après chaque séance.</p><div class="wrap">'+[['json','Sauvegarde JSON'],['gdz','GEDZIP avec pièces'],['ged','GEDCOM 7 + Atlas'],['std','GEDCOM 7 standard'],['csv','Tables CSV'],...(model.gedOriginal?[['raw','GEDCOM original']]:[])].map(([k,v])=>'<button type="button" class="border" data-out="'+k+'">'+v+'</button>').join('')+'</div><p>Toutes les fiches sont incluses, même privées. Le JSON contient les pièces disponibles. Le GEDCOM seul les référence. La variante standard omet l’extension Atlas et peut perdre des détails. Exportez le carnet séparément.</p><hr><h3>Ajouter un arbre ou remplacer le projet</h3><p>JSON Atlas, GEDCOM UTF‑8 ou GEDZIP. La fusion permet de comparer avant de réunir les arbres. L’import seul remplace le projet. Les données externes sont à vérifier. Les balises spécifiques peuvent rester uniquement dans le texte d’origine.</p><input aria-label="Importer" id="incoming" type="file" accept=".json,.ged,.gedcom,.gdz,.zip"><div class="wrap"><button type="button" data-do="merge" class="primary">Comparer et fusionner</button><button type="button" data-do="import" class="border">Importer et remplacer</button><button type="button" data-do="fresh" class="border">Nouvel arbre</button>'+(historyBack.length?'<button type="button" data-do="back" class="border">Annuler le dernier changement</button>':'')+'</div>'
  }else{
  body='<label>Choisir une fiche<select id="choose">'+options({'':'＋ Créer une fiche',...Object.fromEntries(list.map(p=>[p.id,labelOf(p)+' · '+p.id.slice(0,6)]))},id)+'</select></label><hr>'
  if(t==='personnes')body+=field('nom','Nom complet')+'<div class="pair">'+field('alias','Autres noms')+field('metier','Métier')+select('sexe','Sexe déclaré',{'':'Non renseigné',M:'Masculin',F:'Féminin',X:'X',U:'Inconnu'})+select('photo','Portrait',{'':'Aucun',...Object.fromEntries(items('sources').filter(s=>/\.(jpe?g|png|webp)$/i.test(s.fichier)).map(s=>[s.id,s.titre]))})+'</div>'+field('prive','Fiche privée','check')+field('recit','Histoire','area')+field('note','Notes','area')+many('sources','Documents associés')
@@ -1725,7 +1776,7 @@ function editMode(key){
  body+='<div class="wrap"><button class="primary" type="submit">Enregistrer le brouillon</button>'+(cur&&t==='liens'?'<button type="button" data-do="unlink" class="border">Retirer ce lien</button>':'')+'</div>'
  }
  el('modal').close()
- box.innerHTML='<div class="split"><h2>Mon atelier</h2><button class="border" data-do="close">Fermer</button></div><div class="wrap">'+Object.entries(kinds).map(([k,l])=>manageBtn(k,l,k===t?'primary':'border')).join('')+'</div><small>'+(db?'Brouillon local · révision '+rev:'Stockage indisponible · export manuel')+'</small><form>'+body+'</form><div role="alert"></div>'
+ box.innerHTML='<div class="split"><h2>Mon atelier</h2><button class="border" data-do="close">Fermer</button></div><div class="wrap">'+Object.entries(kinds).map(([k,l])=>manageBtn(k,l,k===t?'primary':'border')).join('')+'</div><small>'+(db?storage60+' · révision '+rev:'Stockage indisponible · export manuel')+'</small><form>'+body+'</form><div role="alert"></div>'
  if(io&&db)box.querySelector('form').insertAdjacentHTML('afterbegin','<div class="wrap"><button type="button" class="primary" data-do="review59">Relire les changements</button><button type="button" class="border" data-do="ref59">Exporter la référence JSON</button></div>')
  if(io&&db)box.querySelector('form').insertAdjacentHTML('beforeend','<button type="button" data-do="prior" class="border">Télécharger la copie avant la dernière fusion</button><button type="button" data-do="beforeAudit" class="border">Copie avant la dernière correction du contrôle</button><button type="button" class="border" data-do="priorAct">Copie avant la dernière lecture validée</button>')
  if(!box.open)box.showModal()
@@ -1746,11 +1797,11 @@ function editMode(key){
  if(act==='ref59'){download(JSON.stringify(reference59),'Reference-'+today()+'.json','application/json');return}
  if(act==='close')box.close()
  if(act==='merge')await loadFamily(el('incoming').files[0],true)
- if(act==='priorAct'){const old=await req(db.transaction('projects').objectStore('projects').get(vault+':beforeAct'));check(old,'Aucune lecture validée.');backupJSON(old)}
- if(act==='beforeAudit'){const old=await req(db.transaction('projects').objectStore('projects').get(vault+':beforeAudit'));check(old,'Aucune correction enregistrée.');backupJSON(old)}
- if(act==='prior'){let old=await req(db.transaction('projects').objectStore('projects').get(vault+':beforeMerge'));check(old,'Aucune fusion précédente.');backupJSON(old)}
+ if(act==='priorAct'){const old=disk60?(await diskCall60('prior',{kind:'Lecture'})).model:await req(db.transaction('projects').objectStore('projects').get(vault+':beforeAct'));check(old,'Aucune lecture validée.');backupJSON(old)}
+ if(act==='beforeAudit'){const old=disk60?(await diskCall60('prior',{kind:'Controle'})).model:await req(db.transaction('projects').objectStore('projects').get(vault+':beforeAudit'));check(old,'Aucune correction enregistrée.');backupJSON(old)}
+ if(act==='prior'){let old=disk60?(await diskCall60('prior',{kind:'Fusion'})).model:await req(db.transaction('projects').objectStore('projects').get(vault+':beforeMerge'));check(old,'Aucune fusion précédente.');backupJSON(old)}
  if(act==='import')await loadFamily(el('incoming').files[0])
- if(act==='back'&&confirm('Restaurer la version précédente ?'))await commit(historyBack[0],'',null,true)
+ if(act==='back'&&confirm('Restaurer la version précédente ?'))await commit(disk60?(await diskCall60('prior')).model:historyBack[0],'',null,true)
  if(act==='fresh'){let titre=prompt('Le nouvel arbre remplacera le projet courant. Quel titre lui donner ?');if(titre?.trim())await commit({...emptyBase(),titre},'Création')}
  if(act==='unlink'&&confirm('Retirer uniquement cette relation ?'))await commit({...structuredClone(model),liens:items(t).filter(l=>l.id!==id)},'Retrait du lien',x.de)
  }catch(e){fail(e)}}
@@ -2906,7 +2957,7 @@ function openDoc(k,imgIndex=0){
 }
 const noteKey=vault+':carnet:'+(model.auditCarnet??model.reference)
 let notes=[],writable=true
-try{notes=structuredClone(model.carnet??JSON.parse(localStorage.getItem(noteKey)||'[]'));if(!Array.isArray(notes))throw Error();if(Array.isArray(model.renvois)){const redirect=new Map(model.renvois.filter(Array.isArray));notes=notes.map(n=>redirect.has(n.pid)?{...n,pid:redirect.get(n.pid)}:n)}}catch{notes=[];writable=false}
+try{notes=structuredClone(model.carnet??(disk60?[]:JSON.parse(localStorage.getItem(noteKey)||'[]')));if(!Array.isArray(notes))throw Error();if(Array.isArray(model.renvois)){const redirect=new Map(model.renvois.filter(Array.isArray));notes=notes.map(n=>redirect.has(n.pid)?{...n,pid:redirect.get(n.pid)}:n)}}catch{notes=[];writable=false}
 function addNote(pid='',did=''){
  showModal('Ajouter au journal privé',`<form id="noteform" class="pad stack"><label>Personne associée<select id="np" class="block" style="width:100%">${opt('','Note générale',pid)+personOpts(pid)}</select></label>
  <label>Source associée<select id="nd" class="block" style="width:100%">${opt('','Sans document',did)+A.docs.map(d=>opt(d.id,num[d.id]+' · '+d.title,did)).join('')}</select></label>

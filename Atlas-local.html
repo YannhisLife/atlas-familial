@@ -286,7 +286,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V57',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V58',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -1682,6 +1682,321 @@ function cardHeight33(id){return showTales&&P[id].encart?184:118}
 // Les groupes d'unions restent contigus. Les deux balayages ordonnent les
 // groupes de part et d'autre d'une génération selon leurs proches visibles.
 let branchRows=[],connectors=[],returns57=[],portals={},sides=[]
+// Propage l'ordre relatif des couples de fiches entre générations.
+// Deux liens distincts doivent avoir le même ordre à leurs deux extrémités.
+function planarOrder(rows,pairs,arcs){
+ let ix=new Map(rows.flat().map((v,i)=>[v,i])),N=ix.size
+ const key=(a,b)=>ix.get(a)*N+ix.get(b),graph=new Map(),edges=[]
+ function tie(a,b,c,d){
+  if(a===b||c===d)return
+  for(let [x,y] of [[key(a,b),key(c,d)],[key(b,a),key(d,c)]]){
+   for(let [m,n] of [[x,y],[y,x]]){
+    if(!graph.has(m))graph.set(m,[])
+    graph.get(m).push(n)
+   }
+  }
+ }
+ for(let [a,b] of pairs)for(let k of rows.find(r=>r.includes(a)))if(k!==a&&k!==b)tie(a,k,b,k)
+ for(let row of rows){
+  let group=arcs.filter(([ps])=>row.includes(ps[0]))
+  for(let [i,[ps,c]] of group.entries())for(let [qs,d] of group.slice(i+1)){
+   if(c===d||ps.length===qs.length&&ps.every(x=>qs.includes(x)))continue
+   for(let a of ps)for(let b of qs)tie(a,b,c,d)
+  }
+  for(let [i,a] of row.entries())for(let b of row.slice(i+1))edges.push([a,b])
+ }
+ let ids=[...ix.keys()],before=new Map(ids.map(i=>[i,new Set()])),after=new Map(ids.map(i=>[i,new Set()])),trail=[]
+ function add(a,b){
+  let queue=[[a,b]]
+  for(let [x,y] of queue){
+   if(after.get(x).has(y))continue
+   if(after.get(y).has(x))return false
+   after.get(x).add(y);before.get(y).add(x);trail.push([x,y])
+   for(let j of graph.get(key(x,y))||[])queue.push([ids[Math.floor(j/N)],ids[j%N]])
+   for(let p of before.get(x))if(!after.get(p).has(y))queue.push([p,y])
+   for(let q of after.get(y))if(!after.get(x).has(q))queue.push([x,q])
+  }
+  return true
+ }
+ const weight=([a,b])=>graph.get(key(a,b))?.length||0
+ edges.sort((a,b)=>weight(b)-weight(a))
+ let budget=120
+ function search(i){
+  while(i<edges.length){
+   let [a,b]=edges[i++]
+   if(after.get(a).has(b)||after.get(b).has(a))continue
+   if(!graph.has(key(a,b))){if(!add(a,b))return false;continue}
+   let mark=trail.length
+   if(add(a,b)&&search(i))return true
+   while(trail.length>mark){let [x,y]=trail.pop();after.get(x).delete(y);before.get(y).delete(x)}
+   if(--budget<0||!add(b,a))return false
+  }
+  return true
+ }
+ if(!search(0))return null
+ return rows.map(row=>row.slice().sort((a,b)=>before.get(a).size-before.get(b).size))
+}
+// Ne retenir le candidat que si ses segments restent hors des cartes
+// et si chaque rencontre est une jonction, jamais un croisement.
+function checkedPlacement(){
+ const old=layout,w=worldW,h=worldH
+ layout=Object.fromEntries(shown.map(i=>[i,{...old[i]}]))
+ let accepted=false
+ try{
+  continuous=unfold()
+  if(!continuous)return null
+  let paths=[],rects=Object.values(layout).map(p=>[p.x,p.y,p.x+W,p.y+p.height])
+  const overlaps=([a,b,c,d],[x,y,u,v])=>a<u&&x<c&&b<v&&y<d
+  if(rects.some((r,i)=>!r.every(Number.isFinite)||rects.slice(i+1).some(b=>overlaps(r,b))))return null
+  drawContinuous(d=>{paths.push(d);return ''})
+  let lines=[]
+  for(let d of paths){
+   if(/NaN|undefined|Infinity/.test(d))return null
+   let x,y
+   for(let [,op,value,alt] of d.matchAll(/([MHV])([-\d.]+)(?: ([-\d.]+))?/g)){
+    if(op==='M'){x=+value;y=+alt;continue}
+    let u=op==='H'?+value:x,v=op==='V'?+value:y
+    if(x===u&&y===v)continue
+    let r=[Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)]
+    if(rects.some(q=>overlaps(q,r))||lines.some(q=>overlaps(q,r)||
+      q[0]===q[2]&&r[0]===r[2]&&r[0]===q[0]&&q[1]<r[3]&&r[1]<q[3]||
+      q[1]===q[3]&&r[1]===r[3]&&r[1]===q[1]&&q[0]<r[2]&&r[0]<q[2]))return null
+    lines.push(r);x=u;y=v
+   }
+  }
+  accepted=true
+  return continuous
+ }catch(e){console.warn('Tracé alternatif indisponible',e.name);return null}
+ finally{if(!accepted){layout=old;worldW=w;worldH=h;continuous=null}}
+}
+
+let continuous=null
+function unfold(){
+ const rows=G.rows.map(r=>r.nodes.map(a=>a[0]).filter(i=>layout[i])).filter(r=>r.length)
+ const level=new Map(rows.flatMap((r,n)=>r.map(i=>[i,n])))
+ const pairs=[],arcs=[],side=[],up=new Map(),partners=new Map(shown.map(i=>[i,[]])),siblings=[]
+ const allowed=s=>uncertain||s!=='hyp'
+ for(let f of F){
+  const [a,b]=f.parents
+  if(b&&layout[a]&&layout[b]&&!f.skipUnion&&allowed(f.union)){
+   if(level.get(a)!==level.get(b))return
+   if(!partners.get(a).includes(b)){
+    partners.get(a).push(b);partners.get(b).push(a)
+    side.push({a,b,s:f.union,title:f.label||'Union'})
+   }
+  }
+  if(!allowed(f.proof))continue
+  let ps=f.parents.filter(i=>layout[i])
+  for(let c of f.children)if(layout[c]&&ps.length){
+   if(up.has(c)||ps.some(p=>level.get(p)>=level.get(c)))return
+   up.set(c,ps);arcs.push([ps,c,f.proof])
+  }
+ }
+ for(let [ps] of arcs)if(ps.length>1&&!partners.get(ps[0]).includes(ps[1])&&!side.some(e=>e.cop&&ps.includes(e.a)&&ps.includes(e.b)))side.push({a:ps[0],b:ps[1],cop:true})
+ let degree=new Map(shown.map(i=>[i,[]]))
+ function join(a,b){
+  if(degree.get(a).includes(b))return
+  pairs.push([a,b]);degree.get(a).push(b);degree.get(b).push(a)
+ }
+ for(let {a,b} of side)if(partners.get(a).length<=2&&partners.get(b).length<=2)join(a,b)
+ for(let [a,m] of partners)if(m.length>2){
+  if(m.length!==3)return
+  let inner=m.find(i=>!up.has(i)&&partners.get(i).length===1)
+  if(!inner)return
+  let [l,r]=m.filter(i=>i!==inner)
+  join(l,a);join(a,inner);join(inner,r)
+ }
+ for(let e of side)if(e.cop)join(e.a,e.b)
+ let pending=[]
+ for(let g of G.siblings){
+  let ids=g.ids.filter(i=>layout[i]),s=g.status||D[g.source]?.status||'hyp'
+  if(!allowed(s)||ids.length<2||ids.every(i=>up.get(i)?.some(p=>ids.every(j=>up.get(j)?.includes(p)))))continue
+  if(ids.some(i=>level.get(i)!==level.get(ids[0])))return
+  for(let [j,a] of ids.slice(1).entries()){
+   let b=ids[j]
+   side.push({a,b,s,title:'Fratrie',sib:true})
+   if(degree.get(a).length===2||degree.get(b).length===2)pending.push([a,b])
+   else join(a,b)
+  }
+  siblings.push(...ids)
+ }
+ for(let [a,b] of pending){
+  if(degree.get(b).length<2)[a,b]=[b,a]
+  let ends=degree.get(b).map(i=>{
+   let prev=b,c=i,d=1
+   while(degree.get(c).length===2&&d<shown.length){
+    let n=degree.get(c).find(x=>x!==prev);prev=c;c=n;d++
+   }
+   return {c,d}
+  })
+  let end=ends.sort((x,y)=>x.d-y.d).find(t=>degree.get(t.c).length===1)
+  if(!end)return
+  join(a,end.c)
+ }
+ const out=new Set(arcs.flatMap(([ps])=>ps)),layers=new Map(shown.map(i=>[i,2*level.get(i)]))
+ for(let [ps,c] of arcs){
+  let [a,b]=ps
+  if(b&&ps.every(i=>!up.has(i)&&degree.get(i).length===1)&&partners.get(c).length&&level.get(c)===level.get(a)+1)
+   for(let p of ps)layers.set(p,2*level.get(p)+1)
+  if(!b&&!out.has(c)&&!degree.get(c).length&&partners.get(a).length===1&&arcs.some(([q])=>q.length===2&&q.includes(a)))
+   layers.set(c,2*level.get(c)-1)
+ }
+ const initial=layers;const active=new Set([...layers.values()].filter(x=>x%2))
+ function attempt(){
+ const layers=new Map([...initial].map(([i,n])=>[i,active.has(n)?n:2*level.get(i)]))
+ let bands=rows.flatMap(r=>[r.filter(i=>layers.get(i)%2===0),r.filter(i=>layers.get(i)%2===1&&out.has(i))])
+ for(let i of shown)if(layers.get(i)%2&&!out.has(i))bands[layers.get(i)].push(i)
+ bands=bands.filter(r=>r.length)
+ let at=new Map(bands.flatMap((r,n)=>r.map(i=>[i,n]))),lines=[],via=new Set()
+ for(let [ps,c,s] of arcs){
+  let start=at.get(ps[0])
+  if(start>=at.get(c)||ps.some(i=>at.get(i)!==start))return
+  for(let j=start+1;j<at.get(c);j++){
+   let stub=Symbol();via.add(stub);bands[j].push(stub)
+   lines.push([ps,stub,s]);ps=[stub]
+  }
+  lines.push([ps,c,s])
+ }
+ let sorted=planarOrder(bands,pairs,lines)
+ if(!sorted)return
+ return [sorted,lines,side,via,degree]
+ }
+ let best=attempt()
+ if(!best)return
+ for(let k of [...active]){
+  active.delete(k)
+  let t=attempt()
+  if(t)best=t
+  else active.add(k)
+ }
+ return composeTree(...best)
+}
+function composeTree(rows,lines,side,via,degree){
+ const points=new Map(),sets=rows.map(()=>new Map()),edges=[],bridges=[]
+ const at=i=>points.get(i)
+ const close=(a,b)=>degree.get(a)?.includes(b)
+ const above=new Map(lines.map(([ps,c])=>[c,ps]))
+ const below=new Map()
+ for(let [ps,c] of lines)for(let p of ps){
+  if(!below.has(p))below.set(p,[])
+  below.get(p).push(c)
+ }
+ for(let [j,row] of rows.entries()){
+  let x=0,last
+  for(let [k,i] of row.entries()){
+   if(k){
+    let gap=close(last,i)?94:above.get(i)?.some(p=>above.get(last)?.includes(p))?68:at(last).tone===layout[i]?.tone?160:325
+    if(via.has(i)||via.has(last))gap=60
+    x+=gap
+   }
+   let w=via.has(i)?0:W
+   points.set(i,{row:j,k,w,offset:x+w/2,tone:layout[i]?.tone,height:w?cardHeight33(i):0})
+   last=i;x+=w
+  }
+  for(let i of row)at(i).c=at(i).offset-x/2
+ }
+ const mid=ids=>{let xs=ids.map(i=>at(i).c);return (Math.min(...xs)+Math.max(...xs))/2}
+ // Déplacer les groupes ensemble sans réduire les intervalles réservés.
+ for(let pass=0;pass<32;pass++)for(let row of pass%2?rows:[...rows].reverse()){
+  let pool=[]
+  for(let i of row){
+   let p=at(i),t=pool.at(-1),q=[]
+   if(above.has(i))q.push(mid(above.get(i)))
+   if(below.has(i))q.push(mid(below.get(i)))
+   if(!t||!close(t.ids.at(-1),i)){t={ids:[],v:0,w:0};pool.push(t)}
+   t.ids.push(i)
+   let w=q.length||.03
+   t.v+=q.length?q.reduce((v,n)=>v+n-p.offset,0):w*(p.c-p.offset)
+   t.w+=w
+   while(pool.length>1){
+    let b=pool.at(-1),a=pool.at(-2)
+    if(a.v/a.w<=b.v/b.w)break
+    pool.pop();a.ids.push(...b.ids);a.v+=b.v;a.w+=b.w
+   }
+  }
+  for(let t of pool)for(let i of t.ids)at(i).c=at(i).offset+t.v/t.w
+ }
+ let left=Math.min(...Array.from(points.values(),p=>p.c-p.w/2))
+ for(let p of points.values()){p.c=Math.round(p.c-left);p.x=p.c-p.w/2}
+ let cop=new Set()
+ for(let e of side){
+  let a=at(e.a),b=at(e.b)
+  if(a.c>b.c)[a,b]=[b,a]
+  if(e.cop){cop.add([e.a,e.b].sort().join('|'));continue}
+  if(b.k-a.k===1){bridges.push({...e,l:a,r:b});continue}
+  let between=rows[a.row].slice(a.k+1,b.k)
+  let top=between.every(i=>!above.has(i)),bottom=between.every(i=>!below.has(i))
+  if(!top&&!bottom)return
+  bridges.push({...e,l:a,r:b,arc:top?-1:1})
+ }
+ for(let [ps,c,s] of lines){
+  const m=sets[at(c).row-1],key=ps.length===1?ps[0]:ps.slice().sort().join('|')
+  if(!m.has(key))m.set(key,{ps,x:mid(ps),kids:[],s,cop:cop.has(key)&&ps.length===2})
+  const t=m.get(key)
+  if(rank.indexOf(s)>rank.indexOf(t.s))t.s=s
+  t.kids.push({id:c,x:at(c).c,s})
+ }
+ let y=66
+ for(let [j,row] of rows.entries()){
+  let base=y+Math.max(0,...row.map(i=>at(i).height))
+  for(let i of row){let p=at(i);p.y=y;if(!p.w)p.height=base-y;p.base=base}
+  let group=[...sets[j].values()].sort((a,b)=>a.x-b.x)
+  for(let t of group){
+   t.lo=Math.min(...t.kids.map(k=>k.x));t.hi=Math.max(...t.kids.map(k=>k.x))
+   t.min=Math.min(t.x,t.lo);t.max=Math.max(t.x,t.hi)
+   t.deps=[];t.track=0
+  }
+  for(let [i,a] of group.entries())for(let b of group.slice(i+1)){
+   if(a.hi>=b.lo||a.x>=b.x)return
+   if(a.max+14<b.min)continue
+   if(a.x>=b.lo-14)b.deps.push(a)
+   else a.deps.push(b)
+  }
+  const height=t=>t.track||(t.track=1+Math.max(0,...t.deps.map(height)))
+  let levels=Math.max(1,...group.map(height))
+  let pad=bridges.some(t=>t.arc===1&&t.l.row===j||t.arc===-1&&t.l.row===j+1)||group.some(t=>t.cop)?106:64
+  for(let t of group){t.y=base+pad+24*(t.track-1);edges.push(t)}
+  y=base+2*pad+24*(levels-1)
+ }
+ for(let i of shown)Object.assign(layout[i],at(i))
+ worldW=Math.max(...Array.from(points.values(),p=>p.x+p.w));worldH=y
+ return {points,edges,bridges,via}
+}
+function drawContinuous(paint){
+ const {points,edges,bridges,via}=continuous
+ let result=''
+ for(let {l,r,arc,s,title,a,b} of bridges){
+  let y=l.y+59,x=l.x+W,u=r.x,d
+  if(arc){
+   y=arc<0?l.y-44:l.base+44
+   x=l.c+62;u=r.c-62
+   d='M'+x+' '+(arc<0?l.y:l.y+l.height)+'V'+y+'H'+u+'V'+(arc<0?r.y:r.y+r.height)
+  }else d='M'+x+' '+y+'H'+u
+  result+=paint(d,s,P[a].name+' · '+title+' · '+P[b].name)
+  result+=txt((x+u)/2,y-9,fitText(title,u-x-8,11.5)[0],11.5,colors[s],false,true)
+ }
+ for(let {ps,x,kids,s,y,min,max,cop} of edges){
+  let a=points.get(ps[0]),start=ps.length===2?a.y+59:a.y+a.height
+  let d=''
+  if(cop){
+   let b=points.get(ps[1]);start=a.base+36
+   d='M'+a.c+' '+(a.y+a.height)+'V'+start+'H'+b.c+'V'+(b.y+b.height)
+  }
+  d+='M'+x+' '+start+'V'+y
+  if(min<max)d+='M'+min+' '+y+'H'+max
+  let title=ps.map(i=>P[i]?.name).filter(Boolean).join(' et ')||'Suite de la filiation'
+  for(let k of kids){
+   let p=points.get(k.id),path='M'+k.x+' '+y+'V'+(p.y+(via.has(k.id)?p.height:0))
+   if(k.s===s)d+=path
+   else result+=paint(path,k.s,title+' → '+(P[k.id]?.name||'Enfant'))
+  }
+  result+=paint(d,s,title+' → '+(kids.map(k=>P[k.id]?.name).filter(Boolean).join(', ')||'Descendance'))
+  if(ps.length===2)result+='<circle cx="'+x+'" cy="'+start+'" r="4" fill="'+colors[s]+'"/>'
+  if(kids.length>1)result+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+colors[s]+'"/>'
+ }
+ return result
+}
+
 let lastBranchKey=''
 function arrange(){
  const key=JSON.stringify([mode,root,uncertain,showTales,visible()])
@@ -1695,6 +2010,8 @@ function arrange(){
   if(!returns57.length||shown.length>650)break
  }
  ;({layout,worldW,worldH,branchRows,connectors,returns57,portals,sides}=best)
+ continuous=mode==='all'&&returns57.length&&shown.length<650?checkedPlacement():null
+ if(continuous){returns57=[];portals=Object.fromEntries(shown.map(i=>[i,[]]))}
  lastBranchKey=key
 }
 function placeFamilies(variant){
@@ -1979,9 +2296,10 @@ function placeFamilies(variant){
 function links(){
  let result=''
  function paint(d,s,title){
-  let dash=({cor:'8 4',hyp:'5 5',fam:'1.5 4'})[s]||'none'
-  return '<g class="edge" fill="none" stroke-linejoin="round" stroke-linecap="round"><title>'+esc(title+' · '+A.statuts[s])+'</title><path d="'+d+'" stroke="#f5f3ee" stroke-width="5"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-width="2.2" style="stroke-width:var(--twig,2.2)" stroke-dasharray="'+dash+'"/></g>'
+  let dash=({cor:'18 6',hyp:'9 7',fam:'3 6'})[s]||'none'
+  return '<g class="edge" fill="none" stroke-linejoin="round" stroke-linecap="butt"><title>'+esc(title+' · '+A.statuts[s])+'</title><path d="'+d+'" stroke="#f5f3ee" stroke-width="5"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-width="2.2" style="stroke-width:var(--twig,2.2)" stroke-dasharray="'+dash+'"/></g>'
  }
+ if(continuous)return drawContinuous(paint)
  for(let e of sides){
   let a=layout[e.i],b=layout[e.j],y=a.y+59
   result+=paint('M'+(a.x+W)+' '+y+'H'+b.x,e.s,P[e.i].name+' · '+e.title+' · '+P[e.j].name)
@@ -2036,11 +2354,13 @@ function assignTones(edges){
   layout[i].tone=split?index++%7:layout[k].tone
  }
 }
+const branchPalette=['#d0b596','#93b8b2','#c6a9b5','#aebf92','#95aec8','#d59e83','#b6acd0']
 function simplifiedView(){
  const world=el('world'),small=zoom<.27
  if(small===Boolean(world.querySelector('.distance57')))return
  if(!small){world.querySelectorAll('.distance57').forEach(n=>n.remove());return}
- const palette=['#d0b596','#93b8b2','#c6a9b5','#aebf92','#95aec8','#d59e83','#b6acd0']
+ const palette=branchPalette
+ // '#d0b596','#93b8b2','#c6a9b5','#aebf92','#95aec8','#d59e83','#b6acd0']
  for(let n of world.querySelectorAll('.node')){
   let id=n.dataset.person,p=P[id],height=cardHeight33(id)
   let color=id===selected?'#843e2a':palette[layout[id].tone]
@@ -2097,7 +2417,8 @@ function card(id){
 
  const n=p.docs.length
  return `<g data-person="${id}" class="node" role="button" tabindex="0" aria-label="${esc(p.name)}" transform="translate(${l.x} ${l.y})"><title>${esc([p.name,p.dates,p.job,p.place,p.highlight].filter(Boolean).join(' · '))}</title>
- <rect class="face" width="${W}" height="${hh}" rx="5" fill="${sel?'#fffaf5':'#fff'}" stroke="${sel?'#a64b32':'#c6c0b5'}" stroke-width="${sel?2:1.2}"/>
+ <rect class="face" width="${W}" height="${hh}" rx="5" fill="${sel?'#fffaf5':branchPalette[l.tone]+'55'}" stroke="${sel?'#a64b32':'#c6c0b5'}" stroke-width="${sel?2:1.2}"/>
+ <rect x="1" y="1" width="246" height="6" rx="3" fill="${branchPalette[l.tone]}"/>
  ${photo?`<rect x="11" y="12" width="66" height="94" fill="#f3f0e9" rx="2"/><image href="${photo}" x="11" y="12" width="66" height="94" preserveAspectRatio="xMidYMid meet"/>`:''}
  ${inner}<circle cx="${x+3.5}" cy="101" r="3.5" fill="${colors[p.status]}"/>${txt(x+12,105,label[p.status],11.2,colors[p.status])}
  ${n?`<g transform="translate(${W-44} 94)" fill="none" stroke="#766f64" stroke-width="1.15"><path d="M1 0h7l3 3v10H1zM4 6h4M4 9h4"/></g>`+txt(W-28,105,n,11.5,'#645f56'):''}${detail}</g>`
@@ -2114,7 +2435,7 @@ function renderTree(fit=true){
 function transform(){
  simplifiedView()
  if(el('tone57'))el('tone57').style.display=zoom<.27?'inline-flex':'none'
- el('world').style.setProperty('--twig',Math.min(8,Math.max(2.2,1.05/zoom)))
+ el('world').style.setProperty('--twig',Math.min(13,Math.max(2.6,1.15/zoom)))
  const sw=stage.clientWidth,sh=stage.clientHeight
  tx=Math.max(55-worldW*zoom,Math.min(sw-55,tx));ty=Math.max(45-worldH*zoom,Math.min(sh-45,ty))
  el('world').setAttribute('transform',`translate(${tx} ${ty}) scale(${zoom})`)
@@ -2448,9 +2769,42 @@ function exportMenu(){
  <div class="wrap">${manageBtn('io','Sauvegarde JSON, GEDCOM, GEDZIP et CSV','primary')}</div>
  <div class="wrap">${btn('saveNotes','Carnet privé · JSON','journal','border')}${btn('notes','Gérer mes notes','edit','border')}</div><small>Ces exports peuvent contenir des informations sur des personnes vivantes. À conserver en privé.</small></div>`)
 }
+// Encoder par bandes pour garder la définition sur les grands arbres.
+async function largeTreePNG(im,w,h){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
+ canvas.width=Math.min(w,4096);canvas.height=96
+ const u32=n=>new Uint8Array([n>>>24,n>>>16,n>>>8,n])
+ const table=Uint32Array.from({length:256},(_,c)=>{
+  for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)
+  return c
+ })
+ const chunk=(tag,body)=>{
+  let bytes=new TextEncoder().encode(tag),crc=-1
+  for(let part of [bytes,body])for(let n of part)crc=(crc>>>8)^table[(crc^n)&255]
+  return new Blob([u32(body.length),bytes,body,u32(~crc)])
+ }
+ let zip=new CompressionStream('deflate'),writer=zip.writable.getWriter()
+ let data=new Response(zip.readable).arrayBuffer()
+ for(let y=0;y<h;y+=96){
+  let rows=Math.min(96,h-y),buf=new Uint8Array(rows*(3*w+1))
+  for(let x=0;x<w;x+=canvas.width){
+   let cols=Math.min(canvas.width,w-x)
+   ctx.drawImage(im,-x,-y,w,h)
+   let rgba=ctx.getImageData(0,0,cols,rows).data
+   for(let j=0,t=0;j<rows;j++){
+    let i=j*(3*w+1)+1+x*3
+    for(let k=0;k<cols;k++){buf[i++]=rgba[t++];buf[i++]=rgba[t++];buf[i++]=rgba[t++];t++}
+   }
+  }
+  await writer.write(buf)
+ }
+ await writer.close()
+ return new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',new Uint8Array([...u32(w),...u32(h),8,2,0,0,0])),chunk('IDAT',new Uint8Array(await data)),chunk('IEND',[])],{type:'image/png'})
+}
+
 async function treeFile(asPng){
  const width=Math.ceil(worldW+60),height=Math.ceil(worldH+135),name='Atlas-familial-'+A.version+'-'+mode
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(returns57.length?'      ↗ Même numéro = même lien':''),13)}<g transform="translate(30 82)">${treeMarkup()}</g></svg>`
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(returns57.length?'      ↗ Même numéro = même lien':''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?8:3}">${treeMarkup()}</g></svg>`
  return renderFile(svg,width,height,name,asPng)
 }
 async function renderFile(svg,width,height,name,asPng){
@@ -2459,7 +2813,11 @@ async function renderFile(svg,width,height,name,asPng){
  const url=URL.createObjectURL(blob),im=new Image()
  try{
  im.src=url;await im.decode()
- const canvas=document.createElement('canvas'),s=Math.min(2.5,12000/width,Math.sqrt(40000000/(width*height)))
+ if((width*height>40000000||width>12000||height>12000)&&typeof CompressionStream!=='undefined'){
+  toast('Création du PNG haute définition…')
+  const scale=width*height<210000000?2:1;return download(await largeTreePNG(im,width*scale,height*scale),name+'.png')
+ }
+ const canvas=document.createElement('canvas'),s=Math.min(2.5,12000/width,12000/height,Math.sqrt(40000000/(width*height)))
  canvas.width=Math.ceil(width*s);canvas.height=Math.ceil(height*s)
  canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height)
  const png=await new Promise(r=>canvas.toBlob(r));if(!png)throw Error()

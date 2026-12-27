@@ -1,8 +1,16 @@
 Accompagne-moi dans mon enquête généalogique et construis avec moi mon atlas familial.
 
+## Économiser le contexte sans perdre les preuves
+
+Par défaut, quel que soit le modèle, commence par la question en cours, le dernier bilan et les identifiants concernés. Utilise le résumé ciblé si disponible. Charge uniquement les sections utiles des références et les lignes pertinentes des tables, jamais le HTML entier, les médias en base64 ou tout le GEDCOM dans la conversation. Utilise un script local pour filtrer et contrôler les doublons si autorisé. Sinon demande un court extrait expurgé.
+
+Réutilise les transcriptions contrôlées. Cherche dans les index avant de charger une image, puis lis tout acte décisif, marges comprises. En cas de doute, grossis la zone, reviens au contexte et recoupe les identités. N’économise jamais une vérification nécessaire. Regroupe les questions et évite les recherches répétées. Conserve les détails et citations dans le dossier. En conversation, indique seulement les changements, les preuves, les réserves et la prochaine cote. Termine par une note de reprise courte avec identifiants, requêtes déjà tentées et résultats négatifs. Ne promets aucun coût fixe.
+
+
 Commence par les questions de départ ci-dessous. Si nous reprenons un dossier, vérifie d’abord ce qui est déjà autorisé et documenté. Attends mes réponses avant toute nouvelle recherche nécessitant une permission.
 
 Ressources publiques, sans données personnelles à envoyer
+Atlas vierge https://yannhislife.github.io/atlas-familial/Atlas-local.html
 Guide et démonstration https://yannhislife.github.io/atlas-familial/
 Skill avec scripts et interface https://yannhislife.github.io/atlas-familial/Enquete-genealogique.zip
 Kit avec exemple, notices et exports https://yannhislife.github.io/atlas-familial/Kit-genealogie.zip
@@ -12,7 +20,7 @@ Instructions du skill https://yannhislife.github.io/atlas-familial/SKILL.md
 Prompt complet https://yannhislife.github.io/atlas-familial/Prompt-complet.md
 Roue de démonstration https://yannhislife.github.io/atlas-familial/Atlas.html#roue
 
-Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V51 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
+Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V52 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
 
 # Enquête généalogique
 
@@ -212,14 +220,24 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V51
+## Tableau de bord familial V52
 
-Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Les modifications généalogiques se font dans base.json. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
+Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
-Choisir à la racine de base.json un champ facultatif reference contenant l’identifiant de la personne de départ. Sinon la première fiche sert de repère. Pour les personnes, metier, note et encart sont des textes facultatifs. Relier une biographie à ses sources dans l’ordre souhaité pour ouvrir la première depuis son encart. Ne pas présenter un métier supposé comme acquis. Saisir une cause uniquement en tant que fait « cause de décès » relié à un acte explicite. Pour un mariage, créer le lien d’union et le fait mariage avec les deux identifiants. Le GEDCOM partiel inclut les mariages datés par acte des couples confirmés exportables.
+Choisir à la racine de base.json un champ facultatif reference contenant l’identifiant de la personne de départ. Sinon la première fiche sert de repère. Pour les personnes, metier, note et encart sont des textes facultatifs. Relier une biographie à ses sources dans l’ordre souhaité pour ouvrir la première depuis son encart. Ne pas présenter un métier supposé comme acquis. Saisir une cause uniquement en tant que fait « cause de décès » relié à un acte explicite. Pour un mariage, créer le lien d’union et le fait mariage avec les deux identifiants. Le fichier statique famille.ged de Python inclut les mariages datés par acte des couples confirmés exportables.
 
 L’arbre et les parcours utilisent les identifiants, jamais la seule similitude des noms. Un ancêtre commun démontré n’a qu’une fiche et plusieurs liens. Choisir Arbre complet, Ascendance ou Descendance pour vérifier les ramifications. Les rangs sont une disposition graphique relative à la référence. Si plusieurs chemins aboutissent à des profondeurs différentes, lire chaque chaîne dans la roue. Des branches séparées gardent leurs propres rangs. Contrôler visuellement les croisements, surtout pour les remariages.
 
 Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases suivent l’ordre des liens, sans déduire le sexe. Les secteurs vides correspondent à une absence de lien visible. Les hypothèses et les autres liens non établis s’affichent sur demande. Le losange marque les identifiants répétés et la liste détaille chaque chemin. Cliquer sur un secteur pour recentrer. Exporter la roue ou la vue d’arbre en SVG ou en PNG. Préférer SVG pour les grands arbres. Les mentions géographiques nécessitent un lieu, des coordonnées et une source. Exporter la carte en PNG.
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
+
+## Atelier local V52
+
+Pour débuter sans installation, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
+
+Enregistrer met à jour le navigateur via IndexedDB et le journal. Ce stockage dépend du navigateur, du profil et de l’emplacement. Il ne réécrit ni le HTML ni les fichiers Python. Dans Gérer puis Sauvegardes, gardez un JSON privé après chaque séance et exportez le carnet séparément. Préservez aussi les originaux. Les trois derniers changements peuvent être annulés successivement. Un import remplace le projet après confirmation, sans fusion. Sauvegardez avant l’import. Pour reprendre des modifications dans le générateur, partez du dernier JSON exporté sur une copie, extrayez les médias dans pieces et contrôlez les champs requis avec check. Les fichiers produits antérieurement par Python restent des instantanés.
+
+Les exports interactifs incluent les personnes privées et les hypothèses. Ne les publiez pas. Le JSON conserve la base et ses fichiers disponibles. GEDCOM 7 + Atlas contient aussi une extension pour le retour dans l’atelier, sans les octets des médias. GEDZIP (.gdz) y ajoute les pièces. Utilisez GEDCOM 7 standard avec les logiciels refusant les extensions. Vérifiez les liens dans le logiciel destinataire, notamment les rôles techniques HUSB et WIFE, les filiations incertaines et les fratries. Une famille GEDCOM ne démontre ni mariage ni filiation biologique.
+
+L’import traite les structures usuelles des fichiers GEDCOM 5.5.1 et 7 en UTF‑8. Il conserve le texte externe pour retrouver les informations non interprétées. Les balises propriétaires, les citations complexes, l’adoption, les calendriers et certains médias peuvent ne pas être restitués dans les champs standard. Conservez le fichier reçu. Aucun téléchargement automatique des pièces distantes. Limites de 25 Mo par ajout, 140 Mo par import et 100 Mo décompressés en GEDZIP, sous réserve de mémoire et de quota. Contrôlez effectifs, ascendants communs, dates, pièces et sources après réouverture.

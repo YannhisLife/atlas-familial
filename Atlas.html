@@ -199,6 +199,7 @@ function validBase(m){
  }
  const pp=new Map(m.personnes.map(p=>[p.id,p])),ss=new Map(m.sources.map(s=>[s.id,s])),seen=new Set(),anc=new Map(),dates={}
  if(m.gedOriginal!=null)check(typeof m.gedOriginal==='string','GEDCOM incorrect')
+ if(m.auditCarnet!=null)check(typeof m.auditCarnet==='string'&&/^[A-Za-z][A-Za-z0-9_]{0,40}$/.test(m.auditCarnet),'Clé de carnet incorrecte')
  if(m.reference)check(pp.has(m.reference),'Personne de référence introuvable')
  for(const t of tables)for(const x of m[t]){
   for(const [n,map] of [['sources',ss],['personnes',pp]])if(x[n]!=null)check(Array.isArray(x[n])&&x[n].every(i=>map.has(i)),'Référence inconnue · '+x.id)
@@ -243,7 +244,7 @@ async function commit(next,action,id,restore=false,merge=false){
  const ready=new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(Error('Enregistrement impossible. Vérifiez l’espace disponible.'))})
  const last=await req(st.get(vault))
  if((last?.rev||0)!==rev){throw Error('Une autre fenêtre a modifié la base. Rechargez la page.')}
- if(merge)st.put(original,vault+':beforeMerge')
+ if(merge)st.put(original,vault+(merge==='audit'?':beforeAudit':':beforeMerge'))
  st.put({rev:rev+1,history:restore?historyBack.slice(1):[original,...historyBack].slice(0,3),model:next},vault)
  await ready
  location.reload()
@@ -282,7 +283,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V53',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V54',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -678,11 +679,275 @@ function mergeReview(incoming){
  review()
 }
 
-const box=el('editbox'),kinds={personnes:'Personnes',liens:'Liens',sources:'Documents',faits:'Événements',io:'Sauvegardes'}
+// Diagnostic local. Les propositions ne modifient jamais le modèle ouvert.
+const auditKey=(i,j)=>[i,j].sort().join('|')
+const auditJoin=(a,b)=>[...new Set([...(a||[]),...(b||[])])]
+const auditEvent=f=>[f.type,f.date||f.periode,f.lieu,f.texte,statuses[f.statut]].filter(Boolean).join(' · ')
+const auditEqual=(a,b,omit=[])=>{
+ const shape=x=>JSON.stringify(Object.entries(x).filter(([k,v])=>!['id','sources',...omit].includes(k)&&v!==''&&v!=null).sort(([a],[b])=>a.localeCompare(b)))
+ return shape(a)===shape(b)
+}
+function inspectTree(m,scan=true){
+ const rows=[],index=describeTree(m),names=new Map(),events=new Map(),pairs=new Map(),parents=new Map(),connected=new Set(),cited=new Set(),docs=new Map()
+ const add=(category,title,why,tip,edit,action)=>rows.push({category,title,why,tip,edit,action})
+ const pair=(x,y)=>auditKey(x,y)
+ for(let p of m.personnes){
+ names.set(p.id,p.nom);events.set(p.id,[])
+ if(p.photo)cited.add(p.photo)
+ }
+ const who=i=>names.get(i)
+ for(let t of tables)for(let r of m[t])for(let s of r.sources||[])cited.add(s)
+ for(let f of m.faits)for(let i of f.personnes)events.get(i).push(f)
+ const vital=(i,t)=>events.get(i).filter(f=>f.type===t&&f.date)
+ const born=i=>vital(i,'naissance'),dead=i=>vital(i,'décès')
+ for(let l of m.liens){
+ let {de:i,vers:j,type}=l,k=pair(i,j)
+ connected.add(i);connected.add(j)
+ if(!pairs.has(k))pairs.set(k,[])
+ pairs.get(k).push(l)
+ if(type!=='parent')continue
+ if(!parents.has(j))parents.set(j,[])
+ parents.get(j).push(i)
+ for(let a of born(i))for(let b of born(j)){
+ let age=Number(b.date.slice(0,4))-Number(a.date.slice(0,4))
+ if(a.date>=b.date||age<12||age>80)add('Dates',who(i)+' → '+who(j),'Naissances du parent et de l’enfant · '+a.date+' et '+b.date, a.date>=b.date?'Vérifier le sens de la filiation et les deux actes.':'Écart inhabituel. Contrôler les actes et la nature du lien, sans changer l’année par déduction.','liens:'+l.id)
+ }
+ for(let a of dead(i))for(let b of born(j))if(Date.parse(b.date)-Date.parse(a.date)>31557600000)add('Dates',who(i)+' → '+who(j),'Décès du parent le '+a.date+' et naissance de l’enfant le '+b.date,'Vérifier les identités et la nature du lien.','liens:'+l.id)
+ }
+ for(let [i,ids] of parents)if(ids.length>2)add('Liens',who(i),ids.length+' parents indiqués · '+ids.map(who).join(', '),'Distinguer les filiations biologiques, légales et les hypothèses.','liens:'+m.liens.find(l=>l.type==='parent'&&l.vers===i).id)
+ for(let ls of pairs.values())if(ls.length>1)add('Liens',who(ls[0].de)+' et '+who(ls[0].vers),ls.map(l=>l.type).join(' et '),'Comparer les justifications des deux relations.','liens:'+ls[0].id)
+ for(let [i,fs] of events){
+ let n=who(i)
+ if(!connected.has(i)&&m.personnes.length>1)add('Liens',n,'Fiche isolée','Rechercher un proche documenté avant de relier cette personne.','liens::'+i)
+ for(let f of fs){
+ if(f.personnes[0]===i){
+ if(!f.sources?.length)add('Sources',n+' · '+f.type,'Aucune pièce reliée à cet événement.','Relier la source si elle existe.','faits:'+f.id)
+ if(f.type==='mariage'&&f.personnes.length===2&&!pairs.get(pair(...f.personnes))?.some(l=>l.type==='union')){
+ let title=f.personnes.map(who).join(' et ')
+ add('Liens',title,'Mariage sans lien d’union · '+auditEvent(f),'Proposer une union à vérifier, avec les mêmes sources.','faits:'+f.id,{kind:'union',id:f.id})
+ }
+ }
+ if(f.date&&f.periode&&/^[0-9]{4}$/.test(f.periode)&&!f.date.startsWith(f.periode))add('Dates',n,auditEvent(f)+' · année également saisie · '+f.periode,'Comparer la date exacte et l’année saisie dans la période.','faits:'+f.id)
+ if(!f.date)continue
+ let pre=born(i).find(b=>b.date>f.date),post=dead(i).find(d=>d.date<f.date)
+ if((pre&&['décès','mariage','divorce','baptême','inhumation'].includes(f.type))||(post&&['mariage','divorce'].includes(f.type)))
+ add('Dates',n,auditEvent(f)+' · '+(pre?'naissance le '+pre.date:'décès le '+post.date),'Comparer la date de l’acte et celle de l’événement. Corriger la transcription seulement après lecture.','faits:'+f.id)
+ }
+ for(let j=0;j<fs.length;j++)for(let k=0;k<j;k++){
+ let a=fs[k],b=fs[j]
+ if(a.type!==b.type)continue
+ let same=auditEqual(a,b)
+ if(same&&a.personnes[0]!==i)continue
+ if(!same&&!['naissance','décès','cause de décès'].includes(a.type))continue
+ add(same?'Répétitions':'Dates',n+' · '+a.type,auditEvent(a)+' / '+auditEvent(b),same?'Réunir les références des deux événements identiques.':'Comparer les deux versions. Garder les deux tant que le doute subsiste, ou déplacer une version dans les pistes.','faits:'+b.id,{kind:same?'repeat':'variant',a:a.id,b:b.id})
+ }
+ }
+ for(let s of m.sources){
+ if(s.fichier&&!m.media?.[s.fichier])add('Sources',s.titre,'Pièce absente · '+s.fichier,'Joindre une copie vérifiée du document.','sources:'+s.id)
+ if(!s.personnes?.length&&!cited.has(s.id))add('Sources',s.titre,'Notice sans rattachement','Identifier les personnes citées avant de les associer.','sources:'+s.id)
+ if(s.cote&&s.depot){
+ let key=JSON.stringify([s.depot,s.cote,s.vue||s.page||''])
+ if(docs.has(key))add('Sources',s.titre,'Référence également citée par '+docs.get(key)+' · '+s.cote,'Comparer les actes et les pages. Plusieurs notices peuvent être légitimes.','sources:'+s.id)
+ else docs.set(key,s.titre)
+ }
+ }
+ if(scan){
+ const blocked=new Set(Array.isArray(m.distinctes)?m.distinctes:[]),bins=new Map()
+ for(let x of index.values()){
+ let keys=[...x.names.map(n=>'N'+n),...x.dates.map(n=>'D'+n),...x.names[0].split(' ').filter(n=>n.length>1).map(n=>'T'+n)]
+ let seen=new Set()
+ for(let k of new Set(keys)){
+ if(!bins.has(k))bins.set(k,[])
+ for(let y of bins.get(k)){
+ if(seen.has(y)||blocked.has(pair(x.p.id,y.p.id)))continue
+ seen.add(y)
+ let reason=matchPeople(x,y)
+ if(!reason&&x.p.nom.length>=6&&Math.abs(x.names[0].length-y.names[0].length)<2){
+ let [u,v]=[x.names[0],y.names[0]].sort((a,b)=>a.length-b.length),j=0
+ while(j<u.length&&u[j]===v[j])j++
+ if(u.slice(j+(u.length===v.length?1:0))===v.slice(j+1))reason='orthographe proche'
+ }
+ if(reason)add('Doublons',y.p.nom+' / '+x.p.nom,reason+' · '+y.info+' / '+x.info,'Comparer les actes avant de décider.',null,{kind:'person',a:y.p.id,b:x.p.id})
+ }
+ bins.get(k).push(x)
+ }
+ }
+ }
+ return rows
+}
+function planAudit(act){
+ let m=structuredClone(model),details=[],saved=[],focus,summary
+ const get=i=>m.personnes.find(p=>p.id===i)
+ const note=(text,row,people,refs)=>{
+ details.push(text);saved.push(row)
+ m.pistes.push({id:uid(),branche:'Contrôle · '+people.map(i=>get(i).nom).join(', '),texte:text,personnes:people,sources:refs||[]})
+ }
+ const stash=f=>note('Version mise en réserve · '+auditEvent(f),f,f.personnes,f.sources)
+ let {a,b,kind}=act
+ if(kind==='person'){
+ let q=get(a),p=get(b)
+ check(q&&p&&a!==b,'Choisissez deux fiches différentes.')
+ check(!m.liens.some(l=>auditKey(l.de,l.vers)===auditKey(a,b)),'Ces fiches sont directement apparentées. Vérifiez le lien avant de les fusionner.')
+ summary='Fusion interne · '+p.nom+' ('+b+') vers '+q.nom+' ('+a+')';focus=a
+ const remap=i=>i===b?a:i,refs=x=>[...new Set(x.map(remap))]
+ const data=[...m.sources,...m.journal,...m.pistes,...m.faits]
+ let count=data.filter(r=>r.personnes?.includes(b)).length
+ check(!m.faits.some(f=>f.personnes.includes(a)&&f.personnes.includes(b)&&['mariage','divorce'].includes(f.type)),'Ces fiches sont citées comme partenaires. Vérifiez l’événement avant fusion.')
+ for(let r of data)if(r.personnes)r.personnes=refs(r.personnes)
+ m.personnes=m.personnes.filter(x=>x.id!==b)
+ m.auditCarnet=m.auditCarnet??String(model.reference)
+ if(m.reference===b)m.reference=a
+ if(!m.reference&&model.personnes[0].id===b)m.reference=a
+ let renames=Array.isArray(m.renvois)?m.renvois:[]
+ m.renvois=[...renames.filter(r=>Array.isArray(r)).map(([i,j])=>[i,remap(j)]),[b,a]]
+ m.distinctes=(Array.isArray(m.distinctes)?m.distinctes:[]).filter(s=>typeof s==='string').map(s=>auditKey(...s.split('|').map(remap))).filter(s=>s!==auditKey(a,a))
+ q.sources=auditJoin(q.sources,p.sources)
+ if(p.prive!==false&&q.prive===false){q.prive=true;details.push('Confidentialité renforcée')}
+ for(let [k,v] of Object.entries(p)){
+ if(!v||['sources','id','prive','__proto__','constructor','prototype'].includes(k))continue
+ if(!q[k]){q[k]=v;details.push(k+' ajouté · '+v)}
+ else if(q[k]!==v)note(k+' · conservé « '+q[k]+' » · variante « '+v+' »',p,[a],auditJoin(p.sources,p.photo?[p.photo]:[]))
+ }
+ let moved=m.liens.filter(l=>[l.de,l.vers].includes(b))
+ m.liens=m.liens.filter(l=>![l.de,l.vers].includes(b))
+ for(let l of moved){
+ l.de=remap(l.de);l.vers=remap(l.vers)
+ let same=m.liens.find(x=>l.type===x.type&&(x.de===l.de&&x.vers===l.vers||l.type!=='parent'&&auditKey(x.de,x.vers)===auditKey(l.de,l.vers)))
+ let title=get(l.de).nom+' → '+get(l.vers).nom+' · '+l.type
+ if(!same){m.liens.push(l);details.push('Lien transféré · '+title)}
+ else if(auditEqual(l,same,['de','vers'])){same.sources=auditJoin(same.sources,l.sources);details.push('Lien commun · '+title)}
+ else note(title+' · autre justification · '+l.motif+' · '+statuses[l.statut],l,[l.de,l.vers],l.sources)
+ }
+ const movedFacts=new Set(model.faits.filter(f=>f.personnes.includes(b)&&!f.personnes.includes(a)).map(f=>f.id))
+ let incoming=m.faits.filter(f=>movedFacts.has(f.id))
+ m.faits=m.faits.filter(f=>!movedFacts.has(f.id))
+ for(let f of incoming){
+ let same=m.faits.find(x=>auditEqual(x,f))
+ if(same){same.sources=auditJoin(same.sources,f.sources);details.push('Événement commun · '+auditEvent(f))}
+ else if(['naissance','décès','cause de décès'].includes(f.type)&&m.faits.some(x=>x.type===f.type&&x.personnes.includes(a)))stash(f)
+ else{m.faits.push(f);details.push('Événement transféré · '+auditEvent(f))}
+ }
+ details.unshift('Références redirigées ('+count+') · documents, événements, journal et pistes')
+ saved.push(p)
+ }else if(kind==='different'){
+ summary='Identités distinctes · '+get(a).nom+' ('+a+') et '+get(b).nom+' ('+b+')'
+ m.distinctes=auditJoin(Array.isArray(m.distinctes)?m.distinctes:[],[auditKey(a,b)])
+ details.push('Cette paire ne sera plus suggérée. Vous pourrez toujours la comparer manuellement.')
+ }else if(kind==='union'){
+ let f=m.faits.find(x=>x.id===act.id),[de,vers]=f.personnes
+ check(!m.liens.some(l=>auditKey(l.de,l.vers)===auditKey(de,vers)),'Vérifiez la relation déjà enregistrée avant de créer une union.')
+ summary='Union hypothétique · '+get(de).nom+' et '+get(vers).nom
+ m.liens.push({id:uid(),type:'union',de,vers,motif:'Mariage à contrôler · '+f.id,statut:'hypothese',confirme:false,sources:f.sources||[]})
+ details.push(auditEvent(f));focus=de
+ }else{
+ let first=m.faits.find(x=>x.id===a),second=m.faits.find(x=>x.id===b)
+ focus=first.personnes[0]
+ check(first.personnes.length===second.personnes.length&&first.personnes.every(i=>second.personnes.includes(i)),'Les personnes citées diffèrent. Corrigez la fiche manuellement.')
+ summary=get(focus).nom+' · '+(kind==='repeat'?'Réunir les sources de l’événement':'Garder une version et placer l’autre dans les pistes')
+ details.push('Conservé · '+auditEvent(first))
+ if(kind==='repeat'){first.sources=auditJoin(first.sources,second.sources);saved.push(second)}
+ else stash(second)
+ m.faits=m.faits.filter(f=>f.id!==b)
+ }
+ validBase(m)
+ if(kind==='person'){
+ const overlaps=m.liens.filter(l=>l.de===a||l.vers===a)
+ for(let l of overlaps){
+ check(!overlaps.some(q=>q.type!==l.type&&auditKey(l.de,l.vers)===auditKey(q.de,q.vers)),'La fusion produirait des liens incompatibles. Contrôlez les relations avant de réunir ces fiches.')
+ }
+ }
+ if(kind==='person'||kind==='union'){
+ let before=new Set(inspectTree(model,false).map(x=>x.title+x.why))
+ for(let r of inspectTree(m,false))if(['Liens','Dates'].includes(r.category)&&!before.has(r.title+r.why))details.push('Alerte · '+r.title+' · '+r.why)
+ }
+ m.controles=[...(Array.isArray(m.controles)?m.controles:[]),{date:today(),summary,saved}]
+ return {m,summary,details,focus}
+}
+
+function showAudit(){
+ const report=inspectTree(model),index=describeTree(model)
+ const button=(k,title,c='border')=>'<button type="button" class="'+c+'" data-audit="'+k+'">'+esc(title)+'</button>'
+ const heading='<div class="split"><h2>Contrôle de l’arbre</h2>'+button('close','Fermer')+'</div>'
+ const groups=['Tout','Doublons','Dates','Liens','Sources','Répétitions']
+ const ids=Object.fromEntries([...index].map(([i,r])=>[i,r.title]))
+ let page=0,group='Tout',pending,back,actions=[]
+ function view(s){
+ box.innerHTML=heading+s+'<p role="alert"></p>';box.scrollTop=0
+ if(!box.open)box.showModal()
+ }
+ const action=(obj,label)=>button('do'+(actions.push(obj)-1),label)
+ const fact=i=>model.faits.find(f=>f.id===i)
+ const refs=x=>(x.sources||[]).map(i=>model.sources.find(s=>s.id===i)?.titre).join(', ')
+ function dashboard(){
+ actions=[];pending=null;back=dashboard
+ let rows=report.filter(r=>group==='Tout'||group===r.category)
+ let html='<p>'+index.size+' personnes · '+model.faits.length+' événements · '+model.liens.length+' liens · '+model.sources.length+' documents</p><p>Les alertes sont des indices. Vérifiez les actes avant de corriger les fiches.</p><div class="wrap">'+groups.map((g,i)=>button('group'+i,g+' ('+report.filter(r=>g==='Tout'||g===r.category).length+')',group===g?'primary':'border')).join('')+'</div><div class="wrap">'+button('manual','Comparer deux fiches')+button('report','Rapport privé')+manageBtn('personnes','Retour à l’atelier')+'</div>'
+ if(!rows.length)html+='<p>Aucun signalement dans cette sélection.</p>'
+ for(let r of rows.slice(page*12,page*12+12)){
+ let x=r.action
+ html+='<fieldset><legend>'+esc(r.category)+'</legend><strong>'+esc(r.title)+'</strong><p>'+esc(r.why)+'</p><p>'+esc(r.tip)+'</p><div class="wrap">'
+ if(x?.kind==='person')html+=action(x,'Comparer les fiches')
+ else if(x?.kind==='variant'){
+ for(let [i,j] of [[x.a,x.b],[x.b,x.a]])html+='<div><p>'+esc(i+' · '+auditEvent(fact(i))+' · '+refs(fact(i)))+'</p><div class="wrap">'+manageBtn('faits:'+i,'Examiner')+action({...x,a:i,b:j},'Garder cette version')+'</div></div>'
+ }else{
+ if(x)html+=action(x,x.kind==='repeat'?'Réunir les références':'Proposer le lien')
+ if(r.edit)html+=manageBtn(r.edit,'Vérifier et modifier')
+ }
+ html+='</div></fieldset>'
+ }
+ html+='<div class="wrap">'+(page?button('prev','Précédent'):'')+(rows.length>12?'Page '+(page+1)+' sur '+Math.ceil(rows.length/12):'')+(rows.length>(page+1)*12?button('next','Suivant'):'')+'</div>'
+ view(html)
+ }
+ function compare(a,b){
+ check(a!==b&&index.has(a)&&index.has(b),'Choisissez deux fiches distinctes.')
+ actions=[];pending=null;back=()=>compare(a,b)
+ const card=(i,j)=>{
+ let r=index.get(i),p=r.p,docs=new Set([...(p.sources||[]),...(p.photo?[p.photo]:[])]),facts=model.faits.filter(f=>f.personnes.includes(i))
+ for(let s of model.sources)if(s.personnes?.includes(i))docs.add(s.id)
+ for(let x of [...facts,...model.liens.filter(l=>[l.de,l.vers].includes(i))])for(let s of x.sources||[])docs.add(s)
+ return '<fieldset><legend>'+esc(p.nom)+'</legend><p>'+esc([i,p.alias,p.sexe,p.metier,p.recit,p.note].filter(Boolean).join(' · '))+'</p><p>'+esc(r.kin.join(' · '))+'</p>'+facts.map(f=>'<p>'+esc(auditEvent(f))+'</p>').join('')+'<details><summary>Sources ('+docs.size+')</summary>'+[...docs].map(k=>{let s=model.sources.find(x=>x.id===k);return '<p>'+esc([s.titre,s.depot,s.cote,s.vue,s.lecture].filter(Boolean).join(' · '))+'</p>'}).join('')+'</details>'+action({kind:'person',a:i,b:j},'Garder cette fiche')+'</fieldset>'
+ }
+ view('<p>Si les deux fiches désignent la même personne, choisissez celle qui gardera son identifiant et ses valeurs. Vous pourrez relire toutes les modifications avant validation.</p>'+card(a,b)+card(b,a)+'<div class="wrap">'+action({kind:'different',a,b},'Personnes distinctes')+button('home','Retour au rapport')+'</div>')
+ }
+ function preview(x){
+ pending=planAudit(x)
+ view('<h3>'+esc(pending.summary)+'</h3><ul>'+pending.details.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><p>Les versions écartées restent consultables dans les pistes. Une copie de sécurité sera créée avant enregistrement. Le carnet reste séparé.</p><label><input id="auditOK" type="checkbox">J’ai vérifié cette proposition.</label><div class="wrap">'+button('back','Annuler')+button('backup','Sauvegarder en JSON')+button('apply','Valider la modification','primary')+'</div>')
+ }
+ box.onchange=null
+ box.onclick=async e=>{
+ let k=e.target.dataset.audit;if(!k)return
+ try{
+ if(k==='close')box.close()
+ if(k==='home')dashboard()
+ if(k==='back')back()
+ if(k==='backup')backupJSON(model)
+ if(k==='report')download(JSON.stringify({date:today(),alertes:report},null,2),'Controle-prive.json','application/json')
+ if(k.startsWith('group')){group=groups[+k.slice(5)];page=0;dashboard()}
+ if(k==='prev'||k==='next'){page+=k==='prev'?-1:1;dashboard()}
+ if(k==='manual')view(['a','b'].map((k,i)=>'<label>Fiche '+(i+1)+'<select id="audit'+k+'">'+options({'':'Choisir',...ids},'')+'</select></label>').join('')+'<div class="wrap">'+button('compare','Comparer')+button('home','Annuler')+'</div>')
+ if(k==='compare')compare(el('audita').value,el('auditb').value)
+ if(k.startsWith('do')){
+ let x=actions[+k.slice(2)]
+ if(x.kind==='person'&&back===dashboard)compare(x.a,x.b)
+ else preview(x)
+ }
+ if(k==='apply'&&pending){
+ check(el('auditOK').checked,'Confirmez la vérification avant de continuer.')
+ check(db,'Le stockage local est requis.')
+ e.target.disabled=true
+ try{await commit(pending.m,[pending.summary,...pending.details].join('\n'),pending.focus,false,'audit')}catch(err){e.target.disabled=false;throw err}
+ }
+ }catch(err){let node=box.querySelector('[role=alert]');node.textContent=err.message;node.scrollIntoView({block:'nearest'})}
+ }
+ dashboard()
+}
+
+const box=el('editbox'),kinds={personnes:'Personnes',liens:'Liens',sources:'Documents',faits:'Événements',audit:'Contrôle',io:'Sauvegardes'}
 const manageBtn=(k,v,c='border')=>'<button type="button" class="'+c+'" data-edit="'+k+'">'+esc(v)+'</button>'
 const labelOf=x=>x.nom||x.titre||(x.de?person(x.de).nom+' · '+x.type+' → '+person(x.vers).nom:x.type+' · '+(x.date||x.periode||'')+' '+x.texte+' · '+x.personnes.map(i=>person(i).nom).join(', '))
 const options=(o,v)=>Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(t)+'</option>').join('')
 function editMode(key){
+ if(key==='audit'){el('modal').close();return showAudit()}
  box.onchange=null
  let [t,id,focus]=key.split(':'),io=t==='io',list=io?[]:items(t),cur=list.find(x=>x.id===id),x=cur||{statut:'hypothese',prive:true,de:focus,personnes:focus?[focus]:[]}
  const field=(k,l,type='text')=>'<label>'+l+(type==='area'?'<textarea rows="3" name="'+k+'">'+esc(x[k])+'</textarea>':type==='check'?'<input type="checkbox" name="'+k+'" '+(x[k]?'checked':'')+'>':'<input type="'+type+'" name="'+k+'" value="'+esc(x[k])+'">')+'</label>'
@@ -710,7 +975,7 @@ function editMode(key){
  }
  el('modal').close()
  box.innerHTML='<div class="split"><h2>Mon atelier</h2><button class="border" data-do="close">Fermer</button></div><div class="wrap">'+Object.entries(kinds).map(([k,l])=>manageBtn(k,l,k===t?'primary':'border')).join('')+'</div><small>'+(db?'Stockage local · révision '+rev:'Stockage indisponible · export manuel')+'</small><form>'+body+'</form><div role="alert"></div>'
- if(io&&db)box.querySelector('form').insertAdjacentHTML('beforeend','<button type="button" data-do="prior" class="border">Télécharger la copie avant la dernière fusion</button>')
+ if(io&&db)box.querySelector('form').insertAdjacentHTML('beforeend','<button type="button" data-do="prior" class="border">Télécharger la copie avant la dernière fusion</button><button type="button" data-do="beforeAudit" class="border">Copie avant la dernière correction du contrôle</button>')
  if(!box.open)box.showModal()
  box.scrollTop=0
  const fail=e=>{let a=box.querySelector('[role=alert]');a.textContent=e.message;a.scrollIntoView({block:'nearest'})}
@@ -727,6 +992,7 @@ function editMode(key){
  }
  if(act==='close')box.close()
  if(act==='merge')await loadFamily(el('incoming').files[0],true)
+ if(act==='beforeAudit'){const old=await req(db.transaction('projects').objectStore('projects').get(vault+':beforeAudit'));check(old,'Aucune correction enregistrée.');backupJSON(old)}
  if(act==='prior'){let old=await req(db.transaction('projects').objectStore('projects').get(vault+':beforeMerge'));check(old,'Aucune fusion précédente.');backupJSON(old)}
  if(act==='import')await loadFamily(el('incoming').files[0])
  if(act==='back'&&confirm('Restaurer la version précédente ?'))await commit(historyBack[0],'',null,true)
@@ -1210,9 +1476,9 @@ function openDoc(k,imgIndex=0){
  showModal('Source n° '+num[k],view+side,!!img,'doc')
  if(img)el('scan').onerror=()=>{el('scan').parentElement.textContent='Image indisponible. Vérifier la copie locale dans le dossier familial.'}
 }
-const noteKey=vault+':carnet:'+model.reference
+const noteKey=vault+':carnet:'+(model.auditCarnet??model.reference)
 let notes=[],writable=true
-try{notes=JSON.parse(localStorage.getItem(noteKey)||'[]');if(!Array.isArray(notes))throw Error()}catch{notes=[];writable=false}
+try{notes=JSON.parse(localStorage.getItem(noteKey)||'[]');if(!Array.isArray(notes))throw Error();if(Array.isArray(model.renvois)){const redirect=new Map(model.renvois.filter(Array.isArray));notes=notes.map(n=>redirect.has(n.pid)?{...n,pid:redirect.get(n.pid)}:n)}}catch{notes=[];writable=false}
 function addNote(pid='',did=''){
  showModal('Ajouter au journal privé',`<form id="noteform" class="pad stack"><label>Personne associée<select id="np" class="block" style="width:100%">${opt('','Note générale',pid)+personOpts(pid)}</select></label>
  <label>Source associée<select id="nd" class="block" style="width:100%">${opt('','Sans document',did)+A.docs.map(d=>opt(d.id,num[d.id]+' · '+d.title,did)).join('')}</select></label>

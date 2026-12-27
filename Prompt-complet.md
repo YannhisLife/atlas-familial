@@ -1,9 +1,9 @@
 Accompagne-moi dans mon enquête généalogique et construis avec moi mon atlas familial.
 
-Propose en priorité l’application V61 sans Python adaptée à mon système. Vérifie le mode Sur disque et préserve tout projet existant.
+Propose la version web installable https://yannhislife.github.io/atlas-familial/app/ pour un usage hors ligne après chargement ou les applications natives pour les sauvegardes sur disque. Distingue les espaces de stockage et protège les exports privés. Dans Croisements, suis séparément les deux lignées vers chaque ancêtre commun. Vérifie les actes de chaque génération et de l’union. Ne déduis aucun mariage ni cousinage du seul schéma. Vérifie le mode Sur disque et préserve tout projet existant.
 Mac Intel et Apple Silicon, macOS 13 ou ultérieur → https://yannhislife.github.io/atlas-familial/Atlas-Mac.zip
 Windows 10 ou 11 x64 avec Microsoft Edge WebView2 → https://yannhislife.github.io/atlas-familial/Atlas-Windows.zip
- Identifie le dossier Mon-atlas déjà utilisé avant toute mise à jour. Prépare mes modifications dans le brouillon V61 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
+ Identifie le dossier Mon-atlas déjà utilisé avant toute mise à jour. Prépare mes modifications dans le brouillon V62 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
 
 ## Économiser le contexte sans perdre les preuves
 
@@ -33,7 +33,7 @@ Instructions du skill https://yannhislife.github.io/atlas-familial/SKILL.md
 Prompt complet https://yannhislife.github.io/atlas-familial/Prompt-complet.md
 Roue de démonstration https://yannhislife.github.io/atlas-familial/Atlas.html#roue
 
-Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V61 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
+Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V62 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
 
 # Enquête généalogique
 
@@ -233,7 +233,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V61
+## Tableau de bord familial V62
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. La commande Thème propose Système, Clair ou Sombre. La préférence reste dans le navigateur. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -245,9 +245,21 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V61
+## Atelier local V62
 
 Pour commencer avec le stockage navigateur, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
+
+## Installer la version web
+
+Ouvrez https://yannhislife.github.io/atlas-familial/app/ avec une connexion. Sur Mac, utilisez Safari sous macOS Sonoma 14 ou ultérieur puis Fichier et Ajouter au Dock. Sur Windows, utilisez Edge ou Chrome et la commande Installer. Lancez une première fois l’application installée en ligne et attendez la mention Prêt hors ligne. Le bouton App donne accès aux informations d’installation lorsque le projet est ouvert. Testez la réouverture hors ligne avant d’y saisir des données privées.
+
+L’application web garde le projet dans le stockage local du profil. La persistance peut être refusée et n’empêche pas l’effacement volontaire. Les sauvegardes automatiques dans un dossier du système restent propres aux applications natives. Ne confondez jamais les deux espaces. Installez avant import et conservez votre JSON et vos originaux séparément. Si un projet existe déjà, utilisez la fusion contrôlée sur une copie. Les mises à jour du site peuvent nécessiter de fermer toutes les fenêtres puis de rouvrir l’application. Pour une séparation complète du site, privilégiez l’application native.
+
+## Lire les croisements
+
+Dans l’arbre, ouvrez Croisements pour repérer les unions dont les deux branches ont une ascendance commune. Ouvrez un ascendant pour voir les deux chemins, puis Étapes pour consulter les personnes et les statuts. Parenté permet aussi de comparer deux fiches sans union. Exportez la vue en SVG ou en PNG. Si la liste est vide, vérifiez les parents renseignés et le filtre Hypothèses.
+
+Le calcul suit les liens parent vers enfant à rebours. Il retient un chemin court par personne et par branche. Il ne recense pas toutes les possibilités en cas d’implexes multiples. Un même grand-parent à deux générations suggère un cousinage germain. Vérifiez les deux parents intermédiaires, leur fratrie, les éventuelles demi-fratries et l’union sur les actes. Écartez les homonymes et les doublons. Ne créez aucune union, aucun mariage, aucune filiation ni aucun ancêtre à partir du seul dessin. Les traits et les statuts reflètent la saisie existante.
 
 ## Sauvegarder sur disque avec Windows ou macOS
 

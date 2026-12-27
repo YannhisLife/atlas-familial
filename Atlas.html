@@ -511,7 +511,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V61',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V62',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -1869,6 +1869,75 @@ for(const f of F)for(const g of F)if(f.parents.some(k=>g.parents.includes(k))){
 }
 icons.map='M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16'
 icons.wheel='M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 2v6m0 8v6M2 12h6m8 0h6M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8';const sections={tree:'Arbre',wheel:'Roue',map:'Carte',overview:'Synthèse',people:'Personnes',docs:'Sources',stories:'Récits',journal:'Journal'}
+// Ne jamais emprunter une union ni une fratrie déduite pour remonter une ascendance.
+function climb62(id,hyp){
+ const seen=new Map([[id,[{id}]]])
+ for(const [k,path] of seen)for(const r of rel[k]){
+  if(r.l!=='Parent'||!['orig','cor','fam','hyp'].includes(r.s)||(!hyp&&r.s==='hyp')||seen.has(r.id))continue
+  seen.set(r.id,path.concat(r))
+ }
+ return seen
+}
+function compare62(a,b,hyp){
+ if(a===b)return []
+ const x=climb62(a,hyp),y=climb62(b,hyp),out=[]
+ const u=rel[a].find(r=>r.id===b&&r.l==='Union'&&['orig','cor','fam','hyp'].includes(r.s)&&(hyp||r.s!=='hyp'))
+ for(const [i,left] of x){
+  const right=y.get(i)
+  if(!right||left.length<2||right.length<2||right.slice(0,-1).some(r=>left.some(k=>k.id===r.id)))continue
+  const m=left.length-1,n=right.length-1
+  const title=m===2&&n===2?'Cousinage germain possible':m===1&&n===1?'Parent commun':'Ancêtre commun'
+  const proof=rank[Math.max(...[...left,...right,u].filter(r=>r?.s).map(r=>rank.indexOf(r.s)))]
+  out.push({left,right,u,i,title,proof,m,n})
+ }
+ return out.sort((a,b)=>a.m+a.n-b.m-b.n)
+}
+const cache62=new Map()
+function pairs62(hyp){
+ if(cache62.has(hyp))return cache62.get(hyp)
+ let list=[]
+ for(let a of ids)for(let r of rel[a])if(r.l==='Union'&&a<r.id){
+  const paths=compare62(a,r.id,hyp).filter(x=>x.u)
+  if(paths.length)list.push({a,b:r.id,paths})
+ }
+ cache62.set(hyp,list);return list
+}
+let choices62=[]
+function section62(list){
+ choices62=[]
+ return list.map(({a,b,paths})=>'<section class="stack" style="border-top:1px solid var(--line);padding:16px 0"><h3>'+esc(P[a].name)+' &amp; '+esc(P[b].name)+'</h3>'+paths.map(x=>{
+ const k=choices62.push(x)-1
+ return '<div class="stack"><strong>'+x.title+' · '+x.m+' et '+x.n+' génération(s)</strong><div>'+badge(x.proof)+' <small>Statut le plus fragile</small></div>'+btn('meet62:'+k,'Remonter à '+esc(P[x.i].name),'tree','border')+'</div>'
+ }).join('')+'</section>').join('')
+}
+function show62(id){
+ const list=pairs62(uncertain).filter(t=>!id||t.paths.some(x=>x.left.concat(x.right).some(r=>r.id===id)))
+ showModal('Croisements de branches','<div class="pad stack"><p>Les deux branches remontent par les filiations saisies. Une union ne prouve ni le mariage ni le cousinage. Chaque bouton ouvre les deux chemins vers une même personne.</p>'+btn('toggle62',uncertain?'Masquer les hypothèses':'Inclure les hypothèses','', 'border','', 'data-person62="'+esc(id||'')+'"')+(section62(list)||empty('Aucun ancêtre commun repéré pour ces unions. Des filiations peuvent manquer.'))+'</div>')
+}
+function detail62(x){
+ return '<div class="pad stack">'+(x.u?'<div>Union '+badge(x.u.s)+'</div>':'')+[x.left,x.right].map(p=>'<section><h3>'+esc(P[p[0].id].name)+'</h3>'+pathList(p)+'</section>').join('')+'</div>'
+}
+function layout62(x){
+ lastBranchKey=null;continuous=null;shown=visible();layout={};returns57=[];portals={};branchRows=[];connectors=[];sides=[]
+ H=shown.some(k=>cardHeight33(k)>118)?184:118
+ const step=H+67,base=82+Math.max(x.m,x.n)*step
+ worldW=860;worldH=base+H+42
+ for(let i of shown)portals[i]=[]
+ layout[x.i]={x:430-W/2,y:82,tone:0}
+ for(let [side,path] of [x.left,x.right].entries())path.slice(0,-1).forEach(({id},j)=>layout[id]={x:side?564:48,y:base-j*step,tone:side+1})
+}
+function edges62(x,paint){
+ const top=82+cardHeight33(x.i)
+ let html=txt(430,30,x.title,18,'#39694f',true,true)+txt(430,54,'Deux branches · '+x.m+' et '+x.n+' génération(s) · '+label[x.proof],12,'#57534d',false,true)
+ for(let [side,path] of [x.left,x.right].entries())for(let j=1;j<path.length;j++){
+  const p=layout[path[j].id],c=layout[path[j-1].id],y=p.y+cardHeight33(path[j].id),cx=c.x+W/2,s=path[j].s
+  const d=j===path.length-1?'M'+(side?480:380)+' '+top+'v26H'+cx+'V'+c.y:'M'+cx+' '+y+'V'+c.y
+  html+=paint(d,s,'Filiation')+txt(cx+10,c.y-14,label[s],11,colors[s],true)
+ }
+ if(x.u){const y=layout[x.left[0].id].y+58;html+=paint('M296 '+y+'H564',x.u.s,'Union')+txt(430,y-12,'Union · '+label[x.u.s],12,colors[x.u.s],true,true)}
+ return '<g data-crossing="true">'+html+'</g>'
+}
+
 function siblings59(id){
  const parents=i=>rel[i].filter(r=>r.l==='Parent'&&(uncertain||r.s!=='hyp'))
  const direct=rel[id].filter(r=>r.l==='Fratrie'&&r.info!=='Parent commun dans l’arbre'&&(uncertain||r.s!=='hyp'))
@@ -1999,7 +2068,7 @@ function toolbar(){
  el('bar').innerHTML=btn('back','','back','','Précédent',past.length?'':'disabled')+btn('forward','','next','','Suivant',future.length?'':'disabled')+
  btn('me','Repère','home','',P[ref].name)+'<span class="barline"></span><select id="mode" aria-label="Étendue de l’arbre">'+Object.entries(modes).filter(([k])=>k!=='route'||mode==='route').map(([k,v])=>opt(k,v,mode)).join('')+'</select>'+
  `<span class="grow muted hideN">${shown.length} fiche${shown.length>1?'s':''} · ${esc(P[root].name.split(' (')[0])}</span>`+
- btn('tales','<span class="hideN">Récits</span>','stories',showTales?'selected':'','Encarts d’histoire sur les fiches',`aria-pressed="${showTales}"`)+btn('kin','Parenté','kin','','Chercher un chemin entre deux personnes')+btn('photo','<span class="hideN">Photos</span>','photo',showPhoto?'selected':'','Afficher ou masquer les portraits')+
+ btn('tales','<span class="hideN">Récits</span>','stories',showTales?'selected':'','Encarts d’histoire sur les fiches',`aria-pressed="${showTales}"`)+btn('kin','Parenté','kin','','Chercher un chemin entre deux personnes')+btn('cross62','Croisements · '+pairs62(uncertain).length,'tree','','Unions avec une ascendance commune')+btn('photo','<span class="hideN">Photos</span>','photo',showPhoto?'selected':'','Afficher ou masquer les portraits')+
  (mode==='route'?btn('routeinfo','Étapes','tree'):btn('hyp','Hypothèses','',uncertain?'selected':'','Afficher ou masquer les liens hypothétiques',`aria-pressed="${uncertain}"`))+
  btn('panel','','panel',drawer?'selected':'','Fiche individuelle')
  el('legend').innerHTML='<a href="https://www.linkedin.com/in/yannmichiels/" target="_blank" rel="noopener noreferrer" style="color:#99402c;text-underline-offset:3px">Yannick Michiels · LinkedIn ↗</a>'+['orig','cor','fam','hyp'].map(k=>`<span><i style="border-color:${colors[k]};border-top-style:${k==='hyp'||k==='cor'?'dashed':k==='fam'?'dotted':'solid'}"></i>${label[k]}</span>`).join('')+`<span>∗ À confirmer</span><span id="tone57" hidden>Teintes des cartes · Groupes de proches</span>${returns57.length?'<span>↗ Même numéro · Aller au proche</span>':''}<span class="grow"></span><span>${ico('tree')}${A.version} · ${ids.length} personnes · ${A.docs.length} sources</span>`
@@ -2327,6 +2396,7 @@ function drawContinuous(paint){
 
 let lastBranchKey=''
 function arrange(){
+ if(mode==='route'&&route.cross62)return layout62(route.cross62)
  if(mode==='siblings')return familyLayout59()
  const key=JSON.stringify([mode,root,uncertain,showTales,visible()])
  if(lastBranchKey===key)return
@@ -2628,6 +2698,7 @@ function links(){
   let dash=({cor:'18 6',hyp:'9 7',fam:'3 6'})[s]||'none'
   return '<g class="edge" fill="none" stroke-linejoin="round" stroke-linecap="butt"><title>'+esc(title+' · '+A.statuts[s])+'</title><path d="'+d+'" stroke="#f5f3ee" stroke-width="5"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-width="2.2" style="stroke-width:var(--twig,2.2)" stroke-dasharray="'+dash+'"/></g>'
  }
+ if(mode==='route'&&route.cross62)return edges62(route.cross62,paint)
  if(mode==='siblings')return familyLinks59(paint)
  if(continuous)return drawContinuous(paint)
  for(let e of sides){
@@ -2759,7 +2830,7 @@ function renderTree(fit=true){
  const m=el('mini');m.hidden=shown.length<12
  const s=Math.min(164/worldW,82/worldH);m.dataset.s=s
  $('#mini svg').innerHTML=`<g transform="translate(${(174-worldW*s)/2} ${(92-worldH*s)/2}) scale(${s})">${shown.map(i=>`<rect x="${layout[i].x}" y="${layout[i].y}" width="${W}" height="${layout[i].height}" fill="${i===selected?'#a64b32':'#b9b3a5'}"/>`).join('')}<rect id="viewport" stroke="#a64b32" fill="#a64b3212" stroke-width="${1/s}"/></g>`
- el('gens').innerHTML=uniq(shown.map(i=>P[i].g)).map(g=>`<span title="${gen(g)}" data-y="${layout[shown.find(i=>P[i].g===g)].y}">${g===0?'G0':g>0?'G−'+g:'G+'+-g}</span>`).join('')
+ el('gens').innerHTML=mode==='route'&&route.cross62?'':uniq(shown.map(i=>P[i].g)).map(g=>`<span title="${gen(g)}" data-y="${layout[shown.find(i=>P[i].g===g)].y}">${g===0?'G0':g>0?'G−'+g:'G+'+-g}</span>`).join('')
  if(fit)fitView();else transform()
 }
 function transform(){
@@ -2900,6 +2971,7 @@ function renderPanel(){
  panel.hidden=!drawer;if(!drawer)return
  const p=P[selected],id=selected
  const bio=[
+ pairs62(uncertain).some(t=>t.paths.some(x=>x.left.concat(x.right).some(r=>r.id===id)))?btn('cross62:'+id,'Voir les branches communes','tree','border'):'',
  '<div class="wrap">'+manageBtn('personnes:'+id,'Modifier')+manageBtn('liens::'+id,'Relier')+manageBtn('faits::'+id,'Événement')+manageBtn('sources::'+id,'Document')+btn('pivot:'+id,'Roue','wheel','border')+pathButton34(id)+(savedList34?btn('revisit34','Retour aux cartes','back','border'):'')+'</div>',
  
  geoNames.includes(id)?btn('geoPerson:'+id,'Voir les lieux sur la carte','map','border'):'',
@@ -2986,7 +3058,8 @@ function kin(){
  function compute(){
  let a=el('ka').value,b=el('kb').value
  candidate=routeBetween(a,b,false);if(!candidate.length&&el('kh').checked)candidate=routeBetween(a,b,true)
- el('kresult').innerHTML=candidate.length?btn('trace','Voir dans l’arbre','tree','primary')+pathList(candidate):empty('Aucun chemin avec ces critères.')
+ const shared=compare62(a,b,el('kh').checked)
+ el('kresult').innerHTML=(shared.length?section62([{a,b,paths:shared}]):'')+(candidate.length?btn('trace','Voir dans l’arbre','tree','primary')+pathList(candidate):empty('Aucun chemin avec ces critères.'))
  }
  for(const i of ['ka','kb','kh'])el(i).onchange=compute
  compute()
@@ -3220,9 +3293,15 @@ document.addEventListener('click',e=>{
  case 'minus':zoomAt(zoom/1.22);break
  case 'plus':zoomAt(zoom*1.22);break
  case 'one':zoomAt(1);break
+ case 'cross62':show62(k);break
+ case 'toggle62':uncertain=!uncertain;renderTree();show62(b.dataset.person62);break
+ case 'meet62':{
+  let x=choices62[+k];if(!x)break
+  remember();modal.close();route=[...x.left,...x.right.slice(0,-1).reverse()];route.cross62=x;mode='route';root=x.left[0].id;selected=x.right[0].id;drawer=false;section='tree';navbar();renderTree();break
+ }
  case 'kin':kin();break
  case 'trace':remember();route=candidate;mode='route';uncertain=true;root=route[0].id;selected=route.at(-1).id;drawer=false;section='tree';navbar();renderTree();break
- case 'routeinfo':showModal('Étapes du parcours','<div class="pad">'+pathList(route)+'</div>');break
+ case 'routeinfo':if(route.cross62){showModal('Les deux lignées',detail62(route.cross62));break}showModal('Étapes du parcours','<div class="pad">'+pathList(route)+'</div>');break
  case 'clear':dossierFilter='';page(section);break
  case 'story':storyTab=k;page(section,query);break
  case 'log':logTab=k;page('journal');break

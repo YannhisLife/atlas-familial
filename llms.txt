@@ -15,3 +15,5 @@
 ## Démonstration
 
 - [Atlas fictif](https://yannhislife.github.io/atlas-familial/Atlas.html) : les personnages et les liens illustrent le fonctionnement du logiciel. Ils ne constituent pas une source généalogique.
+- [Album V72](https://yannhislife.github.io/atlas-familial/Album.html) (fictif). [Cinq vues](https://yannhislife.github.io/atlas-familial/#atlas) de la même famille. Le plan de la vue Mémoire est décoratif.
+- Pour préparer une question ciblée, utiliser Exporter puis Question pour l’IA. Relire les données pseudonymisées avant tout partage. Ne jamais déduire une filiation certaine d’un lien de fratrie.

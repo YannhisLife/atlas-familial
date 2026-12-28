@@ -392,6 +392,15 @@ Place les générations anciennes en haut et les descendants en bas. Garde une s
 Avant de livrer, compare le nombre de fiches et les liens visibles avec la sélection. Vérifie les générations, unions successives, fratries, branches isolées et chemins communs. Conserve les écarts et les incertitudes. Ne modifie jamais une relation pour éviter un croisement. Dans Exporter, choisis Arbre PDF pour la planche complète en image, PNG HD pour le zoom ou SVG vectoriel pour agrandir les textes et les traits. Fiche PDF imprime seulement la fiche. Rouvre les exports, compare les couleurs et regarde les bords, le centre et les intersections à fort grossissement. Ne diffuse qu’une démonstration fictive.
 
 
+## Reprendre avec ChatGPT ou Claude
+
+Dans l’Atlas, ouvre « Reprendre avec l’IA » depuis l’aide (?), Exporter ou Gérer → Sauvegardes. Pour découvrir le parcours sans modifier ton projet, choisis « Essayer avec Louise ». Pour continuer, choisis « Mon arbre ».
+
+1. Exporte la sauvegarde JSON et garde l’original, les pièces et le carnet privé à part. Ne transmets que les données autorisées, après relecture. En cas de doute, prépare un extrait et saisis les résultats à la main. Ses codes sont temporaires.
+2. Choisis ChatGPT ou Claude, copie le message et joins uniquement la copie vérifiée. Rien ne part automatiquement. Demande d’abord un bilan et la piste à suivre. Préserve les identifiants, les champs, les médias et les liens. Cite chaque preuve. Signale les contradictions.
+3. Si le fichier complet Atlas-enrichi.json est disponible, compare-le à l’arbre ouvert dans le guide. Ne remplace jamais l’original. Si le retour est partiel, fournis les changements à vérifier manuellement.
+4. Contrôle les rapprochements, les doublons et les sources. Après accord, valide la fusion en brouillon. Relis les changements avant de synchroniser puis vérifie la fiche et exporte une nouvelle copie. Avec Codex et une autorisation explicite, sauvegarde puis modifie le JSON local et vérifie le résultat.
+
 ## Suivre une branche au zoom
 
 Dans la vue d’ensemble, suis les couleurs des familles et les repères de génération à gauche. Le trait fin pointe vers la rangée correspondante. Sur un écran très bas, agrandis la vue pour retrouver les repères intermédiaires. Le tracé compare plusieurs positions pour les foyers. Une ligne commune à plusieurs enfants peut être neutre lorsque les preuves diffèrent. Lis alors le statut sur la partie qui aboutit à chaque enfant. Un pont graphique ne suppose aucun lien familial.

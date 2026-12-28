@@ -1,0 +1,36 @@
+{
+  "titre": "Louise Martin · Exercice fictif",
+  "reference": "P1",
+  "focus": "P1",
+  "personnes": [
+    {
+      "id": "P1",
+      "nom": "Louise Martin",
+      "prive": false,
+      "sources": [
+        "S1"
+      ],
+      "metier": "couturière"
+    }
+  ],
+  "liens": [],
+  "faits": [],
+  "journal": [],
+  "pistes": [],
+  "sources": [
+    {
+      "id": "S1",
+      "titre": "Mariage à Namur, 1910 · Exercice fictif",
+      "preuve": "Extrait inventé pour le guide « Louise Martin, couturière ».",
+      "limite": "Exemple pédagogique. Aucun acte réel consulté.",
+      "depot": "Exercice Atlas",
+      "cote": "Fictive",
+      "droits": "Exemple fictif",
+      "statut": "hypothese",
+      "personnes": [
+        "P1"
+      ]
+    }
+  ],
+  "media": {}
+}

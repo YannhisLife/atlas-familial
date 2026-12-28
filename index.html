@@ -16,7 +16,7 @@ kbd{font:500 12px Montserrat;border:0;border-radius:5px;padding:1px 5px}
 
 nav a,#results a{display:flex;text-decoration:none;gap:12px;color:var(--ink);font-weight:530;align-items:center;padding:9px 12px;border-radius:10px;line-height:1.4;font-size:13px;margin:2px 0}
 nav .ico{width:17px;color:var(--grey)}nav a:hover,#results a:hover,nav [aria-current]{background:var(--mint);color:var(--green)}nav [aria-current]{font-weight:720}
-#results:not(:empty){font-size:14px;padding-top:16px}nav,#results{margin-bottom:0}nav{padding:21px 0}nav a:nth-child(6),nav a:nth-child(10){margin-top:22px}
+#results:not(:empty){font-size:14px;padding-top:16px}nav,#results{margin-bottom:0}nav{padding:21px 0}nav a:nth-child(7),nav a:nth-child(11){margin-top:22px}
 .author{margin-top:auto;padding:16px 10px 6px;font-size:12px}.author>div{display:flex;align-items:center;gap:11px}.author img{border-radius:50%}.author span{color:var(--grey);font-size:11px}.author strong{display:block;font-size:13px;letter-spacing:-.3px}.author p{margin:10px 0 7px;font-size:11.5px}.author a{margin-right:15px;text-decoration:none}.author a:hover{text-decoration:underline}
 main{width:min(100%,1080px);padding:0 clamp(34px,5.3vw,86px) 100px;margin:auto;min-width:0}
 .top,.top a,.actions,.row,.primary,button,.files a{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -95,9 +95,45 @@ body:has(#previews dialog[open]){overflow:hidden}
 #previews dialog img{cursor:zoom-in;max-height:calc(94vh - 78px);object-fit:contain}
 #previews dialog .vZoom{cursor:zoom-out;max-height:none;max-width:none;width:1920px}
 @media(max-width:540px){.vTabs button{flex:1 1 28%;padding:8px 4px}.vControls button{padding:8px}.vControls strong{min-width:5.7em}#previews .vNote{min-height:0}}
+#json{scroll-margin-top:26px}
+.jsonGuide{background:var(--soft);border-radius:18px;padding:clamp(16px,3vw,30px);margin-top:22px}
+.jsonFlow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr) 24px) minmax(0,1fr);gap:0;align-items:stretch}
+.jsonFlow button{display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px;position:relative;padding:13px 3px;color:var(--green);background:white;line-height:1.35;font-size:13px;min-width:0}
+.jsonFlow button .ico{width:26px;height:26px;stroke-width:1.65}
+.jsonFlow button[aria-selected=true]{background:var(--green);color:white}
+
+.jsonGuide article{font-size:14px;line-height:1.62}
+.jsonGuide article h3{margin:23px 0 11px;font-size:clamp(18px,2vw,22px)}
+.jsonGuide article p{margin:10px 0}
+#json strong{color:var(--ink);font-weight:690}
+.jsonGuide code{font-size:.95em;color:var(--green);overflow-wrap:anywhere}
+.jsonTry,.jsonAsk{background:white;border-radius:12px;padding:14px 18px}
+.jsonGuide article .jsonTry{margin-top:17px}
+.jsonAsk blockquote{margin:0 0 13px;font-size:14px;line-height:1.62;padding:0}
+.jsonAsk button,.jsonFoot button{min-height:44px}
+.jsonAsk button{gap:8px}
+.jsonFoot{margin-top:21px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.jsonFoot button{font-size:13px;padding:10px 15px}
+.jsonFoot button:first-child{color:var(--green);background:var(--mint)}
+.jsonFoot button:disabled{opacity:.55;cursor:default}
+.jsonPrivacy{font-size:14px}
+.jsonResult{display:flex;align-items:center;gap:16px;margin-block:16px}
+.jsonResult div{display:grid;flex:1;background:white;border-radius:10px;padding:12px 16px}
+.jsonResult div:last-child{background:var(--mint);color:var(--green)}
+.jsonResult div span{font-size:13px}
+.jsonResult>span{font-size:23px;color:var(--green)}
+@media(hover:hover){.jsonFlow button:not([aria-selected=true]):hover,.jsonFoot button:first-child:not(:disabled):hover{background:#d9ebe4}}
+@media(max-width:950px){#json{scroll-margin-top:82px}}
+@media(max-width:620px){
+.jsonGuide{padding:16px 13px}.jsonFlow{grid-template-columns:repeat(3,minmax(0,1fr) 14px) minmax(0,1fr)}.jsonFlow button{font-size:11px;letter-spacing:-.03em;padding:11px 1px;justify-content:flex-start}.jsonFlow button .ico{width:22px;height:22px}.jsonFoot button{padding:9px 10px;font-size:12px}.jsonResult{gap:8px}.jsonResult div{padding:9px;font-size:13px;line-height:1.45}.jsonResult div span{font-size:12px}.jsonTry,.jsonAsk{padding:13px}
+}
+@media(max-width:380px){.jsonFlow{grid-template-columns:repeat(3,minmax(0,1fr) 11px) minmax(0,1fr)}.jsonFlow button{font-size:10px}.jsonResult>span{font-size:16px}.jsonResult{gap:5px}}
+@media print{.jsonGuide article[hidden]{display:block!important}.jsonFoot,#jsonCopy{display:none!important}}
+.jsonArrow{width:85%;max-width:18px;place-self:center;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jsonGuide{scroll-margin-top:84px}
 </style></head>
 <body><a class="skip" href="#debut">Aller au guide</a><header><a class="brand" href="#debut"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" fill="#256962" rx="13"/><path d="M21 33V14m0 13Q9 25 9 16m12 11q12-2 12-11" stroke="white" fill="none" stroke-width="2.2"/><circle cx="21" cy="11" r="4.3" fill="#f2904b"/><circle cx="9" cy="15" r="3.3" fill="white"/><circle cx="33" cy="15" r="3.3" fill="white"/></svg>Atlas familial</a><button id="menu" aria-expanded="false" aria-controls="side"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button></header>
-<div class="layout"><aside id="side"><a class="brand" href="#debut"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" fill="#256962" rx="13"/><path d="M21 33V14m0 13Q9 25 9 16m12 11q12-2 12-11" stroke="white" fill="none" stroke-width="2.2"/><circle cx="21" cy="11" r="4.3" fill="#f2904b"/><circle cx="9" cy="15" r="3.3" fill="white"/><circle cx="33" cy="15" r="3.3" fill="white"/></svg>Atlas familial</a><label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></svg><input id="find" type="search" placeholder="Rechercher…" aria-label="Rechercher dans le guide"><kbd>/</kbd></label><div id="results" aria-live="polite"></div><nav aria-label="Guide"><a href="#debut"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg>Par où commencer ?</a><a href="#choix"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></svg>Ma première recherche</a><a href="#relances"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-6 4v-4H3z M8 9h8m-8 4h5"/></svg>Relancer la recherche</a><a href="#prompt"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg>Prompt complet</a><a href="#assistant"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-6 4v-4H3z M8 9h8m-8 4h5"/></svg>ChatGPT et Claude</a><a href="#codex"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10"/></svg>Le skill dans Codex</a><a href="#import"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6v5H9z M12 7v5M5 16v-4h14v4M2 16h6v5H2zm14 0h6v5h-6z"/></svg>J’ai déjà un arbre</a><a href="#atelier"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4m-5 0h10"/></svg>Installer l’atlas</a><a href="#outils"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v6h5 M9 13h6m-6 4h5"/></svg>Vérifier mes sources</a><a href="#atlas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6v5H9z M12 7v5M5 16v-4h14v4M2 16h6v5H2zm14 0h6v5h-6z"/></svg>L’Atlas en images</a><a href="#fichiers"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Téléchargements</a><a href="#licence"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 10h6M9 14h6M9 18h3"/></svg>Licence</a><a href="#faq"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM9 9c0-4 7-4 6 0 0 2-3 2-3 5m0 3h.1"/></svg>Questions fréquentes</a><a href="Atlas.html"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>Voir la démo</a></nav>
+<div class="layout"><aside id="side"><a class="brand" href="#debut"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" fill="#256962" rx="13"/><path d="M21 33V14m0 13Q9 25 9 16m12 11q12-2 12-11" stroke="white" fill="none" stroke-width="2.2"/><circle cx="21" cy="11" r="4.3" fill="#f2904b"/><circle cx="9" cy="15" r="3.3" fill="white"/><circle cx="33" cy="15" r="3.3" fill="white"/></svg>Atlas familial</a><label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></svg><input id="find" type="search" placeholder="Rechercher…" aria-label="Rechercher dans le guide"><kbd>/</kbd></label><div id="results" aria-live="polite"></div><nav aria-label="Guide"><a href="#debut"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg>Par où commencer ?</a><a href="#choix"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></svg>Ma première recherche</a><a href="#relances"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-6 4v-4H3z M8 9h8m-8 4h5"/></svg>Relancer la recherche</a><a href="#prompt"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg>Prompt complet</a><a href="#assistant"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-6 4v-4H3z M8 9h8m-8 4h5"/></svg>ChatGPT et Claude</a><a href="#json"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4l4 4m-4-4 4-4"/></svg>Le JSON avec ChatGPT</a><a href="#codex"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10"/></svg>Le skill dans Codex</a><a href="#import"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6v5H9z M12 7v5M5 16v-4h14v4M2 16h6v5H2zm14 0h6v5h-6z"/></svg>J’ai déjà un arbre</a><a href="#atelier"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M12 17v4m-5 0h10"/></svg>Installer l’atlas</a><a href="#outils"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v6h5 M9 13h6m-6 4h5"/></svg>Vérifier mes sources</a><a href="#atlas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6v5H9z M12 7v5M5 16v-4h14v4M2 16h6v5H2zm14 0h6v5h-6z"/></svg>L’Atlas en images</a><a href="#fichiers"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Téléchargements</a><a href="#licence"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 10h6M9 14h6M9 18h3"/></svg>Licence</a><a href="#faq"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM9 9c0-4 7-4 6 0 0 2-3 2-3 5m0 3h.1"/></svg>Questions fréquentes</a><a href="Atlas.html"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>Voir la démo</a></nav>
 <div class="author"><div><img src="yannick-michiels.jpg" width="48" height="48" alt="Yannick Michiels"><div><strong>Yannick Michiels</strong><span>Entrepreneur</span></div></div><a href="https://www.linkedin.com/in/yannmichiels/">LinkedIn ↗</a><a href="https://github.com/YannhisLife">GitHub ↗</a></div></aside>
 <main id="debut"><div class="intro"><div class="hero"><h1><span>Mon arbre généalogique,</span><br><em>je commence par qui ?</em></h1>
 <p>Vous n’avez encore rien sur votre arbre ? Même si vous ne connaissez votre grand-mère que par son surnom, on peut déjà commencer.</p>
@@ -109,7 +145,7 @@ body:has(#previews dialog[open]){overflow:hidden}
 <div class="choices"><button aria-pressed="true" data-choice="0">Je pars de zéro</button><button aria-pressed="false" data-choice="1">J’ai un acte</button><button aria-pressed="false" data-choice="2">J’ai déjà un arbre</button></div>
 <div class="first" aria-live="polite"><div><p>Demandez à un proche où vivait votre grand-mère et comment on l’appelait à la maison. Notez ses mots tels quels. Vous avez déjà une première piste.</p><blockquote id="example">« Ma grand-mère, tout le monde l’appelait Rose. Elle vivait près de Namur. Je ne connais pas son nom de jeune fille. Qu’est-ce que je peux demander à ma famille pour commencer ? »</blockquote><a href="#assistant">Commencer avec ChatGPT ou Claude →</a></div>
 <div hidden><p>Commencez par lire la marge. Une mention ajoutée à côté d’une naissance peut vous donner la date et la commune d’un mariage. Gardez une copie de la page entière avec sa référence.</p><a href="#acte">Voir comment lire un acte →</a></div>
-<div hidden><p>Gardez votre original. Exportez une copie en GEDCOM ou GEDZIP depuis votre logiciel. Comparez quelques fiches avec l’original avant de poursuivre.</p><a href="#import">Reprendre mon arbre →</a></div></div></section><div class="clue"><h3>Un événement, une commune et une année, même approximative</h3>
+<div hidden><p>Gardez votre original. Exportez une copie en GEDCOM ou GEDZIP depuis votre logiciel. Comparez quelques fiches avec l’original avant de poursuivre.</p><a href="#json">Enrichir mon JSON avec ChatGPT →</a><p><a href="#import">Importer mon arbre depuis un autre logiciel →</a></p></div></div></section><div class="clue"><h3>Un événement, une commune et une année, même approximative</h3>
 <p>Si vous le pouvez, partez d’un événement qui remonte à <strong>plus de 100 ans</strong>. Une naissance, un baptême, un mariage ou un décès, par exemple. Ça donne à l’IA un lieu où chercher et un registre à ouvrir.</p>
 <blockquote>« D’après ma tante, Louise Martin s’est mariée à Namur, en Belgique, vers 1910. Peux-tu regarder dans les tables de 1905 à 1915, puis retrouver l’acte de mariage ? »</blockquote>
 <p>Les 100 ans sont un repère. L’accès dépend du pays, du dépôt et du type d’acte. Si vous ne connaissez que la paroisse ou le village, dites-le aussi.</p></div>
@@ -542,12 +578,52 @@ Dans l’arbre complet, respecte les espaces entre groupes indépendants. « Bra
 <p>Quand deux actes se contredisent, à quoi bon envoyer tout l’arbre ? Sélectionnez une personne, puis ouvrez <strong>Exporter → Question pour l’IA</strong>. L’Atlas prépare un court extrait avec des identifiants à la place des noms. Relisez-le et retirez ce qui pourrait encore identifier un proche. Vous choisissez ensuite quoi copier dans ChatGPT ou Claude.</p>
 <blockquote>Deux sœurs ont grandi à la même adresse. Seul l’acte de naissance de l’aînée donne les noms de ses parents. Qu’est-ce qui permettrait de savoir si elles ont aussi le même père ?</blockquote>
 <p>Pour avoir un autre regard, essayez la même question dans une discussion vierge, par exemple avec Gemini, sans lui donner votre conclusion. Demandez quelle pièce permettrait de départager les hypothèses. Même si les trois IA sont d’accord, il reste à lire l’acte.</p>
-</section><section id="codex"><h2>Installation dans Codex</h2><p>Décompressez <a href="Enquete-genealogique.zip" download>le skill</a> dans <code>~/.agents/skills/</code>. Vérifiez que le fichier <code>enquete-genealogique/SKILL.md</code> s’y trouve. Ouvrez une nouvelle session dans un dossier privé vide et envoyez ce message.</p>
+</section>
+<section id="json">
+<h2>Comment ajouter les découvertes de l’IA à mon arbre ?</h2>
+<p>Perso, j’utilise <a href="#codex">Codex</a>. Avec mon accord, il peut mettre à jour le JSON directement sur mon Mac. C’est le fichier qui regroupe les fiches, les liens et les sources de mon arbre.</p>
+<p>Avec <strong>ChatGPT</strong>, vous lui envoyez une copie du fichier. Il vous la renvoie enrichie, puis vous la réimportez dans l’Atlas. C’est vous qui validez les ajouts 😉</p>
+<div class="jsonGuide">
+<div class="jsonFlow" aria-label="Le trajet du fichier JSON en quatre étapes">
+<button type="button" id="json-tab-export" aria-controls="json-export"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg>Exporter</button><svg class="jsonArrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg><button type="button" id="json-tab-chat" aria-controls="json-chat"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-6 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM7 9h10M7 12.5h6"/></svg>ChatGPT</button><svg class="jsonArrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg><button type="button" id="json-tab-compare" aria-controls="json-compare"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v16h5M15 4h5v16h-5M7 12h10M14 9l3 3-3 3M10 9l-3 3 3 3"/></svg>Comparer</button><svg class="jsonArrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg><button type="button" id="json-tab-confirm" aria-controls="json-confirm"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M8 12l3 3 5-6"/></svg>Valider</button>
+</div>
+<article id="json-export">
+<h3>Où trouver mon fichier JSON ?</h3>
+<p>Dans <a href="app/" target="_blank" rel="noopener">l’Atlas ↗</a>, cliquez sur <strong>Gérer → Sauvegardes → Sauvegarde JSON</strong>. Le fichier téléchargé s’appelle par exemple <code>Atlas-2026-12-28.json</code>.</p>
+<p>Gardez cet original sur votre ordinateur. Faites une copie que vous renommerez <code>Atlas-recherche.json</code>. Le carnet privé s’exporte à part via <strong>Exporter → Carnet privé · JSON</strong>.</p>
+<p class="jsonTry"><strong>Pour faire l’exercice</strong>, <a href="exemples/Louise-depart.json" download>téléchargez le JSON fictif de Louise</a>. Ouvrez l’Atlas dans un autre profil de navigateur. Si un arbre est déjà ouvert, arrêtez-vous là. Dans un projet vide, choisissez <strong>Importer un arbre</strong>, sélectionnez le fichier puis cliquez sur <strong>Importer et remplacer</strong>. Confirmez, puis utilisez <strong>Synchroniser</strong> pour valider la fiche de départ.</p>
+</article>
+<article id="json-chat">
+<h3>Qu’est-ce que j’envoie à ChatGPT ?</h3>
+<p>Dans notre exemple fictif, on a déjà la fiche de Louise Martin. Sur son acte de mariage, un mot attire mon attention… « couturière ». Comment ajouter son métier sans créer une deuxième Louise ?</p>
+<p>Dans <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>, joignez la copie avec le bouton <strong>+</strong> ou glissez-la dans la conversation. Pour éviter de partager des données privées, faites votre premier essai avec <a href="exemples/Louise-depart.json" download>le JSON fictif de Louise</a> et ce message.</p>
+<div class="jsonAsk"><blockquote id="jsonQuestion">Voici mon arbre au format JSON Atlas. Dans cet exemple fictif, je lis « Louise Martin, couturière » dans un acte de mariage à Namur en 1910. Complète le métier sur sa fiche existante et relie cette mention à une source signalée comme fictive. Garde la structure, les identifiants et toutes les autres données. Si tu as un doute, demande-moi. Résume les changements et rends-moi le fichier complet à télécharger sous le nom Atlas-enrichi.json.</blockquote>
+<button type="button" class="primary" id="jsonCopy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier le message</span></button></div>
+<p>Pour votre propre recherche, adaptez le message et joignez uniquement les données que vous pouvez partager. Si le chat ne peut pas produire de fichier, saisissez les ajouts vérifiés dans <strong>Gérer</strong>.</p>
+</article>
+<article id="json-compare">
+<h3>Comment récupérer le métier de Louise ?</h3>
+<p>Téléchargez <code>Atlas-enrichi.json</code> depuis la conversation. Gardez-le à côté de l’original, sous un nom différent. Pour l’exercice, vous pouvez aussi utiliser <a href="exemples/Atlas-enrichi.json" download>le fichier de réponse fictif</a>.</p>
+<p>Rouvrez l’arbre de départ. Dans <strong>Gérer → Sauvegardes</strong>, descendez jusqu’à <strong>Ajouter un arbre ou remplacer le projet</strong>. Sélectionnez le fichier enrichi et cliquez sur <strong>Comparer et fusionner</strong>.</p>
+<p><strong>Évitez « Importer et remplacer »</strong> sur un arbre déjà rempli. Cette option remplace le projet ouvert.</p>
+<p>Vérifiez qu’il s’agit de la même Louise. Dans cet exemple, choisissez <strong>Rapprocher de Louise Martin</strong>, puis <strong>Examiner le bilan</strong>. Pour un homonyme, gardez une fiche distincte.</p>
+</article>
+<article id="json-confirm">
+<h3>Une seule Louise, avec son métier et la source</h3>
+<div class="jsonResult"><div><strong>Louise Martin</strong><span>Métier inconnu</span></div><span aria-hidden="true">→</span><div><strong>Louise Martin</strong><span>Couturière · 1 source fictive</span></div></div>
+<p>Avec les deux fichiers de l’exercice, le bilan doit indiquer <strong>0 nouvelle personne, 1 identité rapprochée et 1 document ajouté</strong>. Ouvrez <strong>Ajouts</strong> pour vérifier le métier. Si une deuxième Louise apparaît, revenez sur vos choix.</p>
+<p>Si tout est bon, cochez la confirmation puis cliquez sur <strong>Valider la fusion</strong>. Vous avez encore un brouillon. Cliquez sur <strong>Synchroniser</strong>, relisez le bilan, cochez la case et choisissez <strong>Valider et synchroniser</strong>.</p>
+<p>Rouvrez la fiche et sa source, puis exportez une nouvelle sauvegarde sous un autre nom. En cas d’erreur, vous trouverez aussi <strong>Télécharger la copie avant la dernière fusion</strong> dans <strong>Gérer → Sauvegardes</strong>.</p>
+</article>
+</div>
+<p class="jsonPrivacy"><strong>Attention aux données privées.</strong> Le JSON inclut aussi les fiches privées et les documents disponibles. Vérifiez le contenu avant de l’envoyer. Pour une seule question, préférez <strong>Exporter → Question pour l’IA</strong> et relisez l’extrait avant de le partager. Cet extrait ne permet pas de restaurer votre arbre.</p>
+</section>
+<section id="codex"><h2>Installation dans Codex</h2><p>Décompressez <a href="Enquete-genealogique.zip" download>le skill</a> dans <code>~/.agents/skills/</code>. Vérifiez que le fichier <code>enquete-genealogique/SKILL.md</code> s’y trouve. Ouvrez une nouvelle session dans un dossier privé vide et envoyez ce message.</p>
 <blockquote>$enquete-genealogique Aide-moi à retrouver le premier acte. Demande-moi mes autorisations avant de chercher, puis crée mon atlas et mon journal.</blockquote>
 <p>Seul le générateur facultatif nécessite Python 3.9 ou plus récent. Il génère le même tableau de bord que la démo, à partir de vos propres données. Vous pouvez aussi saisir directement vos données dans l’atelier, sans Python.</p></section><section id="import"><h2>J’ai déjà un arbre</h2>
 <p>Vous avez déjà passé des heures à documenter votre famille ? Importez votre arbre sur votre ordinateur, puis poursuivez l’enquête avec l’IA à partir de la dernière piste.</p>
 <ol><li><strong>Gardez votre original.</strong> Depuis votre logiciel de généalogie, exportez une copie en GEDCOM (.ged en UTF‑8) ou en GEDZIP (.gdz) pour inclure les pièces disponibles. Une sauvegarde JSON de cet atlas convient aussi.</li>
-<li><strong>Ouvrez <a href="#atelier">l’application</a>.</strong> Choisissez « Importer un arbre » ou « Gérer » puis « Sauvegardes ». Sélectionnez votre fichier et cliquez sur « Importer et remplacer ». Contrôlez les effectifs avant de confirmer. L’import remplace le projet ouvert.</li>
+<li><strong>Ouvrez <a href="#atelier">l’application</a>.</strong> Si le projet est vide, choisissez « Importer un arbre », sélectionnez le fichier puis « Importer et remplacer ». Vérifiez les effectifs avant de confirmer. Si vous avez déjà des fiches, gardez une sauvegarde et utilisez <a href="#json">Comparer et fusionner</a> pour conserver votre travail.</li>
 <li><strong>Comparez quelques fiches avec l’original.</strong> Vérifiez une famille sur trois générations, un remariage et les documents associés. Une date ou une note propre à votre ancien logiciel peut manquer. Les liens importés restent à vérifier.</li>
 <li><strong>Choisissez une question.</strong> Dans « Modifier », téléchargez le « Résumé ciblé pour l’assistant ». Retirez les détails privés, puis joignez cet extrait à votre conversation. Utilisez le message ci-dessous avec ChatGPT, Claude ou Codex.</li></ol>
 <blockquote id="resumePrompt">Je reprends un arbre existant. À partir de cet extrait, quel acte permettrait de vérifier la filiation la plus incertaine ? Demande-moi les précisions et autorisations nécessaires. Évite les recherches déjà faites. Cite le registre, la cote et la vue si tu les trouves. Distingue ce qui est prouvé de ce qui reste à vérifier. Propose les corrections fiche par fiche, sans modifier mon original.</blockquote>
@@ -618,6 +694,53 @@ Dans l’arbre complet, respecte les espaces entre groupes indépendants. « Bra
 <p>Dans <strong>Exporter</strong>, choisissez <strong>Arbre PDF</strong> pour la planche complète, <strong>PNG HD</strong> pour une image ou <strong>SVG</strong> pour agrandir les détails. <strong>Fiche PDF</strong> concerne une seule personne.</p>
 <p>Dans votre arbre, ouvrez <strong>Famille → Relier des frères et sœurs</strong>. Vous pouvez choisir plusieurs fiches et préciser la source. Seuls les liens avec la personne de départ sont proposés. Vérifiez-les avant de valider. La vue Fratrie s’exporte en PNG et en SVG.</p></details><details id="branches"><summary>Trois branches sur un même arbre</summary><p>Dans cet exemple, 23 personnes sont reliées par 37 liens. Le dessin occupe plus de place pour que vous puissiez suivre les familles sans croiser une autre ligne. Chaque personne apparaît une seule fois.</p><div class="row"><a href="Branches.html">Explorer les trois branches ↗</a></div><p>Suivez les traits au-dessus et au-dessous des cartes. Les flèches indiquent les enfants. Ouvrez une carte pour retrouver toute sa famille.</p></details><details id="croisements"><summary>Quand deux branches se rejoignent</summary><p>Alba et Elio ont deux grands-parents communs dans cet exemple fictif. Suivez les traits colorés sur l’arbre complet. Chaque ligne au-dessus du dessin remonte vers un grand-parent puis redescend vers l’autre membre du couple.</p><div class="row"><a href="Croisements.html">Explorer les deux chemins sur l’arbre ↗</a></div><p>Une filiation reste hypothétique. Masquez les hypothèses pour vérifier quels parcours en dépendent. Les surlignages et le détail des chemins accompagnent les exports PNG et SVG.</p></details><details id="ponts"><summary>À quoi sert le petit pont ?</summary><p>Dans cet exemple, neuf personnes sont reliées par quinze liens. Deux traits se croisent au-dessus des cartes. Le petit arc permet de suivre le même lien sans changer de branche.</p><div class="row"><a href="Ponts.html">Voir les quinze liens ensemble ↗</a></div></details></section><section id="fichiers"><h2>Les fichiers à télécharger</h2><p>Le skill contient les consignes et les outils de recherche. Le kit inclut aussi les applications et les exemples fictifs.</p><div class="files"><a href="Enquete-genealogique.zip" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Skill gratuit · ZIP</a><a href="Kit-genealogie.zip" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Kit complet · ZIP</a><a href="Prompt-complet.md" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Prompt complet · MD</a><a href="Prompt-court.md" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Prompt court · MD</a><a href="Methode.md" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Méthode · MD</a><a href="Methode.txt" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Méthode · TXT</a></div></section><section id="licence"><h2>Et si je veux adapter l’Atlas ?</h2><p>Vous pouvez reprendre le code, le skill et les prompts pour créer votre propre version. Si vous la distribuez, laissez les fichiers couverts sous MPL-2.0 et indiquez où télécharger leurs sources, avec vos modifications.</p><p>Votre arbre, vos photos et vos documents restent en dehors de cette licence. De mon côté, je garde mes droits sur mon portrait, mes marques et mes contenus personnels.</p><div class="actions"><a class="btn" href="Sources-V72.zip" download>Sources V72</a><a class="btn" href="https://github.com/YannhisLife/atlas-familial/blob/main/LICENSE">Licence MPL-2.0</a><a class="btn" href="https://github.com/YannhisLife/atlas-familial/blob/main/DROITS.md">Droits et crédits</a></div></section><section id="faq"><h2>Vos questions</h2><details><summary>Je ne connais même pas le nom de mes arrière-grands-parents. Par où commencer ?</summary><p>Par la personne dont vous savez le plus de choses. Si vous connaissez le lieu et l’année du décès d’un grand-parent, cherchez son acte de décès. Il peut mentionner ses parents. Vérifiez ensuite ces noms dans un autre acte.</p></details><details><summary>Le skill est-il gratuit ?</summary><p>Oui. Le skill, le guide et Atlas familial sont gratuits. Certains assistants, sites d’archives ou services de reproduction peuvent être payants.</p></details><details><summary>Est-ce que je dois installer quelque chose ?</summary><p>Vous pouvez commencer en copiant le prompt complet dans ChatGPT ou Claude. Le skill regroupe la méthode et les fichiers à réutiliser si votre outil accepte les skills.</p></details><details><summary>Et si deux actes se contredisent ?</summary><p>Gardez les deux versions avec leurs références. Comparez les conjoints, les métiers, les adresses et les témoins. Si le doute persiste, gardez la parenté en hypothèse.</p></details><details><summary>Mon arbre sera-t-il public ?</summary><p>Atlas familial ne publie pas votre arbre. Si vous joignez un document à une conversation en ligne, vous le transmettez à ce service. Masquez les informations des personnes en vie et gardez une sauvegarde privée.</p></details></section><section id="prive"><h2>Confidentialité</h2><p>Ce site ne demande aucun document. Ce que vous transmettez à un assistant en ligne est traité par ce service. Vérifiez les droits de réutilisation, masquez les informations des proches vivants et gardez les originaux dans un dossier privé.</p><a href="#">Retour en haut ↑</a></section><div class="author mobileBio"><div><img src="yannick-michiels.jpg" width="48" height="48" alt="Yannick Michiels"><div><strong>Yannick Michiels</strong><span>Entrepreneur</span></div></div><a href="https://www.linkedin.com/in/yannmichiels/">LinkedIn ↗</a><a href="https://github.com/YannhisLife">GitHub ↗</a></div><div class="credits67"><a href="https://www.linkedin.com/in/yannmichiels/" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v11M5 4v1m5 15V9m0 5c0-6 9-7 9 0v6"/></svg>Yannick Michiels - LinkedIn</a><a href="https://github.com/YannhisLife/atlas-familial" title="Consulter le code sur GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>OpenSource</a></div>
 </main></div><script>
+;(()=>{
+ const guide=document.querySelector('#json .jsonGuide')
+ const flow=guide.querySelector('.jsonFlow'),tabs=[...flow.querySelectorAll('button')]
+ const panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')))
+ const foot=document.createElement('div')
+ foot.className='jsonFoot'
+ foot.innerHTML='<button type="button">← Retour</button><button type="button" class="primary"></button>'
+ guide.append(foot)
+ const [back,next]=foot.children
+ let current=0
+ function show(i,focus){
+  current=i
+  tabs.forEach((t,j)=>{
+   t.setAttribute('aria-selected',String(j===i))
+   t.tabIndex=j===i?0:-1
+   panels[j].hidden=j!==i
+  })
+  back.disabled=i===0
+  next.textContent=['Passer à ChatGPT →','Réimporter le JSON →','Vérifier le bilan →','Revoir les étapes ↺'][i]
+  if(focus){
+   tabs[i].focus({preventScroll:true})
+   if(guide.getBoundingClientRect().top<80)guide.scrollIntoView({block:'start'})
+  }
+ }
+ flow.setAttribute('role','tablist')
+ tabs.forEach((t,i)=>{
+  t.setAttribute('role','tab')
+  panels[i].setAttribute('role','tabpanel')
+  panels[i].setAttribute('aria-labelledby',t.id)
+  panels[i].tabIndex=0
+  t.onclick=()=>show(i,false)
+  t.onkeydown=e=>{
+   const dest={Home:0,End:tabs.length-1,ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length}[e.key]
+   if(Number.isInteger(dest)){e.preventDefault();show(dest,true)}
+  }
+ })
+ back.onclick=()=>show(Math.max(0,current-1),true)
+ next.onclick=()=>show((current+1)%tabs.length,true)
+ show(0,false)
+ const copy=guide.querySelector('#jsonCopy'),question=guide.querySelector('#jsonQuestion')
+ copy.onclick=async()=>{
+  const text=copy.querySelector('span')
+  try{await navigator.clipboard.writeText(question.textContent);text.textContent='Message copié !'}
+  catch{getSelection().selectAllChildren(question);text.textContent='Texte sélectionné, copiez-le'}
+ }
+})()
+
 document.querySelector('#lotCopy').onclick=async function(){let b=document.querySelector('#lotText');try{await navigator.clipboard.writeText(b.textContent);this.textContent='Consignes copiées'}catch{getSelection().selectAllChildren(b);this.textContent='Texte sélectionné, copiez-le'}}
 document.querySelector('#actCopy').onclick=async function(){let b=document.querySelector('#actText');try{await navigator.clipboard.writeText(b.textContent);this.textContent='Consignes copiées'}catch{b.parentElement.open=true;getSelection().selectAllChildren(b);this.textContent='Texte sélectionné, copiez-le'}}
 document.querySelector('#auditCopy').onclick=async function(){let b=document.querySelector('#auditText');try{await navigator.clipboard.writeText(b.textContent);this.textContent='Prompt de contrôle copié'}catch{getSelection().selectAllChildren(b);this.textContent='Texte sélectionné, copiez-le'}}

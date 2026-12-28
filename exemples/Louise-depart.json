@@ -1,0 +1,19 @@
+{
+  "titre": "Louise Martin · Exercice fictif",
+  "reference": "P1",
+  "focus": "P1",
+  "personnes": [
+    {
+      "id": "P1",
+      "nom": "Louise Martin",
+      "prive": false,
+      "sources": []
+    }
+  ],
+  "liens": [],
+  "faits": [],
+  "journal": [],
+  "pistes": [],
+  "sources": [],
+  "media": {}
+}

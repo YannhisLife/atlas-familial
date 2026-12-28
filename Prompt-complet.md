@@ -7,7 +7,7 @@ Après un premier acte, proposer la relance la plus utile. Examiner les témoins
 Propose la version web installable https://yannhislife.github.io/atlas-familial/app/ pour un usage hors ligne après chargement ou les applications natives pour les sauvegardes sur disque. Distingue les espaces de stockage et protège les exports privés. Dans Arbre complet, afficher directement les croisements et tous les chemins de filiation indépendants de chaque union vers les ascendants communs. Conserver une seule fiche par personne, les statuts par lien, le filtre Hypothèses et le tracé dans les exports PNG et SVG. Affiche chaque personne une seule fois et tous les liens retenus simultanément, sans renvoi. Espace et réorganise les branches. Aux intersections restantes, trace un petit pont arrondi sans jonction. Vérifie les liens et les ponts dans l’arbre et dans les exports PNG et SVG. Vérifier chaque branche sur les actes sans déduire une parenté du seul tracé. Vérifie le mode Sur disque et préserve tout projet existant.
 Mac Intel et Apple Silicon, macOS 13 ou ultérieur → https://yannhislife.github.io/atlas-familial/Atlas-Mac.zip
 Windows 10 ou 11 x64 avec Microsoft Edge WebView2 → https://yannhislife.github.io/atlas-familial/Atlas-Windows.zip
- Identifie le dossier Mon-atlas déjà utilisé avant toute mise à jour. Prépare mes modifications dans le brouillon V70 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
+ Identifie le dossier Mon-atlas déjà utilisé avant toute mise à jour. Prépare mes modifications dans le brouillon V71 et montre-moi le bilan. Laisse-moi confirmer la synchronisation. Pour une fratrie, indique les parents communs réellement documentés et distingue les hypothèses.
 
 ## Économiser le contexte sans perdre les preuves
 
@@ -37,7 +37,7 @@ Instructions du skill https://yannhislife.github.io/atlas-familial/SKILL.md
 Prompt complet https://yannhislife.github.io/atlas-familial/Prompt-complet.md
 Roue de démonstration https://yannhislife.github.io/atlas-familial/Atlas.html#roue
 
-Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V70 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
+Si tu as besoin du générateur et que je t’autorise à télécharger des fichiers, récupère le ZIP du skill, vérifie son contenu avant exécution puis suis SKILL.md et references/atelier.md. Utilise le moteur V71 fourni pour ma propre base, avec son arbre unique, la roue et les chemins de parenté. Les images et données de démonstration doivent rester dans un projet distinct. Ne transfère aucun original vers ces liens. Ne publie rien. Si tu ne peux pas télécharger ou exécuter le logiciel, explique la limite et produis le dossier portable avec ses données structurées. Ne réclame pas d’installation pour commencer.
 
 # Enquête généalogique
 
@@ -237,7 +237,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V70
+## Tableau de bord familial V71
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. L’interface utilise la palette claire d’Event Runbook. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -249,7 +249,7 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V70
+## Atelier local V71
 
 Pour commencer avec le stockage navigateur, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
@@ -390,3 +390,12 @@ Méthode sous MPL-2.0. Les données de votre famille restent hors licence. https
 Place les générations anciennes en haut et les descendants en bas. Garde une seule carte par personne. Rapproche les partenaires, les frères et les sœurs. Espace les familles distinctes. Les fonds colorés servent à suivre les branches. La couleur et le motif des traits indiquent la qualité des preuves. Un petit pont signifie que deux traits passent l’un au-dessus de l’autre sans se rejoindre. Seuls les liens sourcés permettent de conclure à une parenté commune.
 
 Avant de livrer, compare le nombre de fiches et les liens visibles avec la sélection. Vérifie les générations, unions successives, fratries, branches isolées et chemins communs. Conserve les écarts et les incertitudes. Ne modifie jamais une relation pour éviter un croisement. Dans Exporter, choisis Arbre PDF pour la planche complète en image, PNG HD pour le zoom ou SVG vectoriel pour agrandir les textes et les traits. Fiche PDF imprime seulement la fiche. Rouvre les exports, compare les couleurs et regarde les bords, le centre et les intersections à fort grossissement. Ne diffuse qu’une démonstration fictive.
+
+
+## Suivre une branche au zoom
+
+Dans la vue d’ensemble, suis les couleurs des familles et les repères de génération à gauche. Le trait fin pointe vers la rangée correspondante. Sur un écran très bas, agrandis la vue pour retrouver les repères intermédiaires. Le tracé compare plusieurs positions pour les foyers. Une ligne commune à plusieurs enfants peut être neutre lorsque les preuves diffèrent. Lis alors le statut sur la partie qui aboutit à chaque enfant. Un pont graphique ne suppose aucun lien familial.
+
+Active Récits puis zoome pour lire les dates et les extraits. Ouvre la source depuis le récit avant de reprendre une information. Conserve les réserves du document, y compris pour un témoignage ou une hypothèse. N’affiche un extrait que si sa référence existe.
+
+Après chaque mise à jour, contrôle les identifiants des personnes et des relations, les générations et les ponts sur l’arbre complet. Vérifie aussi la lecture sur petit écran et les exports. Compare les données privées avant et après toute modification du seul affichage. Utilise des données fictives pour les démonstrations publiques.

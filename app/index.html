@@ -381,7 +381,7 @@ addEventListener('load',async()=>{
  for(let n=0;n<150&&!document.querySelector('#welcome,#world .node');n++)await new Promise(r=>setTimeout(r,25))
  const welcome=document.querySelector('#welcome')
  const area=document.createElement('section');area.id='pwa62'
- area.innerHTML='<strong>Atlas familial · V70</strong><p id="offline62" role="status">Préparation du mode hors ligne…</p><div class="wrap"><button hidden class="primary" id="install62">Installer Atlas familial</button><button class="border" id="keep62">Demander un stockage persistant</button></div><p id="kept62"></p><details><summary>Installation et sauvegardes</summary><p>Sur Mac avec Safari 17 ou plus récent, choisissez Fichier puis Ajouter au Dock. Sur Windows, utilisez Installer dans Edge ou Chrome. Installez avant de saisir votre arbre, car le navigateur et l’application peuvent avoir des espaces séparés.</p><p>Les données restent dans le stockage du navigateur. Même persistant, celui-ci peut être effacé. Conservez une copie JSON sur un autre disque via Gérer puis Sauvegardes.</p><a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></details>'
+ area.innerHTML='<strong>Atlas familial · V71</strong><p id="offline62" role="status">Préparation du mode hors ligne…</p><div class="wrap"><button hidden class="primary" id="install62">Installer Atlas familial</button><button class="border" id="keep62">Demander un stockage persistant</button></div><p id="kept62"></p><details><summary>Installation et sauvegardes</summary><p>Sur Mac avec Safari 17 ou plus récent, choisissez Fichier puis Ajouter au Dock. Sur Windows, utilisez Installer dans Edge ou Chrome. Installez avant de saisir votre arbre, car le navigateur et l’application peuvent avoir des espaces séparés.</p><p>Les données restent dans le stockage du navigateur. Même persistant, celui-ci peut être effacé. Conservez une copie JSON sur un autre disque via Gérer puis Sauvegardes.</p><a href="../confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></details>'
  if(welcome)welcome.append(area)
  else{
   const dialog=document.createElement('dialog'),close=document.createElement('button');close.textContent='Fermer';close.onclick=()=>dialog.close();dialog.style.maxWidth='min(460px,92vw)';dialog.append(area,close);document.body.append(dialog)
@@ -405,7 +405,21 @@ addEventListener('load',async()=>{
   update();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',update))
  }catch{get('offline62').textContent='Mode hors ligne indisponible. Gardez une copie JSON.'}
 })
-</script></head>
+</script><style>
+#stage:has(#gens span) #svg{clip-path:inset(0 0 0 68px)}
+#gens{display:block;position:absolute;inset:0;pointer-events:none}
+#gens span{box-sizing:border-box;left:1px;width:33px;height:16px;line-height:16px;font-size:10px;font-weight:600;letter-spacing:0;text-align:center;padding:0;border:0;color:#315b56;background:#f7f8f6e8;font-variant-numeric:tabular-nums}
+#gens svg{position:absolute;left:0;top:0;opacity:.72}
+#stage #mini{left:76px;bottom:10px}
+[data-theme=dark] #gens span{background:#202829ed;color:#d4ede8}
+[data-theme=dark] #world .distance57 text{fill:#17343d}
+[data-theme=dark] #world .distance57 text[fill="#fff"]{fill:white}
+[data-theme=dark] #world .storylink:hover rect{fill:#305044}
+#world .storylink rect{transition:fill .16s}
+#world .storylink:hover rect{fill:#deeee5}
+#world[data-tier="overview"] .storylink{visibility:hidden}
+@media(max-width:600px){#stage:has(#gens span) #svg{clip-path:inset(0 0 0 50px)}#stage #mini{display:none}#gens span{font-size:9px}}
+</style></head>
 <body>
 <header><button id="brand" data-act="home" title="Accueil de la famille"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" fill="#256962" rx="13"/><path d="M21 33V14m0 13Q9 25 9 16m12 11q12-2 12-11" stroke="white" fill="none" stroke-width="2.2"/><circle cx="21" cy="11" r="4.3" fill="#f2904b"/><circle cx="9" cy="15" r="3.3" fill="white"/><circle cx="33" cy="15" r="3.3" fill="white"/></svg><span><b id="nom"></b></span></button>
 <nav id="nav" aria-label="Rubriques"></nav>
@@ -745,7 +759,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V70',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V71',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -2540,7 +2554,7 @@ function toolbar(){
 }
 const W=248
 let H=184,showTales=true,storyPress=''
-function cardHeight33(id){return showTales&&P[id].encart?184:118}
+function cardHeight33(id){return showTales&&P[id].encart&&D[P[id].preuveEncart]?184:118}
 // Les groupes d'unions restent contigus. Les deux balayages ordonnent les
 // groupes de part et d'autre d'une génération selon leurs proches visibles.
 let branchRows=[],connectors=[],returns57=[],portals={},sides=[]
@@ -3150,9 +3164,9 @@ function caption65(){
  return sheet64?.bridges?'Pont sans jonction · Fond par branche':'Fond par branche · Une carte par personne'
 }
 function lines64(paint){
- return sheet64.lines.map(({d,s,title,text,edges})=>{
+ return sheet64.lines.map(({d,s,title,text,edges,support=''})=>{
   const path=s?paint(d,s,title):'<path d="'+d+'" stroke="#8c8780" stroke-width="2.4" fill="none"/>'
-  return '<g data-links64="'+esc(edges?.map(e=>e.key).join(' ')||'')+'">'+path+text+'</g>'
+  return '<g data-links64="'+esc(edges?.map(e=>e.key).join(' ')||'')+'">'+support+path+text+'</g>'
  }).join('')
 }
 function copies64(){
@@ -3168,7 +3182,7 @@ let lastBranchKey=''
 // Geometric clusters never create relationships. Keep each evidence edge addressable.
 function generations70(){
  shown=visible();layout={};H=showTales&&shown.some(k=>P[k].encart)?184:118
- const relations=relations64(shown),spots=[],lines=[],rays=[],byId=new Map(),bands=marks63()
+ const relations=relations64(shown),bands=marks63(),candidates=[]
  const levels=uniq(shown.map(id=>P[id].g)).sort((a,b)=>b-a)
  const adj=new Map(shown.map(i=>[i,[]])),mates=new Map(shown.map(i=>[i,[]]))
  for(const e of relations){
@@ -3295,6 +3309,182 @@ function generations70(){
    evaluate(rows)
   }
  }
+ // Reduce crossings between families instead of counting each child as a separate trunk.
+ if(shown.length<=900&&cost>0&&relations.some(e=>e.k==="sib"||adj.get(e.a).length>4)){
+  const above=new Map(),below=new Map(),side=new Map(),relatives=new Map()
+  for(const id of shown){above.set(id,[]);below.set(id,[]);side.set(id,[]);relatives.set(id,[])}
+  for(const {a,b,k} of relations){
+   if(k==='parent'&&owner.get(b).row===owner.get(a).row+1)relatives.get(b).push(a)
+   if(k==='sib'&&owner.get(a).row===owner.get(b).row){side.get(a).push(b);side.get(b).push(a)}
+  }
+  const links=new Map()
+  for(const [id,ps] of relatives)if(ps.length){
+   const key=JSON.stringify(ps.sort())
+   if(!links.has(key)){
+    const c={ps,kids:[]};links.set(key,c)
+    for(const i of ps)below.get(i).push(c)
+   }
+   const c=links.get(key);c.kids.push(id);above.get(id).push(c)
+  }
+  candidates.push(winner)
+  const initial=winner
+  let best=Infinity
+  function mean(items){let sum=0;for(const id of items)sum+=ord.get(id);return sum/items.length}
+  function grade(rows){
+   let value=0
+   for(const c of links.values()){
+    const ps=c.ps.map(i=>ord.get(i)),kids=c.kids.map(i=>ord.get(i))
+    const dx=Math.max(...kids)-Math.min(...kids)+1-kids.length
+    value+=dx*.25
+    c.hi=Math.max(...ps);c.lo=Math.min(...ps)
+    c.loKid=Math.min(...kids);c.hiKid=Math.max(...kids)
+   }
+   for(const r of rows){
+    const joints=[]
+    for(const u of r)for(const id of u.ids){
+     for(const b of side.get(id))value+=Math.abs(ord.get(id)-ord.get(b))*.18
+     for(const t of below.get(id))if(t.lo===ord.get(id)){
+      for(const q of joints){
+       if(q.hiKid<t.loKid&&q.hi<t.lo)continue
+       let ba=0,ab=0
+       for(const k of t.kids)if(ord.get(k)<q.hiKid)ba++
+       for(const k of q.kids)if(ord.get(k)>t.loKid)ab++
+       value+=Math.min(ba,ab)*3+Math.max(ba,ab)*.08
+      }
+      joints.push(t)
+     }
+    }
+   }
+   if(value<best){best=value;winner=rows.map(r=>r.map(u=>[u,u.ids.slice()]))}
+  }
+  for(let trial=0;trial<4;trial++){
+   const rows=initial.map(r=>r.map(([u,ids])=>{u.ids=ids.slice();return u}))
+   rows.forEach(indexRow)
+   grade(rows)
+   for(let pass=0;pass<8;pass++){
+    let changes=0
+    for(const row of (pass+trial)%2?rows:rows.slice().reverse()){
+     const data=new Map(),out=new Map()
+     for(const u of row){
+      const inSet=new Set(),outSet=new Set()
+      for(const i of u.ids){
+       for(const c of above.get(i))inSet.add(c)
+       for(const c of below.get(i))outSet.add(c)
+      }
+      data.set(u,Array.from(inSet,c=>mean(c.ps)))
+      out.set(u,Array.from(outSet,c=>mean(c.kids)))
+      if(u.ids.length===2){
+       const [a,b]=u.ids
+       let d=0
+       for(const x of above.get(a))for(const y of above.get(b))d+=Math.sign(mean(x.ps)-mean(y.ps))
+       if(d>0){u.ids.reverse();changes++}
+      }
+     }
+     const weight=trial<2?1:pass%2?2.1:.6
+     for(const u of (pass%2?row.slice():row.slice().reverse())){
+      const i=row.indexOf(u)
+      let bestAt=i,low=0
+      for(const dir of [-1,1]){
+       let delta=0
+       for(let j=i+dir;j>=0&&j<row.length;j+=dir){
+        const v=row[j]
+        let d=0
+        for(const x of data.get(u))for(const y of data.get(v))d+=weight*Math.sign(x-y)
+        for(const x of out.get(u))for(const y of out.get(v))d+=Math.sign(x-y)
+        delta-=dir*d
+        const score=delta+(trial%2?.28:.65)*u.ids.reduce((s,id)=>s+side.get(id).reduce((t,b)=>t+Math.abs(j-row.indexOf(owner.get(b)))-Math.abs(i-row.indexOf(owner.get(b))),0),0)
+        if(score<low-1e-5){low=score;bestAt=j}
+       }
+      }
+      if(bestAt!==i){row.splice(i,1);row.splice(bestAt,0,u);changes++}
+     }
+     indexRow(row)
+    }
+    grade(rows)
+    if(!changes)break
+   }
+  }
+   // Explore alternative orders of whole families on both sides of each generation.
+  const startOrder=winner
+  for(const [seed71,heat,span] of [[3532,.367,.101],[691,.25,.05],[1223,.34,.1]]){
+  winner=startOrder
+  const cells=new Map(),chains=levels.map(()=>[]),horiz=[]
+  const rows=winner.map(r=>r.map(([u,ids])=>{
+   u.ids=ids.slice();u.pins=ids.map(id=>{const p={id,x:0,tests:new Set()};cells.set(id,p);return p})
+   return u
+  }))
+  const place=(r,i,j)=>{let pos=i?r[i-1].pins.at(-1).x+1:0;for(;i<=j;i++)for(const p of r[i].pins)p.x=pos++}
+  for(const r of rows)place(r,0,r.length-1)
+  for(const c of links.values()){
+   const p=c.ps.map(id=>cells.get(id)),k=c.kids.map(id=>cells.get(id))
+   chains[owner.get(c.ps[0]).row].push({p,k})
+  }
+  for(const e of relations)if(e.k==='sib')horiz.push([cells.get(e.a),cells.get(e.b)])
+  // Cost of interleaving two sets of taps, counted once per shared rail.
+  const tests=[]
+  const add=(pins,fn)=>{
+   const t={fn,old:fn(),mark:0};tests.push(t)
+   for(const p of pins)p.tests.add(t)
+  }
+  for(const [a,b] of horiz)add([a,b],()=>Math.min(9,Math.abs(a.x-b.x)*.34)+.03*Math.abs(a.x-b.x))
+  for(const list of chains)for(let i=0;i<list.length;i++){
+   const a=list[i]
+   if(a.k.length>1)add(a.k,()=>{
+    let l=Infinity,r=0
+    for(const v of a.k){l=Math.min(l,v.x);r=Math.max(r,v.x)}
+    return (r-l)*span
+   })
+   for(let j=0;j<i;j++){
+    const b=list[j],pins=[...a.p,...b.p,...a.k,...b.k]
+    add(pins,()=>{
+     let al=Infinity,ar=-1,bl=Infinity,br=-1
+     for(const p of a.p){al=Math.min(al,p.x);ar=Math.max(ar,p.x)}
+     for(const p of b.p){bl=Math.min(bl,p.x);br=Math.max(br,p.x)}
+     let ca=0,cb=0
+     for(const p of a.k)for(const q of b.k){
+      if(p.x<q.x)ca++
+      if(p.x>q.x)cb++
+     }
+     if(ar<=bl)return cb===0?0:Math.min(a.k.filter(p=>b.k.some(q=>q.x<p.x)).length,b.k.filter(q=>a.k.some(p=>p.x>q.x)).length)+.08*cb
+     if(br<=al)return ca===0?0:Math.min(b.k.filter(p=>a.k.some(q=>q.x<p.x)).length,a.k.filter(q=>b.k.some(p=>p.x>q.x)).length)+.08*ca
+     return 2+.35*Math.min(ca,cb)
+    })
+   }
+  }
+  let rng=seed71,serialTest=0,loss=tests.reduce((v,t)=>v+t.old,0),lowest=loss
+  const rand=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296)
+  const movable=rows.filter(r=>r.length>1)
+  const rounds=movable.length?Math.min(3850,units.length*20):0
+  for(let n=0;n<rounds;n++){
+   const row=movable[Math.floor(rand()*movable.length)],i=Math.floor(rand()*row.length)
+   const step=1+Math.floor(rand()**3*8),j=Math.max(0,Math.min(row.length-1,i+(rand()<.5?step:-step)))
+   const flip=row[i].ids.length===2&&rand()<.12
+   if(!flip&&i===j)continue
+   const l=flip?i:Math.min(i,j),r=flip?i:Math.max(i,j)
+   const pending=[]
+   serialTest++
+   for(let h=l;h<=r;h++)for(const p of row[h].pins)for(const t of p.tests)if(t.mark!==serialTest){t.mark=serialTest;pending.push(t)}
+   const move=(a,b)=>{
+    if(flip){row[i].ids.reverse();row[i].pins.reverse()}else row.splice(b,0,row.splice(a,1)[0])
+    place(row,l,r)
+   }
+   move(i,j)
+   let change=0
+   for(const t of pending){t.next=t.fn();change+=t.next-t.old}
+   const temp=heat*(1-n/rounds)**2
+   if(change<=0||rand()<Math.exp(-change/temp)){
+    for(const t of pending)t.old=t.next
+    loss+=change
+    if(loss<lowest-.00001){lowest=loss;winner=rows.map(r=>r.map(u=>[u,u.ids.slice()]))}
+   }else move(j,i)
+  }
+  candidates.push(winner)
+ }
+ }
+ let bestDrawing=null
+ const attempt=winner=>{
+ layout={}
+ const spots=[],lines=[],rays=[],byId=new Map()
  const blocks=winner.map(row=>row.map(([u,ids])=>{u.ids=ids;return u}))
  const rows=blocks.map(r=>r.flatMap(u=>u.ids))
  // Use a wider gutter only between unrelated households.
@@ -3312,7 +3502,7 @@ function generations70(){
  for(const row of blocks){
   let off=0,prev
   for(const u of row){
-   if(prev)off+=close(prev,u)?54:prev.group===u.group?94:210
+   if(prev)off+=close(prev,u)?54:prev.group===u.group?104:265
    u.base=off;u.width=u.ids.length*(W+36)-36;off+=u.width;prev=u
   }
   for(const u of row)u.ids.forEach((id,j)=>layout[id]={x:u.base-off/2+j*(W+36)})
@@ -3347,7 +3537,29 @@ function generations70(){
   }
   worldW=Math.max(worldW,min)
  })
- const families=new Map(),edges=new Map(),bundles=new Map(),reserved=[]
+ // A single sibling rail only for a complete set of pairwise links of the same status.
+ const sibRail=new Map(),sets=new Map()
+ for(const e of relations)if(e.k==='sib'&&layout[e.a].row===layout[e.b].row){
+  for(const id of [e.a,e.b]){
+   const key=JSON.stringify([id,e.s])
+   if(!sets.has(key))sets.set(key,[])
+   sets.get(key).push(e)
+  }
+ }
+ const visited=new Set()
+ for(const list of sets.values()){
+  if(visited.has(list[0]))continue
+  const members=new Set(),pending=new Set(list)
+  for(const e of pending){
+   visited.add(e)
+   for(const id of [e.a,e.b])if(!members.has(id)){
+    members.add(id)
+    for(const t of sets.get(JSON.stringify([id,e.s])))pending.add(t)
+   }
+  }
+  if(pending.size===members.size*(members.size-1)/2)for(const e of pending)sibRail.set(e,list[0].key)
+ }
+ const families=new Map(),allParents=new Map(),edges=new Map(),bundles=new Map(),reserved=[]
  function segment(e,d,text=''){
   lines.push({d,text,s:e.s,title:P[e.a].name+' · '+e.title+' · '+P[e.b].name,edges:[e]})
   for(const t of bands)if(e.k==='parent'?t.legs.has(e.a+'|'+e.b):e.k==='union'&&[t.a,t.b].includes(e.a)&&[t.a,t.b].includes(e.b))rays.push({d,t})
@@ -3358,6 +3570,7 @@ function generations70(){
    const key=JSON.stringify([e.b,e.s])
    if(!families.has(key))families.set(key,[])
    families.get(key).push(e.a)
+   allParents.set(e.b,(allParents.get(e.b)||0)+1)
   }
  }
  for(const e of relations){
@@ -3367,9 +3580,11 @@ function generations70(){
    edges.set(e,{direct:true,x,a});continue
   }
   const parents=families.get(JSON.stringify([e.b,e.s]))
-  const key=e.k==='parent'&&b.row===a.row+1?JSON.stringify([b.row,parents.slice().sort(),e.s]):e.key
+  const key=e.k==='parent'&&b.row===a.row+1?JSON.stringify([b.row,parents.slice().sort(),allParents.get(e.b)===parents.length?null:e.s]):(sibRail.get(e)??e.key)
   if(!bundles.has(key))bundles.set(key,{ports:new Map(),parts:[]})
   const group=bundles.get(key)
+  if(group.status&&group.status!==e.s)group.mixed=true
+  group.status=e.s
   if(a.row>b.row||a.row===b.row&&a.x>b.x)[a,b]=[b,a]
   for(const p of [a,b])if(!group.ports.has(p)){
    const top=a.row===b.row||p===b
@@ -3382,6 +3597,16 @@ function generations70(){
   const list=[...g.ports.values()]
   for(const p of list)p.other=list.reduce((s,t)=>s+t.p.c,0)/list.length
  }
+ // Place lateral links on the less crowded side of the row.
+ for(const g of bundles.values()){
+  const vs=[...g.ports.values()]
+  if(!vs.every(v=>v.top&&v.p.row===vs[0].p.row))continue
+  const l=Math.min(...vs.map(v=>v.p.c)),r=Math.max(...vs.map(v=>v.p.c))
+  const score=side=>spots.reduce((sum,p)=>sum+(p.row===vs[0].p.row&&p.c>=l&&p.c<=r?p[side].filter(t=>!vs.includes(t)).length:0),0)
+  if(score('bottom')<score('top'))for(const v of vs){
+   v.top=false;v.p.top.splice(v.p.top.indexOf(v),1);v.p.bottom.push(v)
+  }
+ }
  for(const p of spots)for(const side of ['top','bottom']){
   const ports=p[side].sort((a,b)=>a.other-b.other)
   ports.forEach((v,i)=>v.x=p.c+(i-(ports.length-1)/2)*Math.min(24,(W-36)/ports.length)+(ports.length>1?(side==='top'?4:-4):0))
@@ -3392,7 +3617,7 @@ function generations70(){
    const xs=ps.map(p=>p.x),q={ps,l:Math.min(...xs),r:Math.max(...xs),g}
    gaps[row].push(q);g.parts.push(q)
   }
-  if(b.p.row-a.p.row<=1){add(b.p.row,ports);continue}
+  if(b.p.row-a.p.row<=1){add(b.p.row+Number(!b.top),ports);continue}
   let via
   const aim=Math.round((a.x+b.x)/2)
   for(let delta=0;delta<worldW&&via==null;delta+=8)for(const x of [aim-delta,aim+delta]){
@@ -3426,10 +3651,10 @@ function generations70(){
    while(lanes[at]?.some(t=>t.r+18>=q.l&&t.l-18<=q.r))at++
    ;(lanes[at]??=[]).push(q)
   }
-  lanes.forEach((lane,i)=>lane.forEach(q=>q.y=worldH+38+i*34))
-  worldH+=54+lanes.length*34
+  lanes.forEach((lane,i)=>lane.forEach(q=>q.y=worldH+38+i*38))
+  worldH+=54+lanes.length*38
   for(const id of rows[k]||[])layout[id].y=worldH
-  worldH+=Math.max(0,...(rows[k]||[]).map(id=>layout[id].height))+36
+  worldH+=Math.max(0,...(rows[k]||[]).map(id=>layout[id].height))+60
  })
  worldW+=40
  const verts=[],bridges=new Map()
@@ -3454,14 +3679,29 @@ function generations70(){
     const s=Math.sign(end-start)*Math.min(10,Math.abs(c-(cuts[i-1]??start))*.42,Math.abs(c-(cuts[i+1]??end))*.42)
     d+='H'+(c-s)+'M'+(c+s)+' '+y
     const radius=Math.abs(s),arc='M'+(c-radius)+' '+y+'a'+radius+' '+radius+' 0 0 1 '+2*radius+' 0'
-    bridges.set(c+','+y,'<g data-bridge66="'+c+','+y+'" fill="none" pointer-events="none"><path d="'+arc+'" stroke="#f7f8f6" stroke-width="9"/><path d="'+arc+'" stroke="'+colors[e.s]+'" stroke-width="2.8"/></g>')
+    bridges.set(c+','+y,'<g data-bridge66="'+c+','+y+'" fill="none" pointer-events="none"><path d="'+arc+'" stroke="#f7f8f6" stroke-width="9"/><path d="'+arc+'" stroke="'+(g.mixed?'#597173':colors[e.s])+'" stroke-width="2.8"/></g>')
    }
    d+='H'+end
-   if(a.p.row===b.p.row&&r-l>98&&!cuts.length)text=txt((start+end)/2,y-9,e.k==='sib'?'Fratrie':e.k==='union'?'Union':'Filiation',12,colors[e.s],true,true)
+   if(a.p.row===b.p.row&&g.ports.size===2&&r-l>98&&!cuts.length)text=txt((start+end)/2,y-9,e.k==='sib'?'Fratrie':e.k==='union'?'Union':'Filiation',12,colors[e.s],true,true)
   }
-  segment(e,d+'V'+b.y,text)
+  if(g.mixed){
+   const y=g.parts[0].y
+   const leg='M'+b.x+' '+y+'V'+b.y
+   const support='<path d="'+d+'" stroke-linejoin="round" stroke="#597173" stroke-width="2.6" fill="none"/>'
+   segment(e,leg,text)
+   lines.at(-1).support=support
+   for(let i=rays.length-1;i>=0&&rays[i].d===leg;i--)rays[i].d=d+'V'+b.y
+  }else segment(e,d+'V'+b.y,text)
  }
  sheet64={spots,lines,byId,rays,relations,spine:true,generational:true,bridges:[...bridges.values()].join('')}
+ const score=bridges.size+worldW/150000+worldH/75000
+ if(!bestDrawing||score<bestDrawing.score)bestDrawing={score,layout,sheet64,worldW,worldH}
+ }
+ for(const plan of candidates.length?candidates:[winner]){
+  attempt(plan)
+  if(!sheet64.bridges)break
+ }
+ ;({layout,sheet64,worldW,worldH}=bestDrawing)
  continuous=null;returns57=[];portals={};sides=[];connectors=[];branchRows=[]
 }
 function arrange(){
@@ -3805,17 +4045,25 @@ function assignTones(edges){
 }
 const branchPalette=['#acdacf','#f5c5a1','#b5d3e6','#dbcae4','#ddd99f','#efbdba','#c0d8ac']
 function simplifiedView(){
- const world=el('world'),small=zoom<.27
- if(small===Boolean(world.querySelector('.distance57')))return
- if(!small){world.querySelectorAll('.distance57').forEach(n=>n.remove());return}
- const palette=branchPalette
- // '#d0b596','#93b8b2','#c6a9b5','#aebf92','#95aec8','#d59e83','#b6acd0']
- for(let n of world.querySelectorAll('.node')){
-  let id=n.dataset.person,p=P[id],height=cardHeight33(id)
-  let color=id===selected?'#17343d':palette[layout[id].tone]
-  let title=fitText(p.name,W-22,27,true,3)
-  let text=title.map((line,i)=>txt(W/2,Math.round(height/2-(title.length-1)*15+9)+i*30,line,27,id===selected?'#ffffff':'#25241f',true,true)).join('')
-  n.insertAdjacentHTML('beforeend','<g class="distance57" pointer-events="none"><rect width="'+W+'" height="'+height+'" rx="8" fill="'+color+'"/>'+text+'</g>')
+ const world=el('world'),tier=zoom<.27?'overview':zoom<.76?'reading':'detail'
+ if(world.dataset.tier===tier&&!!world.querySelector('.distance57')===(tier!=='detail'))return
+ world.dataset.tier=tier
+ world.querySelectorAll('.distance57').forEach(n=>n.remove())
+ if(tier==='detail')return
+ for(const n of world.querySelectorAll('.node')){
+  const id=n.dataset.person,p=P[id],height=cardHeight33(id),selectedNow=id===selected
+  const color=selectedNow?'#17343d':branchPalette[layout[id].tone],fg=selectedNow?'#fff':'#17343d'
+  const read=tier==='reading',size=read?21:26
+  const title=fitText(p.name,W-22,size,true,read?2:3)
+  const dates=read?fitText(p.dates||p.job||'',W-24,16,false,1)[0]:''
+  const center=read?59:height/2
+  let text=title.map((line,i)=>txt(W/2,Math.round(center-(title.length-1)*(size+3)/2+(dates?-5:9))+i*(size+3),line,size,fg,true,true)).join('')
+  if(dates)text+=txt(W/2,101,dates,16,fg,false,true)
+  const sid=p.preuveEncart
+  if(read&&height>118&&p.encart&&sid&&D[sid]){
+   text+='<rect x="6" y="115" width="236" height="63" rx="9" fill="#f3f8f4"/>'+fitText(p.encart,218,15,false,3).map((t,j)=>txt(15,134+j*18,t,15,'#245247')).join('')
+  }
+  n.insertAdjacentHTML('beforeend','<g class="distance57" pointer-events="none"><rect width="'+W+'" height="'+height+'" rx="12" fill="'+color+'"/>'+text+'</g>')
  }
 }
 function treeMarkup(){
@@ -3857,12 +4105,12 @@ function card(id,spot){
  if(/rechercher/i.test(job))job=p.highlight||''
  inner+=txt(x,y,fitText(dates,w,12.5)[0],12.5,'#57534d')
  inner+=txt(x,y+18,fitText(job,w,12.5)[0],12.5,'#57534d')
- const blurb=showTales&&p.encart,hh=blurb?184:118
+ const blurb=showTales&&p.encart&&p.preuveEncart&&D[p.preuveEncart],hh=blurb?184:118
  const sid=p.preuveEncart
  const detail=blurb?`<g class="storylink" data-story="${sid}" tabindex="0" role="button" aria-label="Lire la source de l’histoire de ${esc(name)}">
- <title>${esc(p.encart)} · Ouvrir la source n° ${num[sid]}</title><rect x="4" y="117" width="${W-8}" height="63" rx="3" fill="#eff3eb"/>
- ${txt(14,133,'RÉCIT  ·  N° '+num[sid]+'   ↗',10.2,'#326047',true)}
- ${fitText(p.encart,W-29,12,false,2).map((t,j)=>txt(14,152+16*j,t,12,'#293c30')).join('')}</g>`:''
+ <title>${esc(p.encart)} · Ouvrir la source n° ${num[sid]}</title><rect x="4" y="115" width="${W-8}" height="66" rx="9" fill="#eff3eb"/>
+ ${txt(14,130,'Récit  ·  Source n° '+num[sid]+'   ↗',10.2,'#326047',true)}
+ ${fitText(p.encart,W-29,11.8,false,3).map((t,j)=>txt(14,147+14*j,t,11.8,'#293c30')).join('')}</g>`:''
 
  const n=p.docs.length
  return `<g data-person="${id}" data-spot="${l.n??''}" class="node" role="button" tabindex="0" aria-label="${esc(p.name)}" transform="translate(${l.x} ${l.y})"><title>${esc([p.name,p.dates,p.job,p.place,p.highlight].filter(Boolean).join(' · '))}</title>
@@ -3877,10 +4125,11 @@ function renderTree(fit=true){
  el('world').innerHTML=ribbon63()+links()+(sheet64?copies64():shown.map(card).join(''))+frames63()
  const m=el('mini');m.hidden=(sheet64?.spots||shown).length<12
  const s=Math.min(164/worldW,82/worldH);m.dataset.s=s
- $('#mini svg').innerHTML=`<g transform="translate(${(174-worldW*s)/2} ${(92-worldH*s)/2}) scale(${s})">${(sheet64?.spots||shown.map(id=>({...layout[id],id}))).map(p=>`<rect x="${p.x}" y="${p.y}" width="${W}" height="${p.height}" fill="${p.id===selected?'#a64b32':'#b9b3a5'}"/>`).join('')}<rect id="viewport" stroke="#a64b32" fill="#a64b3212" stroke-width="${1/s}"/></g>`
+ $('#mini svg').innerHTML=`<g transform="translate(${(174-worldW*s)/2} ${(92-worldH*s)/2}) scale(${s})">${(sheet64?.spots||shown.map(id=>({...layout[id],id}))).map(p=>`<rect x="${p.x}" y="${p.y}" width="${W}" height="${p.height}" fill="${p.id===selected?'#17343d':branchPalette[p.tone]||'#b9b3a5'}"/>`).join('')}<rect id="viewport" stroke="#a64b32" fill="#a64b3212" stroke-width="${1/s}"/></g>`
  el('gens').innerHTML=sheet64&&!sheet64.generational||mode==='route'&&route.cross62?'':uniq(shown.map(i=>P[i].g)).map(g=>`<span title="${gen(g)}" data-y="${layout[shown.find(i=>P[i].g===g)].y}">${g===0?'G0':g>0?'G−'+g:'G+'+-g}</span>`).join('')
  if(fit)fitView();else transform()
 }
+const view71={manual:false,w:0,h:0,dragMap:false}
 function transform(){
  simplifiedView()
  if(el('tone57'))el('tone57').style.display=zoom<.27?'inline-flex':'none'
@@ -3888,38 +4137,76 @@ function transform(){
  el('world').style.setProperty('--frame63',Math.min(22,Math.max(4,2.4/zoom)))
  el('world').style.setProperty('--twig',Math.min(13,Math.max(2.6,1.15/zoom)))
  const sw=stage.clientWidth,sh=stage.clientHeight
+ if(sw&&sh){view71.w=sw;view71.h=sh}
  tx=Math.max(55-worldW*zoom,Math.min(sw-55,tx));ty=Math.max(45-worldH*zoom,Math.min(sh-45,ty))
  el('world').setAttribute('transform',`translate(${tx} ${ty}) scale(${zoom})`)
  el('percent').textContent=Math.round(zoom*100)+' %'
- const labelEnds=[]
- for(const n of Array.from($$('#gens span')).sort((a,b)=>a.dataset.y-b.dataset.y)){
-  const y=ty+(+n.dataset.y+H/2)*zoom-10
-  let col=0
-  while(col<2&&labelEnds[col]>y)col++
-  n.style.display=col===2?'none':''
-  n.style.top=y+'px';n.style.left=(6+col*38)+'px'
-  labelEnds[col]=y+22
+ // Keep a single readable scale. Short guides end at the actual row centres.
+ const rail=el('gens'),mobileRail=sw<600,step=mobileRail?17:20
+ const labels=Array.from(rail.querySelectorAll('span')).sort((a,b)=>a.dataset.y-b.dataset.y)
+ const active=[]
+ for(const n of labels){
+  const y=ty+(+n.dataset.y+59)*zoom
+  n.style.display='none'
+  if(y>=0&&y<sh)active.push({n,y})
+ }
+ const room=Math.max(0,sh-(mobileRail?62:16)),max=Math.floor(room/step)
+ const items=active.length<=max?active:active.filter((v,j)=>j===0||j===active.length-1||v.n.textContent==='G0'||j%Math.ceil(active.length/Math.max(1,max-3))===0).slice(0,max)
+ const offsets=[],guides=[]
+ for(let j=0;j<items.length;j++){
+  const y=items[j].y-j*step
+  offsets.push({first:j,last:j,y})
+  while(offsets.length>1&&offsets.at(-2).y>offsets.at(-1).y){
+   const b=offsets.pop(),a=offsets.at(-1)
+   a.y=(a.y*(b.first-a.first)+b.y*(b.last-b.first+1))/(b.last-a.first+1)
+   a.last=b.last
+  }
+ }
+ for(const v of offsets)for(let j=v.first;j<=v.last;j++){
+  const {n,y}=items[j],mid=Math.min(room+6-(items.length-j-.5)*step,Math.max(6+step/2,v.y)+j*step)
+  n.style.display='block';n.style.top=(mid-8)+'px'
+  guides.push('M35 '+mid+'L'+(mobileRail?49:66)+' '+y)
+ }
+ let guide=rail.querySelector('svg')
+ if(!guide){rail.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="70" height="100%"><path fill="none" stroke="#79948d" stroke-width=".85"/></svg>');guide=rail.querySelector('svg')}
+ guide.firstChild.setAttribute('d',guides.join(''))
+ el('mini').hidden=shown.length<12||worldW*zoom<=sw&&worldH*zoom<=sh
+ if(!el('mini').hidden&&sw>780&&!pointers.size&&!view71.dragMap){
+  const map=el('mini'),options=[[76,sh-106],[76,12],[sw-190,12],[sw-190,sh-166]]
+  const cards=(sheet64?.spots||shown.map(id=>layout[id]))
+  let choice=null,lowest=Infinity
+  for(const [x,y] of options){
+   if(y<0)continue
+   let hit=0
+   for(const p of cards){
+    const l=tx+p.x*zoom,t=ty+p.y*zoom
+    if(l<x+180&&l+W*zoom>x-4&&t<y+98&&t+(p.height||H)*zoom>y-4)hit+=layout[selected]===p?100:1
+   }
+   if(hit<lowest){lowest=hit;choice=[x,y]}
+  }
+  if(choice){map.style.left=choice[0]+'px';map.style.top=choice[1]+'px';map.style.bottom='auto'}
  }
  if(el('viewport'))Object.entries({x:-tx/zoom,y:-ty/zoom,width:sw/zoom,height:sh/zoom}).forEach(([k,v])=>el('viewport').setAttribute(k,v))
 }
 function fitView(force=false){
+ view71.manual=false
  if(mode==='all'&&stage.clientHeight>120){
   const area=el('world').getBBox()
   if(area.width>0&&area.height>0){
-   zoom=Math.min(1.25,Math.max(.000001,(stage.clientWidth-64)/area.width),Math.max(.000001,(stage.clientHeight-95)/area.height))
-   tx=stage.clientWidth/2-(area.x+area.width/2)*zoom
+   zoom=Math.min(1.25,Math.max(.000001,(stage.clientWidth-(stage.clientWidth<600?82:108))/area.width),Math.max(.000001,(stage.clientHeight-95)/area.height))
+   tx=stage.clientWidth/2+(stage.clientWidth<600?18:26)-(area.x+area.width/2)*zoom
    ty=stage.clientHeight/2-18-(area.y+area.height/2)*zoom
    transform();return
   }
  }
- zoom=Math.min(1.25,Math.max(.000001,(stage.clientWidth-78)/worldW),Math.max(.000001,(stage.clientHeight-85)/worldH))
+ zoom=Math.min(1.25,Math.max(.000001,(stage.clientWidth-108)/worldW),Math.max(.000001,(stage.clientHeight-85)/worldH))
  if(!force&&mobile()&&mode==='close'&&zoom<.61){zoom=.65;center(selected);return}
- tx=(stage.clientWidth-worldW*zoom)/2+9;ty=(stage.clientHeight-worldH*zoom)/2-12;transform()
+ tx=(stage.clientWidth-worldW*zoom)/2+25;ty=(stage.clientHeight-worldH*zoom)/2-12;transform()
 }
 function zoomAt(z,x=stage.clientWidth/2,y=stage.clientHeight/2){
- z=Math.min(3,Math.max(.000001,z));tx=x-(x-tx)*z/zoom;ty=y-(y-ty)*z/zoom;zoom=z;transform()
+ view71.manual=true;z=Math.min(3,Math.max(.000001,z));tx=x-(x-tx)*z/zoom;ty=y-(y-ty)*z/zoom;zoom=z;transform()
 }
-function center(id){let p=chosen64?.id===id&&sheet64?.spots[chosen64.n]===chosen64?chosen64:layout[id];if(!p)return;tx=stage.clientWidth/2-p.c*zoom;ty=stage.clientHeight/2-(p.y+H/2)*zoom;transform()}
+function center(id){view71.manual=true;let p=chosen64?.id===id&&sheet64?.spots[chosen64.n]===chosen64?chosen64:layout[id];if(!p)return;tx=stage.clientWidth/2-p.c*zoom;ty=stage.clientHeight/2-(p.y+H/2)*zoom;transform()}
 function choose(id,spot){
  chosen64=sheet64?.spots[spot]
  if(!layout[id])return focusPerson(id)
@@ -3943,27 +4230,28 @@ stage.onpointermove=e=>{
  if(!pointers.has(e.pointerId))return
  const [x,y,d]=tracking(),p=coord(e)
  if(!moved&&pointers.size===1&&Math.hypot(p[0]-x,p[1]-y)<4)return
- moved=true;pointers.set(e.pointerId,p)
+ moved=true;view71.manual=true;pointers.set(e.pointerId,p)
  const [u,v,h]=tracking();tx+=u-x;ty+=v-y
  if(d>0&&h)zoomAt(zoom*h/d,u,v);else transform()
 }
 stage.onpointerup=e=>{
  if(!pointers.delete(e.pointerId))return
- if(!pointers.size&&!moved&&startP){if(storyPress)openDoc(storyPress);else choose(startP,startSpot64)}
+ if(!pointers.size&&moved)transform();else if(!pointers.size&&startP){if(storyPress)openDoc(storyPress);else choose(startP,startSpot64)}
 }
 stage.onpointercancel=e=>{moved=true;pointers.delete(e.pointerId)}
 stage.addEventListener('wheel',e=>{
  e.preventDefault()
  if(e.ctrlKey||e.metaKey||e.deltaMode!==0||Math.abs(e.deltaY)>65&&!e.deltaX)zoomAt(zoom*Math.exp(-Math.sign(e.deltaY)*Math.min(.25,Math.abs(e.deltaY)*(e.ctrlKey?.012:.0025))),...coord(e))
- else{tx-=e.deltaX;ty-=e.deltaY;transform()}
+ else{view71.manual=true;tx-=e.deltaX;ty-=e.deltaY;transform()}
 },{passive:false})
 function moveMini(e){
  let r=el('mini').getBoundingClientRect(),s=+el('mini').dataset.s
  tx=stage.clientWidth/2-((e.clientX-r.left-r.width/2)/s+worldW/2)*zoom
  ty=stage.clientHeight/2-((e.clientY-r.top-r.height/2)/s+worldH/2)*zoom;transform()
 }
-el('mini').onpointerdown=e=>{el('mini').setPointerCapture(e.pointerId);moveMini(e)}
-el('mini').onpointermove=e=>{if(e.buttons===1)moveMini(e)}
+el('mini').onpointerdown=e=>{view71.manual=true;view71.dragMap=true;el('mini').setPointerCapture(e.pointerId);moveMini(e)}
+el('mini').onlostpointercapture=()=>{view71.dragMap=false;transform()}
+el('mini').onpointermove=e=>{if(view71.dragMap&&e.buttons===1)moveMini(e)}
 
 
 const empty=t=>`<div class="empty">${esc(t)}</div>`
@@ -4373,7 +4661,7 @@ document.addEventListener('click',e=>{
 <section id="relances67"><h2>J’ai trouvé l’acte. Et après ?</h2>
 <p>Sur un acte de mariage, qui sont les deux personnes qui ont signé à côté des mariés ? C’est parfois en suivant un témoin qu’on retrouve une autre branche. Voici les questions que je poserais ensuite.</p>
 <p>Dans la même conversation, choisissez une piste et copiez la question. Demandez à voir la source avant de modifier votre arbre.</p>
-<details class="idea"><summary>La presse locale</summary><p>Cherche les noms des époux dans la presse de leur commune et des villages voisins. Regarde aussi les avis de mariage, les faits divers et les annonces commerciales. Donne-moi le titre du journal, la date, la page et le lien. Comment sais-tu que c’est bien eux ?</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les témoins, parrains et marraines</summary><p>Relis l’acte jusqu’aux signatures. Qui sont les témoins, les parrains ou les marraines ? Relève leur âge, leur métier, leur adresse et la parenté indiquée. Où retrouve-t-on ces personnes dans les autres actes ?</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les maisons et les terrains</summary><p>Peut-on retrouver cette adresse sur un plan cadastral de l’époque ? Cherche la parcelle, puis le nom du propriétaire dans les matrices et les ventes. Distingue la personne qui y habitait de celle qui possédait le bien.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les prêts et les successions</summary><p>Cherche dans les répertoires des notaires une obligation, un prêt, une hypothèque, un testament ou un partage. Qui prête à qui ? Note les montants, la monnaie, les échéances et les garanties, avec la référence de chaque acte.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les métiers et les entreprises</summary><p>À partir du métier et de l’adresse, consulte les annuaires du commerce, les annonces légales et les publicités locales. Quels produits vendait cette entreprise ? Quels associés sont cités ? Vérifie le rôle de mon ancêtre avant de lui attribuer l’entreprise.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les déménagements et les photos</summary><p>Compare les adresses des actes avec les recensements et les registres de population accessibles. Cherche une carte postale de la rue ou une photo de l’atelier à la bonne époque. Indique la collection et les conditions de réutilisation.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details></section><details><summary>Licence MPL-2.0 et droits réservés</summary><p>© 2026 Yannick Michiels et contributeurs. Le code est sous MPL-2.0. Votre arbre et vos photos restent à vous. Le portrait de l’auteur, ses marques et ses contenus personnels sont exclus.</p><p><a href="https://yannhislife.github.io/atlas-familial/Sources-V70.zip" target="_blank" rel="noopener">Sources V70</a> · <a href="https://github.com/YannhisLife/atlas-familial/blob/main/DROITS.md" target="_blank" rel="noopener">Droits et crédits</a></p><pre>Mozilla Public License Version 2.0
+<details class="idea"><summary>La presse locale</summary><p>Cherche les noms des époux dans la presse de leur commune et des villages voisins. Regarde aussi les avis de mariage, les faits divers et les annonces commerciales. Donne-moi le titre du journal, la date, la page et le lien. Comment sais-tu que c’est bien eux ?</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les témoins, parrains et marraines</summary><p>Relis l’acte jusqu’aux signatures. Qui sont les témoins, les parrains ou les marraines ? Relève leur âge, leur métier, leur adresse et la parenté indiquée. Où retrouve-t-on ces personnes dans les autres actes ?</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les maisons et les terrains</summary><p>Peut-on retrouver cette adresse sur un plan cadastral de l’époque ? Cherche la parcelle, puis le nom du propriétaire dans les matrices et les ventes. Distingue la personne qui y habitait de celle qui possédait le bien.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les prêts et les successions</summary><p>Cherche dans les répertoires des notaires une obligation, un prêt, une hypothèque, un testament ou un partage. Qui prête à qui ? Note les montants, la monnaie, les échéances et les garanties, avec la référence de chaque acte.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les métiers et les entreprises</summary><p>À partir du métier et de l’adresse, consulte les annuaires du commerce, les annonces légales et les publicités locales. Quels produits vendait cette entreprise ? Quels associés sont cités ? Vérifie le rôle de mon ancêtre avant de lui attribuer l’entreprise.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les déménagements et les photos</summary><p>Compare les adresses des actes avec les recensements et les registres de population accessibles. Cherche une carte postale de la rue ou une photo de l’atelier à la bonne époque. Indique la collection et les conditions de réutilisation.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details></section><details><summary>Licence MPL-2.0 et droits réservés</summary><p>© 2026 Yannick Michiels et contributeurs. Le code est sous MPL-2.0. Votre arbre et vos photos restent à vous. Le portrait de l’auteur, ses marques et ses contenus personnels sont exclus.</p><p><a href="https://yannhislife.github.io/atlas-familial/Sources-V71.zip" target="_blank" rel="noopener">Sources V71</a> · <a href="https://github.com/YannhisLife/atlas-familial/blob/main/DROITS.md" target="_blank" rel="noopener">Droits et crédits</a></p><pre>Mozilla Public License Version 2.0
 ==================================
 
 1. Definitions
@@ -4951,7 +5239,15 @@ function locate33(n){
 }
 
 let resizeTimer
-window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(section==='tree')fitView();else if(section==='wheel')wheelSize(1)},100)}
+window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(section==='tree'){
+  const w=stage.clientWidth,h=stage.clientHeight
+  if(!w||!h)return
+  if(!view71.manual||!view71.w)fitView()
+  else{
+   tx+=(w-view71.w)/2;ty+=(h-view71.h)/2
+   transform()
+  }
+ }else if(section==='wheel')wheelSize(1)},100)}
 let pivot='',depth=4,scaleWheel=1,possible=false
 function wheel(id=selected){
  if(pivot!==id)scaleWheel=1

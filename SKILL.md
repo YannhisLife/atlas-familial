@@ -22,7 +22,7 @@ Par défaut, quel que soit le modèle, commence par la question en cours, le der
 
 Réutilise les transcriptions contrôlées. Cherche dans les index avant de charger une image, puis lis tout acte décisif, marges comprises. En cas de doute, grossis la zone, reviens au contexte et recoupe les identités. N’économise jamais une vérification nécessaire. Regroupe les questions et évite les recherches répétées. Conserve les détails et citations dans le dossier. En conversation, indique seulement les changements, les preuves, les réserves et la prochaine cote. Termine par une note de reprise courte avec identifiants, requêtes déjà tentées et résultats négatifs. Ne promets aucun coût fixe.
 
-Utilise la section Atelier local V70 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
+Utilise la section Atelier local V71 de references/atelier.md pour les saisies, les sauvegardes et les échanges GEDCOM. Vérifie la dernière sauvegarde avant de reconstruire un atlas.
 
 Accompagne la personne dans sa langue. Adapte les termes aux archives du territoire. Aide-la à retrouver des gens et leur histoire, sans lui demander de connaître le vocabulaire des archives. Ne reprends jamais le nom, les dossiers ou les permissions d’une autre famille.
 
@@ -85,7 +85,7 @@ Attribue un statut à chaque affirmation, y compris chaque lien. Une reproductio
 
 ## Arbre, roue et export
 
-Avec l’autorisation requise, utiliser le générateur V70 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
+Avec l’autorisation requise, utiliser le générateur V71 fourni dans ce skill pour chaque nouveau dossier. Conserver le même identifiant pour chaque ancêtre commun établi et chaque lien documenté séparément. Vérifier les chemins dans la roue depuis la personne choisie, les répétitions à des générations différentes, les unions successives et les personnes isolées. Le tableau de bord comprend arbre, roue, carte, synthèse, personnes, sources, récits et journal. Préserver les pièces, vérifier la sauvegarde, les SVG et PNG demandés, les exports GEDCOM et GEDZIP depuis Gérer puis Sauvegardes et les CSV. Suivre les consignes et les limites de references/atelier.md. Ne jamais copier le dossier de démonstration dans la base réelle.
 
 ## Livrer et reprendre
 
@@ -107,3 +107,12 @@ Méthode sous MPL-2.0. Les données de votre famille restent hors licence. https
 Place les générations anciennes en haut et les descendants en bas. Garde une seule carte par personne. Rapproche les partenaires, les frères et les sœurs. Espace les familles distinctes. Les fonds colorés servent à suivre les branches. La couleur et le motif des traits indiquent la qualité des preuves. Un petit pont signifie que deux traits passent l’un au-dessus de l’autre sans se rejoindre. Seuls les liens sourcés permettent de conclure à une parenté commune.
 
 Avant de livrer, compare le nombre de fiches et les liens visibles avec la sélection. Vérifie les générations, unions successives, fratries, branches isolées et chemins communs. Conserve les écarts et les incertitudes. Ne modifie jamais une relation pour éviter un croisement. Dans Exporter, choisis Arbre PDF pour la planche complète en image, PNG HD pour le zoom ou SVG vectoriel pour agrandir les textes et les traits. Fiche PDF imprime seulement la fiche. Rouvre les exports, compare les couleurs et regarde les bords, le centre et les intersections à fort grossissement. Ne diffuse qu’une démonstration fictive.
+
+
+## Suivre une branche au zoom
+
+Dans la vue d’ensemble, suis les couleurs des familles et les repères de génération à gauche. Le trait fin pointe vers la rangée correspondante. Sur un écran très bas, agrandis la vue pour retrouver les repères intermédiaires. Le tracé compare plusieurs positions pour les foyers. Une ligne commune à plusieurs enfants peut être neutre lorsque les preuves diffèrent. Lis alors le statut sur la partie qui aboutit à chaque enfant. Un pont graphique ne suppose aucun lien familial.
+
+Active Récits puis zoome pour lire les dates et les extraits. Ouvre la source depuis le récit avant de reprendre une information. Conserve les réserves du document, y compris pour un témoignage ou une hypothèse. N’affiche un extrait que si sa référence existe.
+
+Après chaque mise à jour, contrôle les identifiants des personnes et des relations, les générations et les ponts sur l’arbre complet. Vérifie aussi la lecture sur petit écran et les exports. Compare les données privées avant et après toute modification du seul affichage. Utilise des données fictives pour les démonstrations publiques.

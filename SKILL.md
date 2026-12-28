@@ -109,6 +109,12 @@ Place les générations anciennes en haut et les descendants en bas. Garde une s
 Avant de livrer, compare le nombre de fiches et les liens visibles avec la sélection. Vérifie les générations, unions successives, fratries, branches isolées et chemins communs. Conserve les écarts et les incertitudes. Ne modifie jamais une relation pour éviter un croisement. Dans Exporter, choisis Arbre PDF pour la planche complète en image, PNG HD pour le zoom ou SVG vectoriel pour agrandir les textes et les traits. Fiche PDF imprime seulement la fiche. Rouvre les exports, compare les couleurs et regarde les bords, le centre et les intersections à fort grossissement. Ne diffuse qu’une démonstration fictive.
 
 
+## Vérifier chaque donnée sur l’acte
+
+Compare l’écriture et les formules avec les actes voisins du même rédacteur. Lis les marges, cite le passage exact et distingue ce qui est lisible de ce qui reste incertain. Indique les lettres manquantes entre crochets. Le modèle utilisé peut changer la lecture proposée. Son degré de confiance ne vaut jamais preuve.
+
+Dans Atlas, « Acte cité » indique une pièce de référence. « Actes croisés » signale le rapprochement de plusieurs actes pour une fiche ou une fratrie. Deux copies du même acte ne constituent pas deux preuves indépendantes. Ne valide jamais une lecture humaine à la place du lecteur et ne renseigne jamais le champ verificationHumaine. Seule la personne ayant relu la pièce peut choisir « J’ai vérifié cet acte » dans Sources. La mention « Acte vérifié* » (* par un humain) concerne uniquement cette pièce. Les contrôles importés sont à refaire. Laisse tout lien incertain au statut d’hypothèse.
+
 ## Reprendre avec ChatGPT ou Claude
 
 Dans l’Atlas, ouvre « Reprendre avec l’IA » depuis l’aide (?), Exporter ou Gérer → Sauvegardes. Pour découvrir le parcours sans modifier ton projet, choisis « Essayer avec Louise ». Pour continuer, choisis « Mon arbre ».

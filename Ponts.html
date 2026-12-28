@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 | Code only | See DROITS.md -->
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nMUdOoo+e8/xwhPeiD+KzWrP1rG/EkQpySCnuwZWtV0='; script-src-attr 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: file: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vNepO3dXrmYlT2tE2RUazJGbiglPq5owUfkpWuwD+UI='; script-src-attr 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: file: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><title>Atlas familial</title><style>*{box-sizing:border-box} :root{--ink:var(--c25241f,#25241f);--muted:var(--c6d675e,#6d675e);--line:var(--cd6d0c3,#d6d0c3);--soft:var(--ce6e1d7,#e6e1d7);--panel:var(--cfaf9f5,#faf9f5);--terra:var(--ca64b32,#a64b32);--sage:var(--c3d6b52,#3d6b52);--blue:var(--c3e5c76,#3e5c76);--ochre:var(--c906725,#906725);--bg:var(--cf5f3ee,#f5f3ee);--serif:Georgia,'Times New Roman',serif}html,body{height:100%;margin:0;color:var(--ink);background:var(--bg);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}body,#tree,#page,aside{display:flex;flex-direction:column;min-height:0}body{overflow:hidden}button,input,textarea,select{font:inherit;color:inherit}button,select,a{touch-action:manipulation}button,a.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;border:1px solid transparent;background:none;padding:5px 10px;border-radius:5px;line-height:1.35;text-align:left;text-decoration:none}button:hover,a.btn:hover,.row:hover{background:var(--ceeeae1,#eeeae1)}button:disabled{opacity:.38;cursor:default}input,textarea,select,.border,.zoom,.quick,a.btn{border:1px solid var(--line);border-radius:5px;padding:7px 10px;background:var(--paperwhite,white);min-width:0}select{cursor:pointer}textarea{resize:vertical;min-height:108px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid var(--caa5a3f,#aa5a3f);outline-offset:1px}a{color:var(--blue)}.ico{width:17px;height:17px;flex-shrink:0;vertical-align:middle}i[data-i]{display:contents}small,.muted,time{font-size:12px;color:var(--muted)}.cap,#brand small{font-size:10.5px;letter-spacing:1.45px;text-transform:uppercase;font-weight:600;color:var(--muted)}h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2}h1{font-size:30px}h2{font-size:23px}h3{font-size:19px}p{line-height:1.65;overflow-wrap:anywhere}p+p{margin-top:10px}strong{font-weight:600}hr{border:none;border-top:1px solid var(--soft);margin:15px 0}
 header,nav,#bar,.tools,.flex,.tabs,footer,.zoom,.split,.wrap{display:flex;align-items:center;gap:8px}.wrap{flex-wrap:wrap}.split{justify-content:space-between}.grow{flex:1;min-width:0}.primary,.primary:hover{color:white;background:var(--terra);border-color:var(--c95442e,#95442e);font-weight:550}.primary:hover{background:var(--c8c3d28,#8c3d28)}.terra{color:var(--terra)}.subtle{background:var(--cf0ede6,#f0ede6);color:var(--muted)}.selected,.active{color:var(--terra);background:var(--cf4e9e3,#f4e9e3)}header{min-height:68px;padding:0 20px;gap:12px;background:var(--panel);border-bottom:1px solid var(--line)}#brand{font:600 19px/1.1 var(--serif);padding:0 20px 0 0;white-space:nowrap;letter-spacing:-.4px}#brand svg,#brand em{color:var(--terra)}#brand small{display:block;font:10px/1.4 Arial,sans-serif;letter-spacing:2px;margin-top:3px}nav{height:100%;gap:3px;margin-right:auto}nav button,.tabs button{border:0;border-bottom:2px solid transparent;height:100%;padding:0 12px;border-radius:0;font-weight:500;color:var(--c575149,#575149);white-space:nowrap}nav button.active,.tabs button.active{border-color:var(--terra);color:var(--terra);background:transparent;font-weight:600}nav small{background:var(--ceeeae3,#eeeae3);font-size:10.5px;padding:2px 6px;border-radius:10px}.quick{width:205px;color:var(--muted);justify-content:flex-start}kbd{font:11px Arial;color:var(--c726b60,#726b60);margin-left:auto;border:1px solid var(--soft);padding:2px 5px;border-radius:4px}header .primary{height:36px}
 main,.workspace,#page,#tree,#stage{flex:1;min-height:0;min-width:0;overflow:hidden}main,.workspace{display:flex;position:relative}#bar{min-height:51px;flex-shrink:0;background:var(--cfdfcf9,#fdfcf9);border-bottom:1px solid var(--line);gap:6px;padding:7px 16px;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}#bar button{padding:5px 8px}#bar>*{flex-shrink:0}#bar .grow{flex-shrink:1}#bar select{font-size:12px;font-weight:550}#bar .barline{height:20px;border-left:1px solid var(--line);margin:0 5px}#bar .grow{overflow:hidden;text-overflow:ellipsis}#stage{position:relative;cursor:grab;outline:none;touch-action:none;user-select:none;background-color:var(--bg);background-image:radial-gradient(#dcd7cb99 .7px, transparent .9px);background-size:18px 18px}#stage:active{cursor:grabbing}#svg{display:block}#world{will-change:auto}.node{cursor:pointer;outline:none}.node:hover .face,.node:focus-visible .face{stroke:var(--terra);stroke-width:2}.edge:hover{filter:brightness(.7)}.edge{cursor:help}#gens{position:absolute;inset:0;pointer-events:none;overflow:hidden}#gens span{position:absolute;left:8px;font-size:10px;font-weight:600;color:var(--c756e61,#756e61);line-height:1;background:var(--bg);padding:4px 5px;border:1px solid var(--soft);border-radius:4px}
@@ -642,6 +642,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #guide74 [role=status]:empty,#result74:empty{display:none}#guide74 .pair74{grid-template-columns:1fr 1fr}#guide74 .pair74 div{background:var(--panel);padding:10px;border-radius:8px}#guide74 strong{display:block}
 #guide74 textarea,#guide74 input{display:block;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;width:100%;min-width:0;max-width:100%;padding:8px;height:auto}#guide74 textarea{height:8.7em;resize:vertical}
 @media(max-width:500px){#guide74 .steps74{grid-template-columns:1fr 1fr}#guide74 .body74{padding:12px}#guide74 button{padding:8px;min-height:40px}#guide74 .pair74{grid-template-columns:1fr}#guide74[open]{gap:10px}}
+</style><style>
+body #legend .cle76,.lu76{color:#256962;font-weight:650}
+body #legend .cle76 small,.lu76 small{font-size:inherit;color:inherit;font-weight:500}
+.lu76{display:inline-flex;flex-wrap:wrap;gap:4px;line-height:1.35;white-space:normal}
+.lecture76{background:#e6f0ec;color:#17343d;border-radius:10px;padding:13px;font-size:13px;line-height:1.5}
+.lecture76 p{margin:5px 0 10px}.lecture76 button{white-space:normal}
+@media(prefers-color-scheme:dark){body #legend .cle76,.lu76{color:inherit}}
+@media(max-width:980px){body #legend .cle76{display:inline-flex!important}body #legend{justify-content:flex-start;overflow-x:auto}}
 </style></head>
 <body>
 <header><button id="brand" data-act="home" title="Accueil de la famille"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" fill="#256962" rx="13"/><path d="M21 33V14m0 13Q9 25 9 16m12 11q12-2 12-11" stroke="white" fill="none" stroke-width="2.2"/><circle cx="21" cy="11" r="4.3" fill="#f2904b"/><circle cx="9" cy="15" r="3.3" fill="white"/><circle cx="33" cy="15" r="3.3" fill="white"/></svg><span><b id="nom"></b></span></button>
@@ -661,7 +669,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)], el=id=>document.getElementById(id)
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 // Base privée et projection vers les huit vues de l'atlas
-const tables=['personnes','liens','faits','sources','journal','pistes'],statusMap={acte:'orig',corroboration:'cor',temoignage:'fam',hypothese:'hyp',homonyme:'non',incertain:'unk'},statuses={acte:'Acte vérifié',corroboration:'Corroboration',temoignage:'Témoignage',hypothese:'Hypothèse',homonyme:'Homonyme',incertain:'À éclaircir'}
+const tables=['personnes','liens','faits','sources','journal','pistes'],statusMap={acte:'orig',corroboration:'cor',temoignage:'fam',hypothese:'hyp',homonyme:'non',incertain:'unk'},statuses={acte:'Acte cité',corroboration:'Corroboration',temoignage:'Témoignage',hypothese:'Hypothèse',homonyme:'Homonyme',incertain:'À éclaircir'}
 const today=()=>new Date().toISOString().slice(0,10),uid=()=> 'x'+crypto.randomUUID().replaceAll('-',''),emptyBase=()=>({titre:'Mon histoire familiale',...Object.fromEntries(tables.map(t=>[t,[]]))})
 const encoder=new TextEncoder(),decoder=new TextDecoder(),bytes=s=>encoder.encode(s),to64=u=>{let s='';for(let i=0;i<u.length;i+=16384)s+=String.fromCharCode(...u.subarray(i,i+16384));return btoa(s)},from64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
 const mime={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',pdf:'application/pdf',txt:'text/plain',wav:'audio/wav',mp3:'audio/mpeg',mp4:'video/mp4',mov:'video/quicktime'}
@@ -727,11 +735,11 @@ function validBase(m){
  for(const t of tables)for(const x of m[t]){
   for(const [n,map] of [['sources',ss],['personnes',pp]])if(x[n]!=null)check(Array.isArray(x[n])&&x[n].every(i=>map.has(i)),'Référence inconnue · '+x.id)
   if(x.photo)check(!['hypothese','incertain','homonyme'].includes(ss.get(x.photo)?.statut)&&/\.(png|jpe?g|webp)$/i.test(ss.get(x.photo)?.fichier||''),'Choisissez une image identifiée par un acte, une corroboration ou un témoignage')
-  if(t==='sources'&&x.statut==='acte')check(x.lecture&&x.vue&&x.lieu,'Un acte vérifié exige une transcription, une vue et un lieu.')
+  if(t==='sources'&&x.statut==='acte')check(x.lecture&&x.vue&&x.lieu,'Un acte cité exige une transcription, une vue et un lieu.')
   if(t==='faits'||t==='liens'){
    check(x.statut!=='homonyme'&&!(x.sources||[]).some(k=>ss.get(k).statut==='homonyme'),'Conservez les homonymes dans les pistes.')
    if(['acte','temoignage','corroboration'].includes(x.statut))check(x.sources?.length,'Ajoutez une source ou choisissez un statut provisoire.')
-   if(x.statut==='acte')check(x.sources.some(k=>ss.get(k).statut==='acte'),'Reliez un acte vérifié.')
+   if(x.statut==='acte')check(x.sources.some(k=>ss.get(k).statut==='acte'),'Reliez un acte cité.')
   }
   if(t==='faits'){
    check(x.personnes?.length,'Choisissez une personne.')
@@ -747,7 +755,7 @@ function validBase(m){
    check(pp.has(a)&&pp.has(b)&&a!==b&&['parent','union','fratrie'].includes(k),'Deux personnes distinctes sont nécessaires.')
    const key=k+':'+(k==='parent'?[a,b]:[a,b].sort()).join(':')
    check(!seen.has(key),'Ce lien existe déjà. Modifiez le lien existant.');seen.add(key)
-   check(!x.confirme||x.statut==='acte','Une confirmation nécessite un acte vérifié.')
+   check(!x.confirme||x.statut==='acte','Une confirmation nécessite un acte cité.')
    if(k==='parent'){if(!anc.has(b))anc.set(b,[]);anc.get(b).push(a)}
   }
  }
@@ -856,7 +864,7 @@ syncButton.textContent=dirty59?'Synchroniser':'Historique'
 syncButton.classList.toggle('pending',dirty59)
 syncButton.insertAdjacentHTML('beforeend','<small style="display:block;font-size:10px;font-weight:500">'+(disk60?'Sur disque':storage60)+'</small>')
 syncButton.style.display='inline-block';syncButton.style.lineHeight='1.2';syncButton.style.height='auto'
-const syncNames={motif:'Justification',type:'Type',focus:'Fiche ouverte',alias:'Autres noms',lieu:'Lieu',date:'Date',libelle:'Libellé',titre:'Titre',sexe:'Sexe',recit:'Récit',photo:'Portrait',reference:'Personne de référence',personnes:'Personnes',liens:'Liens',sources:'Documents',faits:'Événements',journal:'Journal',pistes:'Pistes',projet:'Projet',carnet:'Carnet',media:'Pièces',nom:'Nom',metier:'Métier',de:'Départ',vers:'Arrivée',texte:'Texte',prive:'Privé',statut:'Statut',id:'Identifiant',confirme:'Confirmé',lecture:'Transcription'}
+const syncNames={verificationHumaine:'Vérification humaine',motif:'Justification',type:'Type',focus:'Fiche ouverte',alias:'Autres noms',lieu:'Lieu',date:'Date',libelle:'Libellé',titre:'Titre',sexe:'Sexe',recit:'Récit',photo:'Portrait',reference:'Personne de référence',personnes:'Personnes',liens:'Liens',sources:'Documents',faits:'Événements',journal:'Journal',pistes:'Pistes',projet:'Projet',carnet:'Carnet',media:'Pièces',nom:'Nom',metier:'Métier',de:'Départ',vers:'Arrivée',texte:'Texte',prive:'Privé',statut:'Statut',id:'Identifiant',confirme:'Confirmé',lecture:'Transcription'}
 function syncShell(title,html){
  syncDialog.innerHTML='<div class="syncHead"><h2>'+esc(title)+'</h2><button class="border" id="cancelSync">Fermer</button></div><div class="syncBody">'+html+'</div>'
  if(!syncDialog.open)syncDialog.showModal();syncDialog.scrollTop=0;el('cancelSync').focus({preventScroll:true})
@@ -928,7 +936,74 @@ setTimeout(()=>{
  if(message&&model.personnes.length){sessionStorage.removeItem('atlasNotice');toast(message)}
 },250)
 
-async function commit(next,action,id,restore=false,merge=false){
+// La relecture porte sur une notice, jamais sur une personne ou une branche entière.
+const actes76=new Map(model.sources.map(s=>[s.id,s]))
+function relu76(s){
+ return s?.statut==='acte'&&/^\d{4}-\d\d-\d\d$/.test(s.verificationHumaine||'')
+}
+function preparation76(next,review){
+ for(const s of next.sources){
+  const old=actes76.get(s.id)
+  if(review?.id===s.id&&review.source===old&&review.add&&s.statut==='acte'){
+   s.verificationHumaine=today()
+   continue
+  }
+  if(!Object.hasOwn(s,'verificationHumaine'))continue
+  if(!relu76(old)||old.verificationHumaine!==s.verificationHumaine||JSON.stringify(old)!==JSON.stringify(s)||model.media?.[old.fichier]!==next.media?.[s.fichier])delete s.verificationHumaine
+ }
+}
+function preuve76(s){
+ return relu76(s)?'Acte vérifié * par un humain':statuses[s?.statut]||'À éclaircir'
+}
+function badge76(k){
+ const s=actes76.get(k)
+ if(!relu76(s))return badge(D[k].status)
+ return '<span class="badge lu76">Acte vérifié <small>* par un humain</small></span>'
+}
+function controle76(k){
+ const s=actes76.get(k)
+ if(s?.statut!=='acte')return ''
+ const done=relu76(s)
+ return '<div class="lecture76">'+(done?'<strong>Relecture du '+esc(datefr(s.verificationHumaine))+'</strong><p>Cette vérification concerne uniquement ce document.</p>':'<strong>Vérifier sur l’original</strong><p>Comparez les noms, dates et liens avec l’acte entier et ses marges. En cas de doute, relisez d’autres pages du registre.</p>')+
+ '<button type="button" class="border" id="relecture76">'+(done?'Retirer ma vérification':'J’ai vérifié cet acte')+'</button></div>'
+}
+function lier76(k){
+ const b=el('relecture76')
+ if(!b)return
+ b.onclick=async event=>{
+  if(!event.isTrusted||b.disabled)return
+  const source=actes76.get(k),add=!relu76(source)
+  if(!confirm(add?'Je confirme avoir moi-même comparé la transcription et les informations retenues avec l’acte original ou sa reproduction lisible. Enregistrer ma vérification dans le brouillon ?':'Retirer la vérification humaine de cet acte dans le brouillon ?'))return
+  b.disabled=true
+  try{
+   const next=structuredClone(model),s=next.sources.find(s=>s.id===k)
+   if(!add)delete s.verificationHumaine
+   await commit(next,(add?'Acte vérifié par un humain':'Vérification humaine retirée')+' · '+k,undefined,false,false,{source,id:k,add})
+  }catch(e){b.disabled=false;toast(e.message)}
+ }
+}
+// Réunir les pièces des deux filiations. Ne jamais compter deux fois une même référence.
+function croises76(keys){
+ const refs=new Set(),pieces=new Set()
+ for(const k of new Set(keys)){
+  const s=actes76.get(k)
+  if(s?.statut!=='acte')continue
+  const ref=fold(s.cote||s.vue?[s.depot,s.lieu,s.cote,s.vue||s.page].join(' '):s.url||s.titre)
+  if(!ref||refs.has(ref)||s.fichier&&pieces.has(s.fichier))continue
+  refs.add(ref); if(s.fichier)pieces.add(s.fichier)
+  if(refs.size>=2)return true
+ }
+ return false
+}
+function nomLien76(a,r){
+ if(r.s!=='orig')return label[r.s]
+ const keys=model.liens.filter(l=>l.confirme&&(r.direct?
+  l.type==='fratrie'&&((l.de===a&&l.vers===r.id)||(l.vers===a&&l.de===r.id)):
+  l.type==='parent'&&r.shared.includes(l.de)&&(l.vers===a||l.vers===r.id))).flatMap(l=>l.sources||[])
+ return croises76(keys)?'Actes croisés':'Acte cité'
+}
+async function commit(next,action,id,restore=false,merge=false,review=null){
+ if(!restore)preparation76(next,review)
  validBase(next)
  if(!restore)next.journal.push({id:uid(),date:today(),texte:action})
  if(id&&next.personnes.some(p=>p.id===id))next.focus=id
@@ -1060,7 +1135,7 @@ function makeGed(m,extra=true){
  }
  for(let s of m.sources){
  let i=src.get(s.id)
- out.push('0 @'+i+'@ SOUR');put(1,'TITL',s.titre);put(1,'TEXT',s.lecture);put(1,'NOTE',[statuses[s.statut],s.depot,s.cote,s.lieu,s.vue,s.url,s.preuve,s.limite,s.droits,s.traduction].filter(Boolean).join('\n'))
+ out.push('0 @'+i+'@ SOUR');put(1,'TITL',s.titre);put(1,'TEXT',s.lecture);put(1,'NOTE',[preuve76(s),s.depot,s.cote,s.lieu,s.vue,s.url,s.preuve,s.limite,s.droits,s.traduction].filter(Boolean).join('\n'))
  if(s.fichier){refg(1,'OBJE','O'+i);out.push('0 @O'+i+'@ OBJE');put(1,'FILE',s.fichier);put(2,'FORM',mime[ext(s.fichier)]);put(2,'TITL',s.titre)}
  }
  return [...out,'0 TRLR',''].join('\n')
@@ -1189,6 +1264,8 @@ async function loadFamily(f,merge=false){
  }
  validBase(m)
  if(merge)return mergeReview(m)
+ if(m.sources.some(s=>s.verificationHumaine)&&!confirm('Les vérifications du fichier importé seront à refaire sur les originaux. Continuer ?'))return
+ for(const s of m.sources)delete s.verificationHumaine
  let missing=m.sources.filter(s=>s.fichier&&!m.media?.[s.fichier]).length
  if(confirm(m.personnes.length+' personnes · '+m.liens.length+' liens · '+m.faits.length+' événements · '+m.sources.length+' sources · '+missing+' pièces absentes.\nRemplacer le projet ouvert ? Exportez d’abord votre sauvegarde JSON.'))await commit(m,'Import local')
 }
@@ -1312,6 +1389,7 @@ function combineTrees(incoming,choices){
  return {m,report,issues,changes,links}
 }
 function mergeReview(incoming){
+ for(const s of incoming.sources)delete s.verificationHumaine
  check(incoming.personnes.length,'Aucune personne à fusionner')
  const a=describeTree(model),b=describeTree(incoming),choices=new Map(),suggestions=new Map()
  for(let [id,x] of b){
@@ -2318,7 +2396,7 @@ function editMode(key){
  body='<label>Choisir une fiche<select id="choose">'+options({'':'＋ Créer une fiche',...Object.fromEntries(list.map(p=>[p.id,labelOf(p)+' · '+p.id.slice(0,6)]))},id)+'</select></label><hr>'
  if(t==='personnes')body+=field('nom','Nom complet')+'<div class="pair">'+field('alias','Autres noms')+field('metier','Métier')+select('sexe','Sexe déclaré',{'':'Non renseigné',M:'Masculin',F:'Féminin',X:'X',U:'Inconnu'})+select('photo','Portrait',{'':'Aucun',...Object.fromEntries(items('sources').filter(s=>/\.(jpe?g|png|webp)$/i.test(s.fichier)).map(s=>[s.id,s.titre]))})+'</div>'+field('prive','Fiche privée','check')+field('recit','Histoire','area')+field('note','Notes','area')+many('sources','Documents associés')
  if(t==='personnes'&&cur)body+='<div><button class="border" type="button" data-do="brief">Résumé ciblé pour l’assistant</button><p>Fiche enregistrée, dates, relations et cotes sous identifiants. Relisez le fichier avant de le transmettre. Les lieux et les dates peuvent identifier une personne.</p></div>'
- if(t==='liens')body+=select('type','Relation',{parent:'Parent → enfant',union:'Union',fratrie:'Fratrie'})+'<div class="pair">'+select('de','Première personne',{'':'Choisir',...refs('personnes')})+select('vers','Seconde personne',{'':'Choisir',...refs('personnes')})+'</div>'+field('motif','Justification','area')+field('confirme','Lien confirmé par un acte vérifié','check')
+ if(t==='liens')body+=select('type','Relation',{parent:'Parent → enfant',union:'Union',fratrie:'Fratrie'})+'<div class="pair">'+select('de','Première personne',{'':'Choisir',...refs('personnes')})+select('vers','Seconde personne',{'':'Choisir',...refs('personnes')})+'</div>'+field('motif','Justification','area')+field('confirme','Lien confirmé par un acte cité','check')
  if(t==='sources')body+=field('titre','Titre du document')+many('personnes','Personnes citées')+'<label>Joindre ou remplacer la pièce · 25 Mo maximum<input type="file" name="media" accept="'+Object.keys(mime).map(k=>'.'+k).join(',')+'"></label>'+(x.fichier?'<small>'+esc(x.fichier)+(model.media?.[x.fichier]?'':' · Fichier manquant')+'</small>':'')+field('url','Adresse publique','url')+'<div class="pair">'+field('depot','Dépôt')+field('cote','Cote')+field('vue','Vue ou acte')+field('page','Page')+field('date','Date du document')+field('consultation','Consultation','date')+field('lieu','Lieu')+field('droits','Droits')+'</div>'+field('lecture','Transcription','area')+field('traduction','Traduction','area')+field('preuve','Ce que la pièce démontre','area')+field('limite','Limites','area')
  if(t==='faits')body+=many('personnes','Personnes concernées')+select('type','Événement',Object.fromEntries([...Object.keys(eventsGED),'cause de décès','autre',...(x.type?[x.type]:[])].map(k=>[k,k])))+'<div class="pair">'+field('date','Date exacte','date')+field('periode','Période ou date incertaine')+'</div>'+field('lieu','Lieu')+'<div class="pair">'+field('lat','Latitude')+field('lon','Longitude')+'</div>'+field('texte','Détails','area')
  if(t!=='personnes')body+=select('statut','Niveau de preuve',statuses)
@@ -2401,7 +2479,7 @@ const btn=(a,t,i='',cls='',title='',extra='')=>`<button data-act="${esc(a)}" cla
 const opt=(k,v,c)=>`<option value="${esc(k)}" ${String(k)===String(c)?'selected':''}>${esc(v)}</option>`
 const link=(path,label,download=false)=>download&&X.copies[path]?btn('copy:'+path,esc(label),'export','border'):`<a class="btn" href="${esc(web(path)?path:local(path))}" ${download?'download':'target="_blank" rel="noopener noreferrer"'}>${ico(download?'export':'open')}${esc(label)}</a>`
 const G=A.graphs[0],F=G.families,P=byid(A.people),D=byid(A.docs), ids=Object.keys(P),num=Object.fromEntries(A.docs.map((d,i)=>[d.id,i+1])),ref=A.reference
-const colors={orig:'#39694f',cor:'#3e5c76',fam:'#765580',hyp:'#a66b19',non:'#766d60',unk:'#a44332'},label={orig:'Acte vérifié',cor:'Corroboration',fam:'Témoignage',hyp:'Hypothèse',non:'Non rattaché',unk:'À éclaircir'}
+const colors={orig:'#39694f',cor:'#3e5c76',fam:'#765580',hyp:'#a66b19',non:'#766d60',unk:'#a44332'},label={orig:'Acte cité',cor:'Corroboration',fam:'Témoignage',hyp:'Hypothèse',non:'Non rattaché',unk:'À éclaircir'}
 const badge=(s,long=false)=>`<span class="badge" style="color:${colors[s]}" title="${esc(A.statuts[s])}">${esc(long?A.statuts[s]:label[s])}</span>`
 const iconpic=(id)=>X.portraits[id]?`<img class="avatar" alt="" src="${X.portraits[id]}">`:`<span class="avatar">${esc(P[id].name[0])}</span>`
 const index={},back={},di={},rel={},pos={},gen=g=>g===0?'Référence':g<0?'Génération +'+(-g):'Génération −'+g
@@ -2768,7 +2846,7 @@ function familyLinks59(paint){
   let x=635,y=mid(r.id)
   out+=txt(x,y-31,r.group,13,'#6d6055',true)
   out+=fitText(r.subtitle,250,15,true,3).map((s,k)=>txt(x,y-7+k*17,s,15,'#272721',true)).join('')
-  out+=txt(x,y+50,(r.direct?'Lien saisi · ':'Par filiation · ')+label[r.s],12,colors[r.s],true)
+  out+=txt(x,y+50,(r.direct?'Lien saisi · ':'Par filiation · ')+nomLien76(root,r),12,colors[r.s],true)
  }
  return out
 }
@@ -2782,7 +2860,7 @@ function editSiblings59(id){
   const branch=new Set([id])
   for(const i of branch)for(const r of rel[i])if(r.l===type){branch.add(r.id);incompatible.add(r.id)}
  }
- box.innerHTML='<div class="split"><h2>Fratrie de '+esc(person(id).nom)+'</h2><button class="border" id="sibClose">Fermer</button></div><p>Chaque lien part de cette personne. Aucun parent ni lien entre les autres fiches ne sera ajouté.</p><form><fieldset><legend>Personnes déjà présentes dans l’arbre</legend><input type="search" placeholder="Rechercher une personne"><div>'+items('personnes').filter(p=>!incompatible.has(p.id)).map(p=>'<label><input type="checkbox" name="sib" value="'+p.id+'" '+(linked.has(p.id)?'disabled checked':'')+'>'+esc(p.nom)+' · '+esc(P[p.id].dates)+(linked.has(p.id)?' · Lien déjà saisi':shared.has(p.id)?' · Parent commun':'')+'</label>').join('')+'</div></fieldset><label>Justification commune<textarea required name="motif"></textarea></label><label>Niveau de preuve<select name="status">'+options({hypothese:'Hypothèse',temoignage:'Témoignage familial',corroboration:'Corroboration',acte:'Acte vérifié'},'hypothese')+'</select></label><label>Pièce commune<select name="source">'+options({'':'Sans pièce',...Object.fromEntries(items('sources').map(s=>[s.id,s.titre]))},'')+'</select></label><div role="alert"></div><button type="submit" class="primary">Vérifier les liens</button></form>'
+ box.innerHTML='<div class="split"><h2>Fratrie de '+esc(person(id).nom)+'</h2><button class="border" id="sibClose">Fermer</button></div><p>Chaque lien part de cette personne. Aucun parent ni lien entre les autres fiches ne sera ajouté.</p><form><fieldset><legend>Personnes déjà présentes dans l’arbre</legend><input type="search" placeholder="Rechercher une personne"><div>'+items('personnes').filter(p=>!incompatible.has(p.id)).map(p=>'<label><input type="checkbox" name="sib" value="'+p.id+'" '+(linked.has(p.id)?'disabled checked':'')+'>'+esc(p.nom)+' · '+esc(P[p.id].dates)+(linked.has(p.id)?' · Lien déjà saisi':shared.has(p.id)?' · Parent commun':'')+'</label>').join('')+'</div></fieldset><label>Justification commune<textarea required name="motif"></textarea></label><label>Niveau de preuve<select name="status">'+options({hypothese:'Hypothèse',temoignage:'Témoignage familial',corroboration:'Corroboration',acte:'Acte cité'},'hypothese')+'</select></label><label>Pièce commune<select name="source">'+options({'':'Sans pièce',...Object.fromEntries(items('sources').map(s=>[s.id,s.titre]))},'')+'</select></label><div role="alert"></div><button type="submit" class="primary">Vérifier les liens</button></form>'
  box.onclick=null;box.onchange=null
  if(!box.open)box.showModal()
  box.querySelector('[data-do="close"]')?.focus({preventScroll:true})
@@ -2869,7 +2947,7 @@ function paperExport72(asPng,font,footer){
  const title=surname72(),size=Math.min(112,Math.floor((width-130)/Math.max(1,title.length*.68)))
  const carto=el('engravingFont').textContent
  const head='<text x="50%" y="131" font-family="UnifrakturMaguntia,Georgia,serif" text-anchor="middle" font-size="'+size+'" fill="'+ink72+'">'+esc(title)+'</text>'
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><style>${font}${carto}</style>${engraving72()}<rect width="100%" height="100%" fill="${paper72}"/><rect width="100%" height="100%" fill="url(#cadastre72)" opacity=".74"/><rect x="22" y="22" width="${width-44}" height="${height-44}" fill="none" stroke="#ad9870" stroke-width="1.8"/>${head}<g transform="translate(${(width-worldW)/2} 186)">${treeMarkup()}${footer.html}</g>${txt(52,height-46,'Trait continu  ·  acte vérifié      Tirets longs  ·  corroboration      Points  ·  témoignage      Tirets courts  ·  hypothèse      Fond illustratif',15,ink72)}</svg>`
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><style>${font}${carto}</style>${engraving72()}<rect width="100%" height="100%" fill="${paper72}"/><rect width="100%" height="100%" fill="url(#cadastre72)" opacity=".74"/><rect x="22" y="22" width="${width-44}" height="${height-44}" fill="none" stroke="#ad9870" stroke-width="1.8"/>${head}<g transform="translate(${(width-worldW)/2} 186)">${treeMarkup()}${footer.html}</g>${txt(52,height-46,'Trait continu  ·  acte cité ou actes croisés      Tirets longs  ·  corroboration      Points  ·  témoignage      Tirets courts  ·  hypothèse      Fond illustratif',15,ink72)}</svg>`
  return renderFile(svg,width,height,'Atlas-Memoire-'+mode,asPng)
 }
 function questions72(id){
@@ -2949,7 +3027,7 @@ function toolbar(){
   el('optionsButton67').onclick=()=>{menu67.hidden=!menu67.hidden}
   document.addEventListener('keydown',hideOptions72)
  }
- el('legend').innerHTML=['orig','cor','fam','hyp'].map(k=>`<span><i style="border-color:${colors[k]};border-top-style:${k==='hyp'||k==='cor'?'dashed':k==='fam'?'dotted':'solid'}"></i>${label[k]}</span>`).join('')+`<span>∗ À confirmer</span><span id="tone57" hidden>Teintes des cartes · Groupes de proches</span>${sheet64?'<span>'+(parchment72?'Mémoire · Fond illustratif':caption65())+'</span>':''}<span class="grow"></span><span>${ico('tree')}${A.version} · ${ids.length} personnes · ${A.docs.length} sources</span>`
+ el('legend').innerHTML=['orig','cor','fam','hyp'].map(k=>`<span><i style="border-color:${colors[k]};border-top-style:${k==='hyp'||k==='cor'?'dashed':k==='fam'?'dotted':'solid'}"></i>${k==='orig'?'Acte cité ou actes croisés':label[k]}</span>`).join('')+`<span class="cle76">Acte vérifié <small>* par un humain</small></span><span>∗ À confirmer</span><span id="tone57" hidden>Teintes des cartes · Groupes de proches</span>${sheet64?'<span>'+(parchment72?'Mémoire · Fond illustratif':caption65())+'</span>':''}<span class="grow"></span><span>${ico('tree')}${A.version} · ${ids.length} personnes · ${A.docs.length} sources</span>`
 }
 function hideOptions72(e){if(e.key==='Escape')el('options67').hidden=true}
 const W=248
@@ -4634,7 +4712,7 @@ function card(id,spot){
  <rect class="face" width="${W}" height="${hh}" rx="13" fill="${sel?'#fce4d2':branchPalette[l.tone]+'d9'}" stroke="${'none'}" stroke-width="${sel?2:1.2}"/>
 
  ${photo?`<rect x="11" y="12" width="66" height="94" fill="#f3f0e9" rx="2"/><image href="${photo}" x="11" y="12" width="66" height="94" preserveAspectRatio="xMidYMid meet"/>`:''}
- ${inner}<circle cx="${x+3.5}" cy="101" r="3.5" fill="${colors[p.status]}"/>${txt(x+12,105,label[p.status],11.2,colors[p.status])}
+ ${inner}<circle cx="${x+3.5}" cy="101" r="3.5" fill="${colors[p.status]}"/>${txt(x+12,105,(p.status==='orig'&&croises76(p.docs)?'Actes croisés':label[p.status]),11.2,colors[p.status])}
  ${n?`<g transform="translate(${W-44} 94)" fill="none" stroke="#766f64" stroke-width="1.15"><path d="M1 0h7l3 3v10H1zM4 6h4M4 9h4"/></g>`+txt(W-28,105,n,11.5,'#645f56'):''}${detail}</g>`
 }
 function renderTree(fit=true){
@@ -4830,7 +4908,7 @@ function who(id,sub='',s='',a='go'){
 }
 function sourceRow(k,big=false){
  const d=D[k]
- return btn('doc:'+k,`<span class="num">N° ${num[k]}</span><span class="grow"><strong>${esc(d.title)}</strong><small>${esc(d.date)}${X.files[k].length?' · Copie locale':''}</small>${big?'':badge(d.status)}</span>${big?'<span class="meta">'+esc(d.ref)+'</span>'+badge(d.status):''}${ico('next')}`,'','row')
+ return btn('doc:'+k,`<span class="num">N° ${num[k]}</span><span class="grow"><strong>${esc(d.title)}</strong><small>${esc(d.date)}${X.files[k].length?' · Copie locale':''}</small>${big?'':badge76(k)}</span>${big?'<span class="meta">'+esc(d.ref)+'</span>'+badge76(k):''}${ico('next')}`,'','row')
 }
 function datefr(s){return new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'})}
 const events={BIRT:'Naissance',BAPM:'Baptême',DEAT:'Décès',MARR:'Mariage'}
@@ -4939,16 +5017,17 @@ function adjustImg(z){
 function openDoc(k,imgIndex=0){
  const d=D[k];viewDoc=k;imgZoom=1
  const files=X.files[k],imgs=files.filter(f=>/\.(jpe?g|png|webp)$/i.test(f)),img=imgs[imgIndex]
- let side=`<div class="source scroll stack pad">${manageBtn("sources:"+k,"Modifier le document")}${badge(d.status,true)}<h2>${esc(d.title)}</h2>${fact('calendar','Date ou période',d.date)}${fact('docs','Référence',d.ref)}
+ let side=`<div class="source scroll stack pad">${manageBtn("sources:"+k,"Modifier le document")}${badge76(k)}<h2>${esc(d.title)}</h2>${fact('calendar','Date ou période',d.date)}${fact('docs','Référence',d.ref)}
  ${[['commune','Commune'],['cote','Cote'],['page','Page'],['vue','Vue']].filter(([v])=>d[v]).map(([v,n])=>fact('pin',n,d[v])).join('')}
  <div><div class="cap">Lecture et portée</div><p class="pre">${esc(d.note||'Lecture à compléter.')}</p></div>
  <small>${d.consultation?'Consultation du '+esc(d.consultation):'Date de consultation non consignée'}</small>
  <div class="wrap">${files.map((f,n)=>link(f,'Fichier '+(n+1)+' · '+f.split('.').pop().toUpperCase()+(f.endsWith('.html')?' · page archivée':''))).join('')}${!files.length?'<small>Aucune copie locale liée.</small>':''}
  ${web(d.url)?link(d.url,'Source en ligne'):''}${web(d.scan)?link(d.scan,'Reproduction en ligne'):''}</div>
- <div class="wrap">${btn('noteDoc:'+k,'Noter','edit','border')}${btn('printDoc:'+k,'PDF / Imprimer','export','border')}</div>
+ ${controle76(k)}<div class="wrap">${btn('noteDoc:'+k,'Noter','edit','border')}${btn('printDoc:'+k,'PDF / Imprimer','export','border')}</div>
  <div><div class="cap">Fiches associées</div>${back[k].map(i=>who(i)).join('')}</div></div>`
  let view=img?`<div class="viewer"><div class="wrap">${btn('imminus','−','','border','Réduire la vue')}<button id="zread" data-act="imfit" title="Ajuster en largeur">100 %</button>${btn('implus','+','','border','Agrandir la vue')}${imgs.map((f,n)=>btn('scan:'+n,'Vue '+(n+1),'',n===imgIndex?'selected':'')).join('')}${X.previews[img]?'<small>Aperçu</small>':''}${link(img,'Original')}</div><div class="imagearea"><img id="scan" data-act="imclick" src="${esc(X.previews[img]||local(img))}" alt="Reproduction · ${esc(d.title)}" style="width:100%"></div></div>`:''
  showModal('Source n° '+num[k],view+side,!!img,'doc')
+ lier76(k)
  if(img)el('scan').onerror=()=>{el('scan').parentElement.textContent='Image indisponible. Vérifier la copie locale dans le dossier familial.'}
 }
 const noteKey=vault+':carnet:'+(model.auditCarnet??model.reference)
@@ -5030,7 +5109,7 @@ function page(k,q='',f='',sf=''){
  query=q;filter=f;subfilter=sf
  const meta={
  people:ids.length+' fiches · '+G.rows.length+' générations · '+Object.keys(X.portraits).length+' portraits',
- docs:A.docs.length+' notices · '+counts('orig')+' actes vérifiés · '+A.docs.filter(d=>X.files[d.id].length).length+' notices avec fichier local',
+ docs:A.docs.length+' notices · '+counts('orig')+' actes cités · '+model.sources.filter(relu76).length+' vérifiés par un humain · '+A.docs.filter(d=>X.files[d.id].length).length+' notices avec fichier local',
  stories:A.people.filter(p=>p.life).length+' récits et parcours · '+X.events.length+' événements datés',
  journal:X.logs.length+' entrées du journal · '+A.research.length+' pistes de branche · '+notes.length+' notes privées'
  }
@@ -5167,7 +5246,7 @@ async function treeFile(asPng){
  
  const footer=foot63(),width=Math.max(1110,Math.ceil(worldW+60)),height=Math.ceil(worldH+135+footer.h),name='Atlas-familial-'+A.version+'-'+mode
  if(parchment72)return paperExport72(asPng,font,footer)
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><style>${font}</style><rect width="100%" height="100%" fill="#f7f8f6"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#17343d',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(sheet64?'    '+caption65():''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?5:3};--ribbon63:${width>10000?14:12}px;--frame63:${width>10000?9:4}">${labels}${treeMarkup()}${footer.html}</g></svg>`
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><style>${font}</style><rect width="100%" height="100%" fill="#f7f8f6"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#17343d',true)}${txt(30,57,'Vert  Acte cité ou actes croisés      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(sheet64?'    '+caption65():''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?5:3};--ribbon63:${width>10000?14:12}px;--frame63:${width>10000?9:4}">${labels}${treeMarkup()}${footer.html}</g></svg>`
  return renderFile(svg,width,height,name,asPng)
 }
 async function renderFile(svg,width,height,name,asPng){
@@ -5191,7 +5270,7 @@ async function renderFile(svg,width,height,name,asPng){
 function printFile(id){
  const p=P[selected],docs=id?[id]:p.docs
  el('paper').innerHTML=`<div class="article"><div class="cap">${esc(A.title)} · ${A.version} · Privé</div>${id?'':`${iconpic(p.id)}<h1>${esc(p.name)}</h1>${badge(p.status,true)}<p>${esc([p.dates,p.job,p.place].filter(Boolean).join(' · '))}</p><p>${esc(p.life)}</p><p>${esc(p.note)}</p>${p.deces?'<h2>Décès et circonstances</h2><p>'+esc(p.deces.texte)+' · '+esc(p.deces.type)+' · n° '+num[p.deces.source]+'</p><p>'+esc(p.cause?p.cause.texte+' · n° '+num[p.cause.source]:'Cause non établie')+'</p>':''}<h2>Famille</h2>${rel[p.id].map(r=>'<p>'+esc([r.l,P[r.id].name,r.info,A.statuts[r.s]].filter(Boolean).join(' · '))+'</p>').join('')}`}
- <h2>Sources et lectures</h2>${docs.map(k=>{let d=D[k];return `<section><b>N° ${num[k]} · ${esc(d.title)}</b><p>${esc([d.date,d.ref,A.statuts[d.status]].join(' · '))}</p><p>${esc(d.note)}</p><p>${esc(d.url)} ${esc(d.consultation)}</p></section>`}).join('')}</div>`
+ <h2>Sources et lectures</h2>${docs.map(k=>{let d=D[k];return `<section><b>N° ${num[k]} · ${esc(d.title)}</b><p>${esc([d.date,d.ref,preuve76(actes76.get(k))].join(' · '))}</p><p>${esc(d.note)}</p><p>${esc(d.url)} ${esc(d.consultation)}</p></section>`}).join('')}</div>`
  modal.close();window.print()
 }
 
@@ -5884,7 +5963,8 @@ function exportWheel(png){
  return renderFile(new XMLSerializer().serializeToString(clone),w,w,'Ascendance-'+pivot,png)
 }
 
-if(pairs62(true).length||init.key==='fictif-branches-64'){mode='all';drawer=false}
+if(location.hash==='#fratrie'){mode='siblings';drawer=false;showTales=false;showPhoto=false}
+else if(pairs62(true).length||init.key==='fictif-branches-64'){mode='all';drawer=false}
 navbar();renderTree()
 
 

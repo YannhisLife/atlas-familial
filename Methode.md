@@ -207,7 +207,7 @@ Pour un transfert, privilégier le JSON du modèle décrit dans la section Base 
 | pistes | texte | Ajouter branche, personnes, sources, suite. Isoler les homonymes sans créer de lien |
 
 Une source au minimum pour acte, corroboration et temoignage. Ne jamais transformer une date approximative en premier janvier. Pour les fichiers, utiliser par exemple pieces/1881_Riveclaire_naissance_P1_S1.pdf. Conserver le nom initial dans la notice. Formats admis PDF, PNG, JPEG, WebP, TXT, MP3, WAV, MP4 et MOV. Garder les autres originaux séparément. Éviter les liens symboliques.
-## Tableau de bord familial V69
+## Tableau de bord familial V70
 
 Le script scripts/atlas.py appelle scripts/tableau.py et utilise les modèles du dossier assets. Conserver cette structure. Aucun serveur requis. L’interface utilise la palette claire d’Event Runbook. Les photos et documents ne changent pas de couleurs. Ouvrir Atlas.html sur un navigateur récent après extraction complète du dossier. Dossier.html sert à la lecture continue et à l’impression. Utilisez Gérer dans l’atlas ou travaillez séparément dans base.json avec Python. Le carnet de notes est distinct. Exporter son JSON avant de déplacer le dossier, de mettre à jour la base ou de changer de navigateur, puis le restaurer dans Journal. Ne jamais placer ces fichiers privés dans un dépôt public.
 
@@ -219,7 +219,7 @@ Ouvrir une fiche puis Roue. Choisir de un à huit anneaux ascendants. Les cases 
 
 Vérifier sur au moins deux générations les liens, les différents niveaux de preuve, les pièces, la recherche et les exports avant de livrer. Une base vide ne crée que l’écran de démarrage. La prise en charge locale du stockage et de l’impression dépend du navigateur.
 
-## Atelier local V69
+## Atelier local V70
 
 Pour commencer avec le stockage navigateur, téléchargez Atlas-local.html et ouvrez-le dans un navigateur récent sur ordinateur. Réservez la démonstration publique aux essais fictifs. Dans Gérer, créez les personnes, puis les documents. Cochez toutes les personnes citées. Un portrait exige une identification sourcée. Dans Liens, indiquez le parent en premier et son enfant en second, ou choisissez une union ou une fratrie. Saisissez séparément le mariage et les autres événements. Sélectionnez une fiche existante pour la corriger. Une filiation confirmée exige un acte vérifié. Dans Modifier, le résumé ciblé reprend les faits enregistrés et les cotes sous identifiants. Expurgez les détails identifiants avant tout partage.
 
@@ -353,3 +353,10 @@ Exemple fictif avec trois branches reliées entre elles
 https://yannhislife.github.io/atlas-familial/Branches.html
 
 Méthode sous MPL-2.0. Les données de votre famille restent hors licence. https://github.com/YannhisLife/atlas-familial/blob/main/DROITS.md
+
+
+## Lire l’arbre par générations
+
+Place les générations anciennes en haut et les descendants en bas. Garde une seule carte par personne. Rapproche les partenaires, les frères et les sœurs. Espace les familles distinctes. Les fonds colorés servent à suivre les branches. La couleur et le motif des traits indiquent la qualité des preuves. Un petit pont signifie que deux traits passent l’un au-dessus de l’autre sans se rejoindre. Seuls les liens sourcés permettent de conclure à une parenté commune.
+
+Avant de livrer, compare le nombre de fiches et les liens visibles avec la sélection. Vérifie les générations, unions successives, fratries, branches isolées et chemins communs. Conserve les écarts et les incertitudes. Ne modifie jamais une relation pour éviter un croisement. Dans Exporter, choisis Arbre PDF pour la planche complète en image, PNG HD pour le zoom ou SVG vectoriel pour agrandir les textes et les traits. Fiche PDF imprime seulement la fiche. Rouvre les exports, compare les couleurs et regarde les bords, le centre et les intersections à fort grossissement. Ne diffuse qu’une démonstration fictive.

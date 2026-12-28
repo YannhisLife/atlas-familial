@@ -687,7 +687,7 @@ function project(m){
  }
  for(const i of [ref,...ids])if(g[i]==null){
   let queue=[i];g[i]=0
-  for(let a of queue){order.push(a);for(const [b,z] of adj.get(a))if(g[b]==null){g[b]=g[a]+z;queue.push(b)}}
+  for(let a of queue){order.push(a);for(const [b,z] of adj.get(a))if(g[b]==null){g[b]=g[a]-z;queue.push(b)}}
  }
  for(const [child,ls] of Object.entries(parents)){
   const couple=unions.get(ls.map(x=>x.de).sort().join(','))
@@ -708,7 +708,7 @@ function project(m){
   let e=m.faits.find(e=>e.type==='mariage'&&e.personnes.includes(a)&&e.personnes.includes(b))
   if(e?.date)f.label=e.date.slice(0,4)+(e.statut==='acte'?'':' ?')}
  const X={geo:{rows:[],towns:Object.create(null),borders:init.land},files:{},copies:{},previews:{},portraits:{},events:[],logs:[],sha:'Version locale '+rev,exports:[]}
- const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V69',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
+ const A={statuts:Object.fromEntries(Object.keys(statuses).map(k=>[statusMap[k],statuses[k]])),title:m.titre,version:'V70',reference:ref,graphs:[{rows,families,siblings,ties:[]}],docs:[],people:[],research:[],branches:[]}
  const refs={},facts={}
  for(const p of m.personnes){refs[p.id]=new Set(p.sources||[]);facts[p.id]=[]}
  for(const s of m.sources){
@@ -2573,7 +2573,7 @@ function checkedPlacement(ordinary=false){
   const overlaps=([a,b,c,d],[x,y,u,v])=>a<u&&x<c&&b<v&&y<d
   if(rects.some((r,i)=>!r.every(Number.isFinite)||rects.slice(i+1).some(b=>overlaps(r,b))))return null
   if(ordinary){
-   for(const hit of links().matchAll(/<path d="([^"]+)" stroke="#f5f3ee"/g))paths.push(hit[1])
+   for(const hit of links().matchAll(/<path d="([^"]+)" stroke="#f7f8f6"/g))paths.push(hit[1])
   }else drawContinuous(d=>{paths.push(d);return ''})
   let lines=[]
   for(let d of paths){
@@ -3101,7 +3101,7 @@ function bridges66(lines){
    const radius=Math.min(11,(u-verticals[i-1][0])*.37,(verticals[i+1][0]-u)*.37)
    const d='M'+(u-radius)+' '+h+'a'+radius+' '+radius+' 0 0 1 '+(2*radius)+' 0'
    route+='H'+(u-radius)+'M'+(u+radius)+' '+h
-   bridges.push('<g class="edge" data-bridge66="'+u+','+h+'" fill="none" pointer-events="none"><title>Pont sans jonction</title><path d="'+d+'" stroke="#f5f3ee" stroke-width="9"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-linecap="round" style="stroke-width:clamp(2.6px,calc(var(--twig,3)*1px),6px)"/></g>')
+   bridges.push('<g class="edge" data-bridge66="'+u+','+h+'" fill="none" pointer-events="none"><title>Pont sans jonction</title><path d="'+d+'" stroke="#f7f8f6" stroke-width="9"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-linecap="round" style="stroke-width:clamp(2.6px,calc(var(--twig,3)*1px),6px)"/></g>')
   }
   line.d=route+"H"+z+"V"+line.y2
   gap(z)
@@ -3110,7 +3110,7 @@ function bridges66(lines){
  return bridges.join('')
 }
 function caption65(){
- return sheet64?.bridges?'Petit pont = traits sans jonction':'Une carte par personne'
+ return sheet64?.bridges?'Pont sans jonction · Fond par branche':'Fond par branche · Une carte par personne'
 }
 function lines64(paint){
  return sheet64.lines.map(({d,s,title,text,edges})=>{
@@ -3127,29 +3127,312 @@ function copies64(){
 }
 
 let lastBranchKey=''
+// SPDX-License-Identifier: MPL-2.0
+// Geometric clusters never create relationships. Keep each evidence edge addressable.
+function generations70(){
+ shown=visible();layout={};H=showTales&&shown.some(k=>P[k].encart)?184:118
+ const relations=relations64(shown),spots=[],lines=[],rays=[],byId=new Map(),bands=marks63()
+ const levels=uniq(shown.map(id=>P[id].g)).sort((a,b)=>b-a)
+ const adj=new Map(shown.map(i=>[i,[]])),mates=new Map(shown.map(i=>[i,[]]))
+ for(const e of relations){
+  const {a,b,k}=e
+  adj.get(a).push(b);adj.get(b).push(a)
+  if(k==='union'&&P[a].g===P[b].g){mates.get(a).push(b);mates.get(b).push(a)}
+ }
+ const owner=new Map(),units=[]
+ for(const i of shown)if(!owner.has(i)){
+  const u={ids:[i],row:levels.indexOf(P[i].g),near:new Set(),kids:[],size:0}
+  owner.set(i,u);units.push(u)
+  for(const a of u.ids)for(const b of mates.get(a))if(!owner.has(b)){owner.set(b,u);u.ids.push(b)}
+  if(u.ids.length===3)u.ids.sort((a,b)=>mates.get(a).length-mates.get(b).length).splice(1,0,u.ids.pop())
+ }
+ for(const i of shown)for(const b of adj.get(i))if(owner.get(i)!==owner.get(b))owner.get(i).near.add(owner.get(b))
+ // Order subtrees together, including partners' ancestors. Try both orientations.
+ const forest=[],seed=owner.get(A.reference),seen=new Set()
+ const starts=[seed,...units.slice().sort((a,b)=>b.near.size-a.near.size)]
+ for(const start of starts)if(start&&!seen.has(start)){
+  const queue=[start];seen.add(start);forest.push(start)
+  for(const u of queue)for(const b of u.near)if(!seen.has(b)){seen.add(b);b.parent=u;u.kids.push(b);queue.push(b)}
+  for(const u of queue.reverse())u.size=u.ids.length+u.kids.reduce((n,b)=>n+b.size,0)
+ }
+ const target=Math.max(4,Math.ceil(shown.length/9))
+ let serial=0
+ for(const f of forest){
+  f.group=serial++
+  const queue=[f]
+  for(const u of queue)for(const v of u.kids){
+   v.group=u.size>target&&v.size>=target*.32?serial++:u.group
+   queue.push(v)
+  }
+ }
+ const ranks=new Map(),ord=new Map()
+ let winner,cost=Infinity
+ function indexRow(row){
+  let j=0
+  for(const u of row)for(const i of u.ids)ord.set(i,j++)
+  for(const u of row)ranks.set(u,(ord.get(u.ids[0])+u.ids.length/2)/j)
+ }
+ function evaluate(rows){
+  const between=rows.map(()=>[]);let loss=0
+  for(const {a,b,k} of relations){
+   const u=owner.get(a),v=owner.get(b),x=ord.get(a),z=ord.get(b)
+   if(u.row===v.row){loss+=Math.max(0,Math.abs(x-z)-1)*(k==='union'?12:1);continue}
+   if(Math.abs(u.row-v.row)!==1)continue
+   const [l,r]=u.row<v.row?[x,z]:[z,x]
+   const list=between[Math.min(u.row,v.row)]
+   for(const [m,n] of list)if((m-l)*(n-r)<0)loss+=10
+   list.push([l,r]);loss+=Math.abs(ranks.get(u)-ranks.get(v))*.1
+  }
+  for(const row of rows)for(let i=1;i<row.length;i++)if(row[i].group!==row[i-1].group)loss+=.3
+  if(loss<cost){cost=loss;winner=rows.map(r=>r.map(u=>[u,u.ids.slice()]))}
+ }
+ for(let trial=0;trial<(shown.length>1200?1:6);trial++){
+  const rows=levels.map(()=>[]),stack=forest.slice().reverse()
+  while(stack.length){
+   const u=stack.pop();rows[u.row].push(u)
+   const position=b=>u.ids.findIndex(a=>adj.get(a).some(i=>owner.get(i)===b))
+   const children=u.kids.slice().sort((a,b)=>position(a)-position(b)||(trial%2?b.size-a.size:a.size-b.size))
+   stack.push(...children.reverse())
+  }
+  rows.forEach(indexRow)
+  evaluate(rows)
+  for(let n=0;n<10;n++){
+   const dir=(n+Math.floor(trial/2))%2?1:-1
+   for(const row of dir===1?rows.slice().reverse():rows){
+    const val=new Map(),fixed=[]
+    for(const u of row){
+     const score=i=>adj.get(i).map(b=>owner.get(b)).filter(b=>b.row===u.row+dir).map(b=>ranks.get(b))
+     const mean=(l,d)=>l.length?l.reduce((s,x)=>s+x,0)/l.length:d
+     const key=mean(u.ids.flatMap(score),ranks.get(u))
+     val.set(u,key);if(u.ids.flatMap(score).length)fixed.push(u)
+     if(u.ids.length===2)u.ids.sort((a,b)=>mean(score(a),key)-mean(score(b),key))
+    }
+    if(trial<2)row.sort((a,b)=>val.get(a)-val.get(b))
+    else{
+     const set=new Set(fixed)
+     fixed.sort((a,b)=>val.get(a)-val.get(b))
+     let j=0
+     for(let k=0;k<row.length;k++)if(set.has(row[k]))row[k]=fixed[j++]
+    }
+    indexRow(row)
+   }
+   evaluate(rows)
+  }
+ }
+ // Move households as a unit. Score crossings on both adjoining rows.
+ if(shown.length<=1100){
+  let rows=winner.map(row=>row.map(([u,ids])=>{u.ids=ids.slice();return u}))
+  rows.forEach(indexRow)
+  for(let n=0;n<10;n++){
+   for(const row of n%2?rows:rows.slice().reverse()){
+    const north=new Map(),south=new Map()
+    for(const u of row){
+     const targets=u.ids.flatMap(i=>adj.get(i))
+     north.set(u,targets.filter(i=>owner.get(i).row===u.row-1).map(i=>ord.get(i)))
+     south.set(u,targets.filter(i=>owner.get(i).row===u.row+1).map(i=>ord.get(i)))
+     if(u.ids.length===2){
+      const [a,b]=u.ids
+      let d=0
+      for(const x of adj.get(a))for(const y of adj.get(b))if(owner.get(x).row===owner.get(y).row&&owner.get(x).row!==u.row)d+=Math.sign(ord.get(x)-ord.get(y))
+      if(d>0)u.ids.reverse()
+     }
+    }
+    const compare=(u,v)=>{
+     let d=0
+     for(const side of [north,south])for(const x of side.get(u))for(const y of side.get(v))d+=Math.sign(x-y)
+     return d
+    }
+    for(const u of row.slice()){
+     let i=row.indexOf(u),best=i,low=0
+     for(const dir of [-1,1]){
+      let cost=0
+      for(let j=i+dir;j>=0&&j<row.length;j+=dir){
+       cost-=dir*compare(u,row[j])
+       if(cost<low){best=j;low=cost}
+      }
+     }
+     if(best!==i){row.splice(i,1);row.splice(best,0,u)}
+    }
+    indexRow(row)
+   }
+   evaluate(rows)
+  }
+ }
+ const blocks=winner.map(row=>row.map(([u,ids])=>{u.ids=ids;return u}))
+ const rows=blocks.map(r=>r.flatMap(u=>u.ids))
+ // Use a wider gutter only between unrelated households.
+ const close=(a,b)=>a.near.has(b)||[...a.near].some(t=>b.near.has(t))
+ const ink=new Map(),avoid=new Map()
+ for(const row of blocks)for(let i=0;i<row.length;i++){
+  const g=row[i].group
+  if(!avoid.has(g))avoid.set(g,new Set())
+  for(const t of [row[i-1],row[i+1]])if(t&&t.group!==g)avoid.get(g).add(t.group)
+ }
+ for(const g of [...avoid.keys()].sort((a,b)=>avoid.get(b).size-avoid.get(a).size)){
+  const used=new Set([...avoid.get(g)].map(k=>ink.get(k)))
+  ink.set(g,[0,1,2,3,4,5,6].map(k=>(k+ink.size)%7).find(k=>!used.has(k))??g%7)
+ }
+ for(const row of blocks){
+  let off=0,prev
+  for(const u of row){
+   if(prev)off+=close(prev,u)?54:prev.group===u.group?94:210
+   u.base=off;u.width=u.ids.length*(W+36)-36;off+=u.width;prev=u
+  }
+  for(const u of row)u.ids.forEach((id,j)=>layout[id]={x:u.base-off/2+j*(W+36)})
+ }
+ // Isotonic projection preserves the family order and the minimum clearances.
+ for(let pass=0;pass<20;pass++)for(const row of pass%2?blocks:blocks.slice().reverse()){
+  const pool=[]
+  for(const u of row){
+   const aims=[]
+   u.ids.forEach((id,j)=>{
+    const xs=adj.get(id).filter(b=>owner.get(b).row!==u.row).map(b=>layout[b].x)
+    if(xs.length)aims.push((Math.min(...xs)+Math.max(...xs))/2-j*(W+36))
+   })
+   const want=aims.length?aims.reduce((x,y)=>x+y,0)/aims.length:layout[u.ids[0]].x
+   pool.push({us:[u],v:want-u.base,n:1})
+   while(pool.length>1&&pool.at(-2).v>pool.at(-1).v){
+    const b=pool.pop(),a=pool.at(-1)
+    a.v=(a.v*a.n+b.v*b.n)/(a.n+b.n);a.n+=b.n;a.us.push(...b.us)
+   }
+  }
+  for(const p of pool)for(const u of p.us)u.ids.forEach((id,j)=>layout[id].x=u.base+p.v+j*(W+36))
+ }
+ const gaps=Array.from({length:rows.length+1},()=>[])
+ const origin=Math.min(0,...shown.map(i=>layout[i]?.x||0))
+ worldW=0;worldH=0
+ rows.forEach((ids,row)=>{
+  let min=48
+  for(const id of ids){
+   const x=Math.max(min,Math.round((layout[id]?.x||0)-origin)+48)
+   const p={id,x,c:x+W/2,row,height:cardHeight33(id),tone:ink.get(owner.get(id).group),n:spots.length,top:[],bottom:[]}
+   layout[id]=p;byId.set(id,[p]);spots.push(p);min=x+W+36
+  }
+  worldW=Math.max(worldW,min)
+ })
+ const families=new Map(),edges=new Map(),bundles=new Map(),reserved=[]
+ function segment(e,d,text=''){
+  lines.push({d,text,s:e.s,title:P[e.a].name+' · '+e.title+' · '+P[e.b].name,edges:[e]})
+  for(const t of bands)if(e.k==='parent'?t.legs.has(e.a+'|'+e.b):e.k==='union'&&[t.a,t.b].includes(e.a)&&[t.a,t.b].includes(e.b))rays.push({d,t})
+ }
+ for(const e of relations){
+  const a=layout[e.a],b=layout[e.b]
+  if(e.k==='parent'&&b.row===a.row+1){
+   const key=JSON.stringify([e.b,e.s])
+   if(!families.has(key))families.set(key,[])
+   families.get(key).push(e.a)
+  }
+ }
+ for(const e of relations){
+  let a=layout[e.a],b=layout[e.b]
+  if(a.row===b.row&&e.k==='union'&&Math.abs(a.x-b.x)===W+36){
+   const x=Math.min(a.x,b.x)+W,y=a.y
+   edges.set(e,{direct:true,x,a});continue
+  }
+  const parents=families.get(JSON.stringify([e.b,e.s]))
+  const key=e.k==='parent'&&b.row===a.row+1?JSON.stringify([b.row,parents.slice().sort(),e.s]):e.key
+  if(!bundles.has(key))bundles.set(key,{ports:new Map(),parts:[]})
+  const group=bundles.get(key)
+  if(a.row>b.row||a.row===b.row&&a.x>b.x)[a,b]=[b,a]
+  for(const p of [a,b])if(!group.ports.has(p)){
+   const top=a.row===b.row||p===b
+   const port={p,top}
+   group.ports.set(p,port);p[top?'top':'bottom'].push(port)
+  }
+  edges.set(e,{group,a:group.ports.get(a),b:group.ports.get(b)})
+ }
+ for(const g of bundles.values()){
+  const list=[...g.ports.values()]
+  for(const p of list)p.other=list.reduce((s,t)=>s+t.p.c,0)/list.length
+ }
+ for(const p of spots)for(const side of ['top','bottom']){
+  const ports=p[side].sort((a,b)=>a.other-b.other)
+  ports.forEach((v,i)=>v.x=p.c+(i-(ports.length-1)/2)*Math.min(24,(W-36)/ports.length)+(ports.length>1?(side==='top'?4:-4):0))
+ }
+ for(const g of bundles.values()){
+  const ports=[...g.ports.values()].sort((a,b)=>a.p.row-b.p.row),a=ports[0],b=ports.at(-1)
+  function add(row,ps){
+   const xs=ps.map(p=>p.x),q={ps,l:Math.min(...xs),r:Math.max(...xs),g}
+   gaps[row].push(q);g.parts.push(q)
+  }
+  if(b.p.row-a.p.row<=1){add(b.p.row,ports);continue}
+  let via
+  const aim=Math.round((a.x+b.x)/2)
+  for(let delta=0;delta<worldW&&via==null;delta+=8)for(const x of [aim-delta,aim+delta]){
+   if(x<18||x>=worldW-16||reserved.some(c=>Math.abs(x-c)<18))continue
+   if(!spots.some(p=>p.row>a.p.row&&p.row<b.p.row&&x>=p.x-16&&x<=p.x+W+16||p.row>=a.p.row&&p.row<=b.p.row&&[...p.top,...p.bottom].some(q=>Math.abs(q.x-x)<12))){via=x;break}
+  }
+  if(via==null){via=worldW;worldW+=24}
+  reserved.push(via);g.via=via
+  add(a.p.row+1,[a,{x:via,top:true}]);add(b.p.row,[{x:via,top:false},b])
+ }
+ gaps.forEach((list,k)=>{
+  const lanes=[]
+  const hits=(q,t)=>q.ps.filter(p=>p.top&&p.x>t.l&&p.x<t.r).length+t.ps.filter(p=>!p.top&&p.x>q.l&&p.x<q.r).length
+  // Precedence by endpoint order. Remove the least costly constraint on cycles.
+  const remaining=new Set(list)
+  for(const q of list){q.out=[];q.loss=0}
+  for(const q of list)for(const t of list)if(q!==t&&t.r>=q.l&&t.l<=q.r){
+   const diff=hits(t,q)-hits(q,t)
+   if(diff>0){q.out.push([t,diff]);t.loss+=diff}
+  }
+  while(remaining.size){
+   let q
+   for(const t of remaining)if(!q||t.loss<q.loss||t.loss===q.loss&&t.out.length>q.out.length)q=t
+   remaining.delete(q)
+   for(const [t,d] of q.out)t.loss-=d
+   let at=0
+   for(let j=0;j<lanes.length;j++)for(const t of lanes[j]){
+    if(t.r+18<q.l||t.l-18>q.r)continue
+    if(hits(q,t)>hits(t,q))at=j+1
+   }
+   while(lanes[at]?.some(t=>t.r+18>=q.l&&t.l-18<=q.r))at++
+   ;(lanes[at]??=[]).push(q)
+  }
+  lanes.forEach((lane,i)=>lane.forEach(q=>q.y=worldH+38+i*34))
+  worldH+=54+lanes.length*34
+  for(const id of rows[k]||[])layout[id].y=worldH
+  worldH+=Math.max(0,...(rows[k]||[]).map(id=>layout[id].height))+36
+ })
+ worldW+=40
+ const verts=[],bridges=new Map()
+ for(const g of bundles.values()){
+  for(const v of g.ports.values()){
+   v.y=v.p.y+(v.top?0:v.p.height)
+   verts.push([v.x,v.y,g.parts[v.top?g.parts.length-1:0].y,g])
+  }
+  if(g.parts.length>1)verts.push([g.via,g.parts[0].y,g.parts[1].y,g])
+ }
+ verts.sort((a,b)=>a[0]-b[0])
+ for(const [e,{direct,x,a,b,group:g}] of edges){
+  if(direct){segment(e,'M'+x+' '+(a.y+55)+'h36');continue}
+  let d='M'+a.x+' '+a.y,text=''
+  for(const [idx,q] of g.parts.entries()){
+   const y=q.y,start=idx?g.via:a.x,end=idx===g.parts.length-1?b.x:g.via
+   const l=Math.min(start,end),r=Math.max(start,end)
+   d+='V'+y
+   const cuts=verts.filter(([c,t,w,other])=>g!==other&&c>l&&c<r&&Math.min(t,w)<y&&y<Math.max(t,w)).map(t=>t[0])
+   if(start>end)cuts.reverse()
+   for(const [i,c] of cuts.entries()){
+    const s=Math.sign(end-start)*Math.min(10,Math.abs(c-(cuts[i-1]??start))*.42,Math.abs(c-(cuts[i+1]??end))*.42)
+    d+='H'+(c-s)+'M'+(c+s)+' '+y
+    const radius=Math.abs(s),arc='M'+(c-radius)+' '+y+'a'+radius+' '+radius+' 0 0 1 '+2*radius+' 0'
+    bridges.set(c+','+y,'<g data-bridge66="'+c+','+y+'" fill="none" pointer-events="none"><path d="'+arc+'" stroke="#f7f8f6" stroke-width="9"/><path d="'+arc+'" stroke="'+colors[e.s]+'" stroke-width="2.8"/></g>')
+   }
+   d+='H'+end
+   if(a.p.row===b.p.row&&r-l>98&&!cuts.length)text=txt((start+end)/2,y-9,e.k==='sib'?'Fratrie':e.k==='union'?'Union':'Filiation',12,colors[e.s],true,true)
+  }
+  segment(e,d+'V'+b.y,text)
+ }
+ sheet64={spots,lines,byId,rays,relations,spine:true,generational:true,bridges:[...bridges.values()].join('')}
+ continuous=null;returns57=[];portals={};sides=[];connectors=[];branchRows=[]
+}
 function arrange(){
  if(mode==='route'&&route.cross62){sheet64=null;return layout62(route.cross62)}
  if(mode==='siblings'){sheet64=null;return familyLayout59()}
  const key=JSON.stringify([mode,root,uncertain,showTales,visible()])
- if(lastBranchKey===key)return
- sheet64=null
- try{
- if(visible().length>650){sheetPlan64();lastBranchKey=key;return}
- let best=null,lowest=Infinity
- for(let variant of [8,0,6]){
-  placeFamilies(variant)
-  let score=returns57.length*2500+worldW*.05
-  for(let t of connectors)score+=Math.abs(t.x-t.middle)*.12+(t.r-t.l)*.03
-  if(score<lowest){lowest=score;best={layout,worldW,worldH,branchRows,connectors,returns57,portals,sides}}
-  if(!returns57.length||shown.length>650)break
- }
- ;({layout,worldW,worldH,branchRows,connectors,returns57,portals,sides}=best)
- continuous=null
- const rejected=returns57.length||!checkedPlacement(true)
- if(rejected&&mode!=='route')continuous=checkedPlacement(false)
- if(rejected&&!continuous)sheetPlan64()
- if(continuous){returns57=[];portals=Object.fromEntries(shown.map(i=>[i,[]]))}
- }catch(err){console.warn('Disposition par branches',err.name);sheetPlan64()}
+ if(lastBranchKey===key&&sheet64?.generational)return
+ generations70()
  lastBranchKey=key
 }
 function placeFamilies(variant){
@@ -3435,7 +3718,7 @@ function links(){
  let result=''
  function paint(d,s,title){
   let dash=({cor:'18 6',hyp:'9 7',fam:'3 6'})[s]||'none'
-  return '<g class="edge" fill="none" stroke-linejoin="round" stroke-linecap="butt"><title>'+esc(title+' · '+A.statuts[s])+'</title><path d="'+d+'" stroke="#f5f3ee" stroke-width="5"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-width="2.2" style="stroke-width:var(--twig,2.2)" stroke-dasharray="'+dash+'"/></g>'
+  return '<g class="edge" fill="none" stroke-linejoin="round" stroke-linecap="butt"><title>'+esc(title+' · '+A.statuts[s])+'</title><path d="'+d+'" stroke="#f7f8f6" stroke-width="5"/><path d="'+d+'" stroke="'+colors[s]+'" stroke-width="2.2" style="stroke-width:var(--twig,2.2)" stroke-dasharray="'+dash+'"/></g>'
  }
  if(sheet64)return lines64(paint)+(sheet64.bridges||'')
  if(mode==='route'&&route.cross62)return edges62(route.cross62,paint)
@@ -3483,7 +3766,7 @@ function assignTones(edges){
   layout[i].tone=split?index++%7:layout[k].tone
  }
 }
-const branchPalette=['#c2dfd5','#ebd8c8','#d4e4e6','#c4d2d7','#f9d1b4','#d8e8e1','#d1e4dc']
+const branchPalette=['#acdacf','#f5c5a1','#b5d3e6','#dbcae4','#ddd99f','#efbdba','#c0d8ac']
 function simplifiedView(){
  const world=el('world'),small=zoom<.27
  if(small===Boolean(world.querySelector('.distance57')))return
@@ -3508,7 +3791,7 @@ function treeMarkup(){
 
 const pen=document.createElement('canvas').getContext('2d')
 function fitText(text,width,size,bold=false,max=1){
- pen.font=(bold?'600 ':'')+size+'px Arial'
+ pen.font=(bold?'600 ':'')+size+'px Montserrat,Arial'
  let lines=['']
  for(const word of String(text||'').trim().split(/\s+/)){
  const l=lines.length-1, s=(lines[l]+' '+word).trim()
@@ -3518,7 +3801,7 @@ function fitText(text,width,size,bold=false,max=1){
  }
  return lines.map(t=>{if(pen.measureText(t).width<=width)return t;while(t&&pen.measureText(t+'…').width>width)t=t.slice(0,-1);return t+'…'})
 }
-const txt=(x,y,s,size=12,color='#25241f',bold=false,center=false)=>`<text x="${x}" y="${y}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${bold?600:400}" fill="${color}" text-anchor="${center?'middle':'start'}">${esc(s)}</text>`
+const txt=(x,y,s,size=12,color='#25241f',bold=false,center=false)=>`<text x="${x}" y="${y}" font-family="Montserrat,Arial,sans-serif" font-size="${size}" font-weight="${bold?600:400}" fill="${color}" text-anchor="${center?'middle':'start'}">${esc(s)}</text>`
 function card(id,spot){
  const p=P[id],l=sheet64?spot:layout[id],photo=showPhoto&&X.portraits[id],x=photo?89:14,w=W-x-12,sel=id===selected
  const name=p.name.replace(/ \(«.*»\)/,'')
@@ -3546,7 +3829,7 @@ function card(id,spot){
 
  const n=p.docs.length
  return `<g data-person="${id}" data-spot="${l.n??''}" class="node" role="button" tabindex="0" aria-label="${esc(p.name)}" transform="translate(${l.x} ${l.y})"><title>${esc([p.name,p.dates,p.job,p.place,p.highlight].filter(Boolean).join(' · '))}</title>
- <rect class="face" width="${W}" height="${hh}" rx="5" fill="${sel?'#fce4d2':branchPalette[l.tone]+'aa'}" stroke="${'none'}" stroke-width="${sel?2:1.2}"/>
+ <rect class="face" width="${W}" height="${hh}" rx="13" fill="${sel?'#fce4d2':branchPalette[l.tone]+'d9'}" stroke="${'none'}" stroke-width="${sel?2:1.2}"/>
 
  ${photo?`<rect x="11" y="12" width="66" height="94" fill="#f3f0e9" rx="2"/><image href="${photo}" x="11" y="12" width="66" height="94" preserveAspectRatio="xMidYMid meet"/>`:''}
  ${inner}<circle cx="${x+3.5}" cy="101" r="3.5" fill="${colors[p.status]}"/>${txt(x+12,105,label[p.status],11.2,colors[p.status])}
@@ -3558,7 +3841,7 @@ function renderTree(fit=true){
  const m=el('mini');m.hidden=(sheet64?.spots||shown).length<12
  const s=Math.min(164/worldW,82/worldH);m.dataset.s=s
  $('#mini svg').innerHTML=`<g transform="translate(${(174-worldW*s)/2} ${(92-worldH*s)/2}) scale(${s})">${(sheet64?.spots||shown.map(id=>({...layout[id],id}))).map(p=>`<rect x="${p.x}" y="${p.y}" width="${W}" height="${p.height}" fill="${p.id===selected?'#a64b32':'#b9b3a5'}"/>`).join('')}<rect id="viewport" stroke="#a64b32" fill="#a64b3212" stroke-width="${1/s}"/></g>`
- el('gens').innerHTML=sheet64||mode==='route'&&route.cross62?'':uniq(shown.map(i=>P[i].g)).map(g=>`<span title="${gen(g)}" data-y="${layout[shown.find(i=>P[i].g===g)].y}">${g===0?'G0':g>0?'G−'+g:'G+'+-g}</span>`).join('')
+ el('gens').innerHTML=sheet64&&!sheet64.generational||mode==='route'&&route.cross62?'':uniq(shown.map(i=>P[i].g)).map(g=>`<span title="${gen(g)}" data-y="${layout[shown.find(i=>P[i].g===g)].y}">${g===0?'G0':g>0?'G−'+g:'G+'+-g}</span>`).join('')
  if(fit)fitView();else transform()
 }
 function transform(){
@@ -3571,7 +3854,15 @@ function transform(){
  tx=Math.max(55-worldW*zoom,Math.min(sw-55,tx));ty=Math.max(45-worldH*zoom,Math.min(sh-45,ty))
  el('world').setAttribute('transform',`translate(${tx} ${ty}) scale(${zoom})`)
  el('percent').textContent=Math.round(zoom*100)+' %'
- for(const n of $$('#gens span'))n.style.top=(ty+(+n.dataset.y+H/2)*zoom-10)+'px'
+ const labelEnds=[]
+ for(const n of Array.from($$('#gens span')).sort((a,b)=>a.dataset.y-b.dataset.y)){
+  const y=ty+(+n.dataset.y+H/2)*zoom-10
+  let col=0
+  while(col<2&&labelEnds[col]>y)col++
+  n.style.display=col===2?'none':''
+  n.style.top=y+'px';n.style.left=(6+col*38)+'px'
+  labelEnds[col]=y+22
+ }
  if(el('viewport'))Object.entries({x:-tx/zoom,y:-ty/zoom,width:sw/zoom,height:sh/zoom}).forEach(([k,v])=>el('viewport').setAttribute(k,v))
 }
 function fitView(force=false){
@@ -3908,7 +4199,7 @@ async function importNotes(e){
 }
 function exportMenu(){
  showModal('Exporter les archives',`<div class="pad stack"><div class="cap">Vue de l’arbre · ${shown.length} personnes</div>
- <div class="wrap">${btn('png','PNG','photo','border')}${btn('svg','SVG vectoriel','tree','border')}${btn('print','Fiche PDF · Imprimer','export','border')}</div>
+ <div class="wrap">${btn('png','PNG HD','photo','border')}${btn('treepdf','Arbre PDF','export','border')}${btn('svg','SVG vectoriel','tree','border')}${btn('print','Fiche PDF · Imprimer','export','border')}</div>
  <small>La vue reprend les liens et les portraits affichés. Fiche sélectionnée · ${esc(P[selected].name)}</small><hr><div class="cap">Dossier familial · ${A.version}</div>
  <div class="wrap">${manageBtn('io','Sauvegarde JSON, GEDCOM, GEDZIP et CSV','primary')}</div>
  <div class="wrap">${btn('saveNotes','Carnet privé · JSON','journal','border')}${btn('notes','Gérer mes notes','edit','border')}</div><small>Ces exports peuvent contenir des informations sur des personnes vivantes. À conserver en privé.</small></div>`)
@@ -3916,7 +4207,7 @@ function exportMenu(){
 // Encoder par bandes pour garder la définition sur les grands arbres.
 async function largeTreePNG(im,w,h){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
- canvas.width=Math.min(w,4096);canvas.height=96
+ canvas.width=Math.min(w,4096);canvas.height=512
  const u32=n=>new Uint8Array([n>>>24,n>>>16,n>>>8,n])
  const table=Uint32Array.from({length:256},(_,c)=>{
   for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)
@@ -3929,8 +4220,8 @@ async function largeTreePNG(im,w,h){
  }
  let zip=new CompressionStream('deflate'),writer=zip.writable.getWriter()
  let data=new Response(zip.readable).arrayBuffer()
- for(let y=0;y<h;y+=96){
-  let rows=Math.min(96,h-y),buf=new Uint8Array(rows*(3*w+1))
+ for(let y=0;y<h;y+=512){
+  let rows=Math.min(512,h-y),buf=new Uint8Array(rows*(3*w+1))
   for(let x=0;x<w;x+=canvas.width){
    let cols=Math.min(canvas.width,w-x)
    ctx.drawImage(im,-x,-y,w,h)
@@ -3946,9 +4237,41 @@ async function largeTreePNG(im,w,h){
  return new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',new Uint8Array([...u32(w),...u32(h),8,2,0,0,0])),chunk('IDAT',new Uint8Array(await data)),chunk('IEND',[])],{type:'image/png'})
 }
 
+// A single zoomable sheet. Rasterize in tiles to avoid the canvas limit.
+async function treePDF70(im,w,h,name){
+ const scale=Math.min(2,Math.max(1,Math.floor(Math.sqrt(130000000/(w*h)))))
+ const width=w*scale,height=h*scale,ratio=Math.min(.75/scale,14000/Math.max(width,height))
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false})
+ const chunks=[],offsets=[0],enc=new TextEncoder()
+ let length=0,resources='',ops=''
+ function write(data){const b=typeof data==='string'?enc.encode(data):data;chunks.push(b);length+=b.length}
+ function obj(i,s){offsets[i]=length;write(i+' 0 obj\n'+s+'\nendobj\n')}
+ write('%PDF-1.6\n%âãÏÓ\n')
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>')
+ obj(2,'<< /Type /Pages /Count 1 /Kids [3 0 R] >>')
+ let i=5
+ for(let y=0;y<height;y+=2048)for(let x=0;x<width;x+=2048){
+  const u=canvas.width=Math.min(2048,width-x),v=canvas.height=Math.min(2048,height-y)
+  ctx.drawImage(im,-x,-y,width,height)
+  const data=new Uint8Array(await (await new Promise(r=>canvas.toBlob(r,'image/jpeg',.97))).arrayBuffer())
+  offsets[i]=length
+  write(i+' 0 obj\n<< /Type /XObject /Subtype /Image /ColorSpace /DeviceRGB /BitsPerComponent 8 /Width '+u+' /Height '+v+' /Filter /DCTDecode /Length '+data.length+' >>\nstream\n')
+  write(data);write('\nendstream\nendobj\n')
+  resources+='/T'+i+' '+i+' 0 R '
+  ops+='q '+[u*ratio,0,0,v*ratio,x*ratio,(height-y-v)*ratio].map(a=>a.toFixed(5)).join(' ')+' cm /T'+i+' Do Q\n';i++
+ }
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+width*ratio+' '+height*ratio+'] /Resources << /XObject << '+resources+'>> >> /Contents 4 0 R >>')
+ obj(4,'<< /Length '+ops.length+' >>\nstream\n'+ops+'endstream')
+ const at=length
+ write('xref\n0 '+i+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+i+' /Root 1 0 R >>\nstartxref\n'+at+'\n%%EOF\n')
+ download(new Blob(chunks,{type:'application/pdf'}),name+'.pdf')
+}
 async function treeFile(asPng){
- const footer=foot63(),width=Math.max(910,Math.ceil(worldW+60)),height=Math.ceil(worldH+135+footer.h),name='Atlas-familial-'+A.version+'-'+mode
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f3ee"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#262420',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(sheet64?'    '+caption65():''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?8:3};--ribbon63:${width>10000?24:12}px;--frame63:${width>10000?9:4}">${treeMarkup()}${footer.html}</g></svg>`
+ const font=Array.from(document.querySelectorAll('style'),t=>t.textContent.match(/@font-face\s*\{font-family:Montserrat;[^}]+\}/)?.[0]).find(Boolean)||''
+ const labels=sheet64?.generational?uniq(shown.map(i=>P[i].g)).map(g=>txt(0,layout[shown.find(i=>P[i].g===g)].y+58,g===0?'G0':g>0?'G−'+g:'G+'+-g,14,'#256962',true)).join(''):''
+ 
+ const footer=foot63(),width=Math.max(1110,Math.ceil(worldW+60)),height=Math.ceil(worldH+135+footer.h),name='Atlas-familial-'+A.version+'-'+mode
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><style>${font}</style><rect width="100%" height="100%" fill="#f7f8f6"/>${txt(30,34,A.title+'   ·   '+modes[mode]+'   ·   '+A.version,19,'#17343d',true)}${txt(30,57,'Vert  Acte vérifié      Bleu  Corroboration      Violet  Témoignage      Ocre  Hypothèse      *  À confirmer'+(sheet64?'    '+caption65():''),13)}<g transform="translate(30 82)" style="--twig:${width>10000?5:3};--ribbon63:${width>10000?14:12}px;--frame63:${width>10000?9:4}">${labels}${treeMarkup()}${footer.html}</g></svg>`
  return renderFile(svg,width,height,name,asPng)
 }
 async function renderFile(svg,width,height,name,asPng){
@@ -3957,16 +4280,17 @@ async function renderFile(svg,width,height,name,asPng){
  const url=URL.createObjectURL(blob),im=new Image()
  try{
  im.src=url;await im.decode()
+ if(asPng==='pdf'){toast('Création du PDF de l’arbre…');return await treePDF70(im,width,height,name)}
  if((width*height>40000000||width>12000||height>12000)&&typeof CompressionStream!=='undefined'){
   toast('Création du PNG haute définition…')
-  const scale=width*height<210000000?2:1;return download(await largeTreePNG(im,width*scale,height*scale),name+'.png')
+  const scale=width*height<60000000?2:1;return download(await largeTreePNG(im,width*scale,height*scale),name+'.png')
  }
  const canvas=document.createElement('canvas'),s=Math.min(2.5,12000/width,12000/height,Math.sqrt(40000000/(width*height)))
  canvas.width=Math.ceil(width*s);canvas.height=Math.ceil(height*s)
  canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height)
  const png=await new Promise(r=>canvas.toBlob(r));if(!png)throw Error()
  download(png,name+'.png')
- }catch{toast('PNG indisponible dans cet onglet. Utiliser le SVG ou la planche HD.')}finally{URL.revokeObjectURL(url)}
+ }catch{toast('Export indisponible dans cet onglet. Utiliser le SVG ou la planche HD.')}finally{URL.revokeObjectURL(url)}
 }
 function printFile(id){
  const p=P[selected],docs=id?[id]:p.docs
@@ -4012,7 +4336,7 @@ document.addEventListener('click',e=>{
 <section id="relances67"><h2>J’ai trouvé l’acte. Et après ?</h2>
 <p>Sur un acte de mariage, qui sont les deux personnes qui ont signé à côté des mariés ? C’est parfois en suivant un témoin qu’on retrouve une autre branche. Voici les questions que je poserais ensuite.</p>
 <p>Dans la même conversation, choisissez une piste et copiez la question. Demandez à voir la source avant de modifier votre arbre.</p>
-<details class="idea"><summary>La presse locale</summary><p>Cherche les noms des époux dans la presse de leur commune et des villages voisins. Regarde aussi les avis de mariage, les faits divers et les annonces commerciales. Donne-moi le titre du journal, la date, la page et le lien. Comment sais-tu que c’est bien eux ?</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les témoins, parrains et marraines</summary><p>Relis l’acte jusqu’aux signatures. Qui sont les témoins, les parrains ou les marraines ? Relève leur âge, leur métier, leur adresse et la parenté indiquée. Où retrouve-t-on ces personnes dans les autres actes ?</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les maisons et les terrains</summary><p>Peut-on retrouver cette adresse sur un plan cadastral de l’époque ? Cherche la parcelle, puis le nom du propriétaire dans les matrices et les ventes. Distingue la personne qui y habitait de celle qui possédait le bien.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les prêts et les successions</summary><p>Cherche dans les répertoires des notaires une obligation, un prêt, une hypothèque, un testament ou un partage. Qui prête à qui ? Note les montants, la monnaie, les échéances et les garanties, avec la référence de chaque acte.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les métiers et les entreprises</summary><p>À partir du métier et de l’adresse, consulte les annuaires du commerce, les annonces légales et les publicités locales. Quels produits vendait cette entreprise ? Quels associés sont cités ? Vérifie le rôle de mon ancêtre avant de lui attribuer l’entreprise.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les déménagements et les photos</summary><p>Compare les adresses des actes avec les recensements et les registres de population accessibles. Cherche une carte postale de la rue ou une photo de l’atelier à la bonne époque. Indique la collection et les conditions de réutilisation.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details></section><details><summary>Licence MPL-2.0 et droits réservés</summary><p>© 2026 Yannick Michiels et contributeurs. Le code est sous MPL-2.0. Votre arbre et vos photos restent à vous. Le portrait de l’auteur, ses marques et ses contenus personnels sont exclus.</p><p><a href="https://yannhislife.github.io/atlas-familial/Sources-V69.zip" target="_blank" rel="noopener">Sources V69</a> · <a href="https://github.com/YannhisLife/atlas-familial/blob/main/DROITS.md" target="_blank" rel="noopener">Droits et crédits</a></p><pre>Mozilla Public License Version 2.0
+<details class="idea"><summary>La presse locale</summary><p>Cherche les noms des époux dans la presse de leur commune et des villages voisins. Regarde aussi les avis de mariage, les faits divers et les annonces commerciales. Donne-moi le titre du journal, la date, la page et le lien. Comment sais-tu que c’est bien eux ?</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les témoins, parrains et marraines</summary><p>Relis l’acte jusqu’aux signatures. Qui sont les témoins, les parrains ou les marraines ? Relève leur âge, leur métier, leur adresse et la parenté indiquée. Où retrouve-t-on ces personnes dans les autres actes ?</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les maisons et les terrains</summary><p>Peut-on retrouver cette adresse sur un plan cadastral de l’époque ? Cherche la parcelle, puis le nom du propriétaire dans les matrices et les ventes. Distingue la personne qui y habitait de celle qui possédait le bien.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les prêts et les successions</summary><p>Cherche dans les répertoires des notaires une obligation, un prêt, une hypothèque, un testament ou un partage. Qui prête à qui ? Note les montants, la monnaie, les échéances et les garanties, avec la référence de chaque acte.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les métiers et les entreprises</summary><p>À partir du métier et de l’adresse, consulte les annuaires du commerce, les annonces légales et les publicités locales. Quels produits vendait cette entreprise ? Quels associés sont cités ? Vérifie le rôle de mon ancêtre avant de lui attribuer l’entreprise.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details><details class="idea"><summary>Les déménagements et les photos</summary><p>Compare les adresses des actes avec les recensements et les registres de population accessibles. Cherche une carte postale de la rue ou une photo de l’atelier à la bonne époque. Indique la collection et les conditions de réutilisation.</p><button><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9z M15 5V3H4v13h2"/></svg><span aria-live="polite">Copier la question</span></button></details></section><details><summary>Licence MPL-2.0 et droits réservés</summary><p>© 2026 Yannick Michiels et contributeurs. Le code est sous MPL-2.0. Votre arbre et vos photos restent à vous. Le portrait de l’auteur, ses marques et ses contenus personnels sont exclus.</p><p><a href="https://yannhislife.github.io/atlas-familial/Sources-V70.zip" target="_blank" rel="noopener">Sources V70</a> · <a href="https://github.com/YannhisLife/atlas-familial/blob/main/DROITS.md" target="_blank" rel="noopener">Droits et crédits</a></p><pre>Mozilla Public License Version 2.0
 ==================================
 
 1. Definitions
@@ -4460,7 +4784,7 @@ Exhibit B - &quot;Incompatible With Secondary Licenses&quot; Notice
  case 'importNotes':el('restore').click();break
  case 'export':if(section==='wheel'){showModal('Exporter la roue','<div class="pad wrap">'+btn('wsvg','SVG vectoriel','export','border')+btn('wpng','PNG','export','primary')+'</div>')}else exportMenu();break
  case 'copy':{const raw=atob(X.copies[k]),buf=Uint8Array.from(raw,c=>c.charCodeAt(0));download(buf,k.split('/').pop(),'application/octet-stream');break}
- case 'svg':case 'png':modal.close();treeFile(a==='png');break
+ case 'treepdf':case 'svg':case 'png':modal.close();treeFile(a==='treepdf'?'pdf':a==='png');break
  case 'print':printFile();break
  case 'printDoc':printFile(k);break
  }
